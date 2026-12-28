@@ -20,7 +20,7 @@ export default function HomePage() {
             "Technologie 3D",
             "Sérénité"
           ]}
-          imageSrc="https://img.b2bpic.net/free-photo/view-luxurious-hotel-interior-space_23-2150683411.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/view-luxurious-hotel-interior-space_23-2150683411.jpg?_wi=1"
           imageAlt="modern dental clinic reception"
           cta={{
             text: "Prendre RDV",
@@ -65,7 +65,7 @@ export default function HomePage() {
             {
               title: "Soin des canaux",
               description: "Soins endodontiques précis pour préserver efficacement vos dents naturelles.",
-              imageSrc: "https://img.b2bpic.net/free-photo/professional-medical-stomatology-teeth-drill-prepared-dentistry-surgery-oral-dental-healt_482257-3470.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/professional-medical-stomatology-teeth-drill-prepared-dentistry-surgery-oral-dental-healt_482257-3470.jpg?_wi=1",
               imageAlt: "dental equipment on tray"
             },
             {
@@ -77,11 +77,11 @@ export default function HomePage() {
             {
               title: "Urgence dentaire",
               description: "Prise en charge rapide pour soulager vos douleurs et traiter les urgences dentaires.",
-              imageSrc: "https://img.b2bpic.net/free-photo/view-luxurious-hotel-interior-space_23-2150683411.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/view-luxurious-hotel-interior-space_23-2150683411.jpg?_wi=2",
               imageAlt: "modern dental clinic reception"
             }
           ]}
-          imageSrc="https://img.b2bpic.net/free-photo/professional-medical-stomatology-teeth-drill-prepared-dentistry-surgery-oral-dental-healt_482257-3470.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/professional-medical-stomatology-teeth-drill-prepared-dentistry-surgery-oral-dental-healt_482257-3470.jpg?_wi=2"
           imageAlt="dental equipment on tray"
           cta={{
             text: "Prendre RDV",
