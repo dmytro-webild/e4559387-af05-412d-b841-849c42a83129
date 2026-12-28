@@ -88,13 +88,13 @@ const HeroArchPoster = ({
         />
       </motion.div>
 
-      {/* Bright, seamless multi-stop white/neutral veil blending text area into photo */}
+      {/* Bright, seamless multi-stop ice-blue/white atmospheric mist blending text area into photo */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(95deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.84) 24%, rgba(252,252,252,0.62) 40%, rgba(250,250,250,0.22) 58%, rgba(250,250,250,0.04) 74%, rgba(250,250,250,0) 100%)",
+            "linear-gradient(95deg, rgba(234,242,249,0.97) 0%, rgba(234,242,249,0.94) 24%, rgba(231,241,249,0.78) 40%, rgba(226,238,248,0.34) 58%, rgba(226,238,248,0.08) 76%, rgba(226,238,248,0.02) 100%)",
         }}
       />
 
@@ -104,7 +104,7 @@ const HeroArchPoster = ({
         className="pointer-events-none absolute inset-0 lg:hidden"
         style={{
           background:
-            "linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.72) 44%, rgba(250,250,250,0.28) 72%, rgba(250,250,250,0.44) 100%)",
+            "linear-gradient(180deg, rgba(234,242,249,0.92) 0%, rgba(234,242,249,0.76) 44%, rgba(230,240,248,0.36) 72%, rgba(226,238,248,0.52) 100%)",
         }}
       />
 
@@ -114,7 +114,7 @@ const HeroArchPoster = ({
         className="pointer-events-none absolute inset-x-0 top-0 h-[11rem]"
         style={{
           background:
-            "linear-gradient(180deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.38) 52%, rgba(255,255,255,0) 100%)",
+            "linear-gradient(180deg, rgba(232,241,249,0.88) 0%, rgba(232,241,249,0.44) 52%, rgba(232,241,249,0) 100%)",
         }}
       />
 
@@ -124,17 +124,17 @@ const HeroArchPoster = ({
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[10rem]"
         style={{
           background:
-            "linear-gradient(0deg, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.16) 55%, rgba(255,255,255,0) 100%)",
+            "linear-gradient(0deg, rgba(220,234,245,0.55) 0%, rgba(220,234,245,0.18) 55%, rgba(220,234,245,0) 100%)",
         }}
       />
 
-      {/* Subtle neutral white light bloom softening the mist-to-photo transition */}
+      {/* Ethereal azure light bloom softening the mist-to-photo transition */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-[14%] left-[14%] h-[42rem] w-[42rem] rounded-full opacity-40 blur-3xl sm:h-[52rem] sm:w-[52rem]"
+        className="pointer-events-none absolute -top-[14%] left-[14%] h-[42rem] w-[42rem] rounded-full opacity-55 blur-3xl sm:h-[52rem] sm:w-[52rem]"
         style={{
           background:
-            "radial-gradient(circle, rgba(255,255,255,0.38) 0%, rgba(248,249,250,0.12) 48%, transparent 74%)",
+            "radial-gradient(circle, rgba(164,218,247,0.58) 0%, rgba(212,236,249,0.22) 48%, transparent 74%)",
         }}
       />
 
@@ -147,13 +147,13 @@ const HeroArchPoster = ({
       >
         <defs>
           <linearGradient id="heroArcSoft" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.65" />
-            <stop offset="48%" stopColor="#f2f3f5" stopOpacity="0.32" />
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.82" />
+            <stop offset="48%" stopColor="#bfe7fb" stopOpacity="0.48" />
             <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="heroArcLower" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.58" />
-            <stop offset="60%" stopColor="#eef0f2" stopOpacity="0.22" />
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.72" />
+            <stop offset="60%" stopColor="#a7def7" stopOpacity="0.32" />
             <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
           </linearGradient>
         </defs>
