@@ -623,7 +623,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         {
           title: "Accueil à Westmount",
           imageSrc:
-            "https://img.b2bpic.net/free-photo/nobody-cabinet-with-documents-computer_482257-27156.jpg",
+            "https://img.b2bpic.net/free-photo/portrait-smiling-front-desk-receptionist-waiting-greet-patients-private-practice-clinic-lobby-professional-healthcare-worker-offering-support-hospital-appointments_482257-46746.jpg",
           imageAlt: "Comptoir d'accueil moderne de la clinique",
         },
         {
@@ -658,8 +658,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "Système laser Waterlase MD documenté à la clinique pour appuyer certains soins dentaires selon l'évaluation du dentiste.",
           imageSrc:
-            "https://img.b2bpic.net/free-photo/young-hispanic-man-wearing-scientist-uniform-using-microscope-laboratory_839833-4089.jpg",
-          imageAlt: "Équipement optique et laser dentaire de précision",
+            "https://img.b2bpic.net/free-photo/close-up-dentist-instruments_23-2151053264.jpg",
+          imageAlt: "Close up on dentist instruments",
         },
         {
           id: "digital-radiography",
@@ -682,8 +682,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "Les caméras intraorales permettent de présenter clairement l'intérieur de la bouche au patient lors des explications cliniques.",
           imageSrc:
-            "https://img.b2bpic.net/free-photo/high-angle-dental-tools-arrangement_23-2149164339.jpg",
-          imageAlt: "Caméra intraorale et instruments de consultation dentaire",
+            "https://img.b2bpic.net/free-photo/man-looking-computer-with-horizontal-green-screen-dentistry-cabinet-assistant-working-with-chroma-key-isolated-background-monitor-stomatological-care-checkup_482257-39879.jpg",
+          imageAlt: "Man looking at computer with horizontal green screen for dentistry at cabinet. Assistant working with chroma key and iso",
         },
         {
           id: "carivu",
@@ -856,8 +856,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         },
       ],
       imageSrc:
-        "https://img.b2bpic.net/free-photo/abstract-blur-hospital-clinic-interior_1203-7891.jpg",
-      imageAlt: "Intérieur lumineux et apaisant de Clinique Denticare",
+        "https://img.b2bpic.net/free-photo/top-view-hospital-reception-diverse-group-people-waiting-doctor-appointment-while-talking-about-medical-problems-professional-nurse-checking-appointment-mother-child_482257-45912.jpg",
+      imageAlt: "Top view of hospital reception diverse group of people waiting for next doctor appointment while talking about medical p",
     },
     contact: {
       title: "Prendre rendez-vous",
@@ -1297,31 +1297,31 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         "A welcoming environment for children, adults, and seniors, built on personalized care and modern dental technology.",
       credit: "Clinique Denticare · 1500 Atwater Avenue, Westmount",
       imageSrc:
-        "photo://architectural modern dental clinic lounge daylight minimalist glass wood blue accents",
-      imageAlt: "Bright architectural interior of a modern dental clinic",
+        "https://img.b2bpic.net/free-photo/3d-rendering-business-meeting-yellow-working-room-with-stair_105762-1996.jpg",
+      imageAlt: "3d rendering business meeting and yellow working room with stair",
       items: [
         {
           title: "Modern treatment suite",
           imageSrc:
-            "photo://bright minimalist private dental treatment suite ergonomic chair clean white architecture",
+            "https://img.b2bpic.net/free-photo/senior-orthodontist-woman-with-face-mask-explaining-dentistry-radiography-patient-discussing-oral-treatment-prevent-infection-medical-examination-dental-office-stomatology-concept_482257-39544.jpg",
           imageAlt: "Bright modern private dental treatment suite",
         },
         {
           title: "Westmount reception",
           imageSrc:
-            "photo://minimalist luxury dental clinic reception desk white stone soft blue light",
-          imageAlt: "Clean welcoming dental clinic reception desk",
+            "https://img.b2bpic.net/free-photo/watercolor-hospital-health-care-illustration_23-2151621088.jpg",
+          imageAlt: "Watercolor hospital health care illustration",
         },
         {
           title: "Consultation space",
           imageSrc:
-            "photo://dentist discussing digital xray on screen with patient clean modern room",
+            "https://img.b2bpic.net/free-photo/professional-medic-woman-patient-medical-consultation_482257-118066.jpg",
           imageAlt: "Dentist reviewing images with a patient during a consultation",
         },
         {
           title: "Clinical instruments",
           imageSrc:
-            "photo://organized sterile modern dental instruments stainless steel clean clinical surface",
+            "https://img.b2bpic.net/free-photo/dentist-takes-instruments-doctor-protective-gloves-tool-lies-table_1157-40910.jpg",
           imageAlt: "Organized clinical dental instruments on a clean surface",
         },
       ],
@@ -1344,8 +1344,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "Waterlase MD laser technology is available to support selected dental treatments as recommended by your dentist.",
           imageSrc:
-            "photo://modern dental microscope laser medical equipment white blue minimal",
-          imageAlt: "Modern dental laser equipment in a clean bright clinic",
+            "https://img.b2bpic.net/free-photo/dentist-hands-holding-endodontic-endomotor-handpiece_651396-3128.jpg",
+          imageAlt: "Dentist hands holding endodontic endomotor handpiece",
         },
         {
           id: "digital-radiography",
@@ -1356,7 +1356,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "Digital radiography displays images directly on screen in the treatment room to support clinical examination and clear communication.",
           imageSrc:
-            "photo://dentist reviewing digital dental xray monitor clean blue clinic",
+            "https://img.b2bpic.net/free-photo/young-male-dentist-examining-x-ray-with-female-patient_107420-74130.jpg",
           imageAlt: "Monitor displaying a digital dental radiograph",
         },
         {
@@ -1368,8 +1368,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "Intraoral cameras allow patients and dentists to view clear close-up images of teeth and gums together on screen.",
           imageSrc:
-            "photo://dental intraoral camera close up modern bright examination room",
-          imageAlt: "Compact intraoral camera inside a dental examination room",
+            "https://img.b2bpic.net/free-photo/dentist-doctor-patient-looking-digital-teeh-x-ray-dental-office-person-pov-stomatology-wearing-protective-face-mask-gloves-pointing-teeth-radiography-stomatological-clinic_482257-13097.jpg",
+          imageAlt: "Dentist doctor and patient looking at digital teeh x-ray in dental office, person pov. Stomatology wearing protective fa",
         },
         {
           id: "carivu",
@@ -1416,8 +1416,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "BioTENS technology is documented at the clinic in connection with TMJ assessments and related care.",
           imageSrc:
-            "https://img.b2bpic.net/free-photo/luxury-modern-apartment-boasts-elegant-furniture-design-generated-by-ai_188544-26999.jpg",
-          imageAlt: "Luxury modern apartment boasts elegant furniture design generated by AI",
+            "https://img.b2bpic.net/free-photo/unoccupied-modern-clinic-workspace-with-nobody-it-having-turned-computer-screen-showing-medical-report-medical-room-having-firstaid-kit-contemporary-hospital-furniture-patients-documents_482257-41197.jpg",
+          imageAlt: "Modern clinical workspace supporting TMJ assessments and care",
         },
         {
           id: "cerec",
@@ -1428,7 +1428,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "CEREC restorations are featured among the clinic's cosmetic and restorative dentistry technologies.",
           imageSrc:
-            "photo://3d dental cbct scanner modern radiology room clean white interior",
+            "https://img.b2bpic.net/free-photo/dentist-equipment_23-2148105074.jpg",
           imageAlt: "Digital dental restoration equipment in a bright room",
         },
       ],
@@ -1542,8 +1542,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         },
       ],
       imageSrc:
-        "photo://bright serene modern dental clinic waiting area soft daylight blue navy interior",
-      imageAlt: "Bright and welcoming dental clinic waiting area",
+        "https://img.b2bpic.net/free-photo/digital-lavender-style-interior-design_23-2151561227.jpg",
+      imageAlt: "Digital lavender style interior design",
     },
     contact: {
       title: "Book Your Visit",
@@ -1601,7 +1601,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         "Need dental emergency assistance? Call Clinique Denticare directly or visit our official appointment request page.",
       emergencyCalloutButton: "Call",
       imageSrc:
-        "photo://calm modern dental clinic consultation room daylight welcoming architecture minimalist",
+        "https://img.b2bpic.net/free-photo/close-up-dentist-pointing-digital-tablet-screen-female-patient_23-2147879190.jpg",
       imageAlt: "Calm consultation space at Clinique Denticare in Westmount",
     },
     footer: {
