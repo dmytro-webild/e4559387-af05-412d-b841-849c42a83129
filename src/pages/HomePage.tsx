@@ -4,9 +4,9 @@ import ServicesShowcase from "@/components/sections/features/ServicesShowcase";
 import OurClinicSection from "@/components/sections/features/OurClinicSection";
 import GalleryWindowMerge from "@/components/sections/gallery/GalleryWindowMerge";
 import TechnologyShowcase from "@/components/sections/features/TechnologyShowcase";
-import FirstVisitSteps from "@/components/sections/features/FirstVisitSteps";
 import TeamFramedPortraits from "@/components/sections/team/TeamFramedPortraits";
 import MetricsPlusCount from "@/components/sections/metrics/MetricsPlusCount";
+import FirstVisitSteps from "@/components/sections/features/FirstVisitSteps";
 import TestimonialPhotoQuote from "@/components/sections/testimonial/TestimonialPhotoQuote";
 import ContactPlumForm from "@/components/sections/contact/ContactPlumForm";
 import { CLINIC_INFO, SITE_CONTENT } from "@/data/clinicContent";
@@ -91,15 +91,15 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="your-first-visit" data-section="your-first-visit">
-        <FirstVisitSteps content={content.firstVisit} />
-      </div>
-
       <div id="metrics-plus-count" data-section="metrics-plus-count">
         <MetricsPlusCount
           title={content.metrics.title}
           items={content.metrics.items}
         />
+      </div>
+
+      <div id="your-first-visit" data-section="your-first-visit">
+        <FirstVisitSteps content={content.firstVisit} />
       </div>
 
       <div id="testimonial" data-section="testimonial">
