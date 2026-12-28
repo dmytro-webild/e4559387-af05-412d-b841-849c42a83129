@@ -366,7 +366,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Obturations dentaires",
           ],
           imageSrc:
-            "https://img.b2bpic.net/free-photo/closeup-african-american-pediatrician-doctor-writing-ill-diagnostic-clipboard-explaining-healthcare-treatment-parent-clinical-appointment-hospital-office-therapist-with-face-mask_482257-28718.jpg",
+            "photo://dentist examining patient teeth during dental checkup in modern clinic",
           imageAlt: "Consultation et examen préventif en dentisterie générale",
           ctaText: "Prendre rendez-vous",
           featuredInOverview: true,
@@ -474,7 +474,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Traitement Perio Protect",
           ],
           imageSrc:
-            "https://img.b2bpic.net/free-photo/female-doctor-standing-holding-box_107420-73955.jpg",
+            "photo://dental hygienist performing gum care cleaning treatment in clinic",
           imageAlt: "Soins parodontaux et santé des gencives en clinique",
           ctaText: "Prendre rendez-vous",
           featuredInOverview: true,
@@ -554,8 +554,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Protecteurs buccaux sportifs sur mesure",
           ],
           imageSrc:
-            "https://img.b2bpic.net/free-photo/young-female-holding-toy-teeth_23-2148396151.jpg",
-          imageAlt: "Young female holding toy teeth",
+            "photo://clear custom dental night guard mouth guard on clean tray",
+          imageAlt: "Gouttière dentaire et protecteur buccal sur mesure",
           ctaText: "Prendre rendez-vous",
         },
         {
@@ -611,7 +611,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         "Un environnement accueillant pour les enfants, les adultes et les aînés, guidé par l'écoute et la technologie moderne.",
       credit: "Clinique Denticare · 1500, avenue Atwater, Westmount",
       imageSrc:
-        "https://img.b2bpic.net/free-photo/two-leather-yellow-armchairs-coffee-table-restaurant_140725-8902.jpg",
+        "photo://modern dental clinic reception waiting room bright interior",
       imageAlt: "Espace d'accueil moderne et lumineux",
       items: [
         {
@@ -682,8 +682,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "Les caméras intraorales permettent de présenter clairement l'intérieur de la bouche au patient lors des explications cliniques.",
           imageSrc:
-            "https://img.b2bpic.net/free-photo/man-looking-computer-with-horizontal-green-screen-dentistry-cabinet-assistant-working-with-chroma-key-isolated-background-monitor-stomatological-care-checkup_482257-39879.jpg",
-          imageAlt: "Man looking at computer with horizontal green screen for dentistry at cabinet. Assistant working with chroma key and iso",
+            "photo://dentist reviewing tooth imaging on monitor in dental treatment room",
+          imageAlt: "Poste d'imagerie dentaire et écran de visualisation en salle de soin",
         },
         {
           id: "carivu",
@@ -1020,8 +1020,9 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       cta: "Book Visit",
       exploreLabel: "Explore all 11 dental services",
       overviewImageSrc:
-        "https://img.b2bpic.net/free-photo/happy-young-woman-sitting-dental-chair_23-2147862029.jpg",
-      overviewImageAlt: "Patient seated comfortably in a bright dental treatment room",
+        "https://img.b2bpic.net/free-photo/empty-cabinet-private-facility-equipped-with-x-ray-machine-modern-tools_482257-102935.jpg",
+      overviewImageAlt:
+        "Modern dental treatment room equipped for dental care in Westmount",
     },
     servicesShowcase: {
       eyebrow: "Our Dental Services",
@@ -1056,8 +1057,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Fillings",
           ],
           imageSrc:
-            "https://img.b2bpic.net/free-photo/dentist-treats-childs-tooth-using-rubber-dam-closeup-tooth-treatment_169016-67018.jpg",
-          imageAlt: "Preventive general dentistry appointment in clinic",
+            "photo://dentist examining patient teeth during dental checkup in modern clinic",
+          imageAlt: "Consultation and preventive examination in general dentistry",
           ctaText: "Book appointment",
           featuredInOverview: true,
         },
@@ -1078,8 +1079,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "CEREC restorations",
           ],
           imageSrc:
-            "https://img.b2bpic.net/free-photo/young-woman-smiling-while-posing_176474-95622.jpg",
-          imageAlt: "Natural smiling portrait highlighting cosmetic dentistry care",
+            "https://img.b2bpic.net/free-photo/young-latin-woman-smiling-confident-standing-street_839833-34758.jpg",
+          imageAlt: "Natural, bright smile after cosmetic dental care",
           ctaText: "Book appointment",
           featuredInOverview: true,
         },
@@ -1097,8 +1098,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Damon braces",
           ],
           imageSrc:
-            "https://img.b2bpic.net/free-photo/dentist-showing-dental-jaw-female-patient-clinic_23-2147862036.jpg",
-          imageAlt: "Dentist discussing orthodontic alignment with a patient",
+            "https://img.b2bpic.net/free-photo/dentist-talking-worried-woman-dental-checkup_329181-20771.jpg",
+          imageAlt: "Dentist discussing an orthodontic plan with a patient",
           ctaText: "Book appointment",
           featuredInOverview: true,
         },
@@ -1119,8 +1120,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Implant-supported dentures",
           ],
           imageSrc:
-            "https://img.b2bpic.net/free-photo/female-dentist-holding-dental-model-hands-concept-dentistry-dental-treatment_169016-67216.jpg",
-          imageAlt: "Dentist reviewing a dental model for implant planning",
+            "https://img.b2bpic.net/free-photo/top-view-career-guidance-items-dentists_23-2149443487.jpg",
+          imageAlt: "Tools and planning model for dental implants",
           ctaText: "Book appointment",
           featuredInOverview: true,
         },
@@ -1141,9 +1142,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Amalgam fillings",
           ],
           imageSrc:
-            "https://img.b2bpic.net/free-photo/macro-photography-beautiful-female-smile-with-white-healthy-teeth_651396-3429.jpg",
-          imageAlt:
-            "Macro photography of a beautiful female smile with white healthy teeth",
+            "https://img.b2bpic.net/free-photo/dentist-showing-model-teeth-female-patient_107420-65408.jpg",
+          imageAlt: "Dentist showing model teeth to female patient",
           ctaText: "Book appointment",
         },
         {
@@ -1163,8 +1163,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Perio Protect",
           ],
           imageSrc:
-            "https://img.b2bpic.net/free-photo/dentist-cleaning-child-s-teeth_23-2149195899.jpg",
-          imageAlt: "Periodontal gum care and preventive dental treatment",
+            "photo://dental hygienist performing gum care cleaning treatment in clinic",
+          imageAlt: "Periodontal and gum health care in clinic",
           ctaText: "Book appointment",
           featuredInOverview: true,
         },
@@ -1184,8 +1184,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Care aimed at preserving natural teeth",
           ],
           imageSrc:
-            "https://img.b2bpic.net/free-photo/dentist-preparing-work-patient_23-2148338154.jpg",
-          imageAlt: "Dentist preparing for a calm root canal therapy visit",
+            "https://img.b2bpic.net/free-photo/well-organized-empty-medical-cabinet-ready-healthcare-services_482257-124048.jpg",
+          imageAlt: "Dental treatment room prepared for root canal therapy",
           ctaText: "Book appointment",
         },
         {
@@ -1223,8 +1223,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Chronic jaw pain management",
           ],
           imageSrc:
-            "https://img.b2bpic.net/free-photo/female-patient-looking-dental-mold-with-orthodontist_23-2148985830.jpg",
-          imageAlt: "Female patient looking at dental mold with orthodontist",
+            "https://img.b2bpic.net/free-photo/woman-dentist_23-2148105060.jpg",
+          imageAlt: "Jaw joint assessment in the dental clinic",
           ctaText: "Book appointment",
         },
         {
@@ -1241,8 +1241,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Custom sports mouth guards",
           ],
           imageSrc:
-            "https://img.b2bpic.net/free-photo/close-up-dentist-instruments_23-2151053323.jpg",
-          imageAlt: "Close up on dentist instruments",
+            "photo://clear custom dental night guard mouth guard on clean tray",
+          imageAlt: "Custom-fitted dental night guard and sports mouth guard",
           ctaText: "Book appointment",
         },
         {
@@ -1259,8 +1259,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "ViziLite Pro oral screening",
           ],
           imageSrc:
-            "https://img.b2bpic.net/free-photo/beautiful-girl-dentist_1157-18615.jpg",
-          imageAlt: "Beautiful girl in a dentist",
+            "https://img.b2bpic.net/free-photo/attractive-patient-redviolet-dress-laying-dental-chair-while-female-dentist-treating-her-teeth-with-special-instruments_627829-9769.jpg",
+          imageAlt: "Patient in dental chair during an oral screening exam with dentist",
           ctaText: "Book appointment",
         },
       ],
@@ -1297,8 +1297,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         "A welcoming environment for children, adults, and seniors, built on personalized care and modern dental technology.",
       credit: "Clinique Denticare · 1500 Atwater Avenue, Westmount",
       imageSrc:
-        "https://img.b2bpic.net/free-photo/3d-rendering-business-meeting-yellow-working-room-with-stair_105762-1996.jpg",
-      imageAlt: "3d rendering business meeting and yellow working room with stair",
+        "photo://modern dental clinic reception waiting room bright interior",
+      imageAlt: "Bright, modern reception and waiting area",
       items: [
         {
           title: "Modern treatment suite",
@@ -1309,8 +1309,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         {
           title: "Westmount reception",
           imageSrc:
-            "https://img.b2bpic.net/free-photo/watercolor-hospital-health-care-illustration_23-2151621088.jpg",
-          imageAlt: "Watercolor hospital health care illustration",
+            "https://img.b2bpic.net/free-photo/portrait-smiling-front-desk-receptionist-waiting-greet-patients-private-practice-clinic-lobby-professional-healthcare-worker-offering-support-hospital-appointments_482257-46746.jpg",
+          imageAlt: "Modern clinic reception desk in Westmount",
         },
         {
           title: "Consultation space",
@@ -1344,8 +1344,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "Waterlase MD laser technology is available to support selected dental treatments as recommended by your dentist.",
           imageSrc:
-            "https://img.b2bpic.net/free-photo/dentist-hands-holding-endodontic-endomotor-handpiece_651396-3128.jpg",
-          imageAlt: "Dentist hands holding endodontic endomotor handpiece",
+            "https://img.b2bpic.net/free-photo/close-up-dentist-instruments_23-2151053264.jpg",
+          imageAlt: "Close up on dentist instruments",
         },
         {
           id: "digital-radiography",
@@ -1368,8 +1368,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "Intraoral cameras allow patients and dentists to view clear close-up images of teeth and gums together on screen.",
           imageSrc:
-            "https://img.b2bpic.net/free-photo/dentist-doctor-patient-looking-digital-teeh-x-ray-dental-office-person-pov-stomatology-wearing-protective-face-mask-gloves-pointing-teeth-radiography-stomatological-clinic_482257-13097.jpg",
-          imageAlt: "Dentist doctor and patient looking at digital teeh x-ray in dental office, person pov. Stomatology wearing protective fa",
+            "photo://dentist reviewing tooth imaging on monitor in dental treatment room",
+          imageAlt: "Dental workstation monitor in the treatment room for visual imaging",
         },
         {
           id: "carivu",
@@ -1380,8 +1380,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "CariVu is used alongside clinical examinations to assist in observing tooth structure and detecting caries.",
           imageSrc:
-            "https://img.b2bpic.net/free-photo/close-up-dentist-using-instruments_23-2151053276.jpg",
-          imageAlt: "Close up on dentist using instruments",
+            "https://img.b2bpic.net/free-photo/male-doctor-showing-xray-pictures-teeth-tablet_651396-1391.jpg",
+          imageAlt: "Caries screening using dental imaging on a tablet",
         },
         {
           id: "velscope",
@@ -1392,8 +1392,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "VELscope supports oral screening examinations by helping clinicians examine oral tissues alongside a routine visual check.",
           imageSrc:
-            "https://img.b2bpic.net/free-photo/doctor-examining-patient_1170-2120.jpg",
-          imageAlt: "Doctor examining a patient",
+            "https://img.b2bpic.net/free-photo/dentist-doing-dental-treatment-female-patient_23-2147862072.jpg",
+          imageAlt: "Dentist performing an oral examination on a female patient",
         },
         {
           id: "biojva",
@@ -1404,8 +1404,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "BioJVA supports TMJ assessments by evaluating jaw joint vibration and function during examination.",
           imageSrc:
-            "https://img.b2bpic.net/free-photo/dentist-taking-female-patients-tooth-x-ray_107420-73925.jpg",
-          imageAlt: "Dentist taking a female patients tooth x-ray",
+            "https://img.b2bpic.net/free-photo/close-up-dentist-instruments_23-2151053320.jpg",
+          imageAlt: "Diagnostic instruments for jaw joint analysis",
         },
         {
           id: "biotens",
@@ -1542,8 +1542,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         },
       ],
       imageSrc:
-        "https://img.b2bpic.net/free-photo/digital-lavender-style-interior-design_23-2151561227.jpg",
-      imageAlt: "Digital lavender style interior design",
+        "https://img.b2bpic.net/free-photo/top-view-hospital-reception-diverse-group-people-waiting-doctor-appointment-while-talking-about-medical-problems-professional-nurse-checking-appointment-mother-child_482257-45912.jpg",
+      imageAlt: "Patients in a welcoming clinic reception area",
     },
     contact: {
       title: "Book Your Visit",
@@ -1650,9 +1650,9 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       cardTitle: "Need Emergency Dental Service?",
       cardCallPrefix: "Call",
       cardImageSrc:
-        "https://img.b2bpic.net/free-photo/girl-complaining-about-toothache-dentist-office_651396-1711.jpg",
+        "https://img.b2bpic.net/free-photo/female-doctor-sitting-beside-patient-dental-office_651396-3411.jpg",
       cardImageAlt:
-        "Girl complaining about toothache in dentist office",
+        "Female doctor sitting beside patient in dental office",
       conditions: [
         "Toothache or Extreme Pain",
         "Cracked, Broken or Chipped Tooth",
