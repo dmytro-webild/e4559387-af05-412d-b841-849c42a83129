@@ -76,8 +76,12 @@ export type TeamMember = {
 
 export type ClinicInfo = {
   name: string;
+  logoSrc: string;
   phoneDisplay: string;
   phoneHref: string;
+  faxDisplay: string;
+  faxHref: string;
+  metro: string;
   email: string;
   emailHref: string;
   website: string;
@@ -104,8 +108,13 @@ export type ClinicInfo = {
 
 export const CLINIC_INFO: ClinicInfo = {
   name: clinicInfoData.name,
+  logoSrc:
+    "https://storage.googleapis.com/webild/users/user_3NosEXHUths7VHk9ulSCHsGiE5H/uploaded-1798465336877-t4ilo2ff.png",
   phoneDisplay: clinicInfoData.contact.phoneDisplay,
   phoneHref: clinicInfoData.contact.phoneHref,
+  faxDisplay: clinicInfoData.contact.faxDisplay,
+  faxHref: clinicInfoData.contact.faxHref,
+  metro: clinicInfoData.contact.metro,
   email: clinicInfoData.contact.email,
   emailHref: clinicInfoData.contact.emailHref,
   website: clinicInfoData.contact.website,
@@ -269,6 +278,27 @@ export type SiteContent = {
     appointmentText: string;
     columns: { title: string; links: { text: string; href: string }[] }[];
   };
+  emergencyPage: {
+    eyebrow: string;
+    title: string;
+    script: string;
+    introBeforePhone: string;
+    introAfterPhone: string;
+    cardEyebrow: string;
+    cardTitle: string;
+    cardCallPrefix: string;
+    cardImageSrc: string;
+    cardImageAlt: string;
+    conditions: string[];
+    officeTitle: string;
+    contactTitle: string;
+    telLabel: string;
+    faxLabel: string;
+    hoursTitle: string;
+    callCtaText: string;
+    bookCtaText: string;
+    backHomeText: string;
+  };
 };
 
 export const SITE_CONTENT: Record<Language, SiteContent> = {
@@ -283,6 +313,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         { name: "Notre mission", href: "#our-clinic" },
         { name: "Technologie", href: "#our-technology" },
         { name: "Équipe", href: "#team-framed-portraits" },
+        { name: "Urgence", href: "/emergency" },
         { name: "Contact", href: "#first-visit" },
       ],
     },
@@ -544,18 +575,20 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           icon: "phone",
           title: "Urgence dentaire",
           shortDescription:
-            "Assistance pour les urgences dentaires à Westmount et Montréal.",
+            "Assistance rapide pour les urgences dentaires à Westmount et Montréal.",
           expandedIntro:
-            "En situation d'urgence dentaire, notre équipe est disponible par téléphone pour vous orienter et organiser une assistance clinique.",
+            "Si vous vivez une urgence dentaire, appelez directement notre clinique au 514-933-6800 et nous ferons tout notre possible pour vous accueillir rapidement.",
           treatments: [
-            "Assistance en cas d'urgence dentaire",
-            "Contact téléphonique direct : 514-933-6800",
-            "Demande de rendez-vous en ligne disponible",
+            "Mal de dents ou douleur intense",
+            "Dent fissurée, cassée ou ébréchée",
+            "Obturation cassée ou perdue",
+            "Infection, abcès ou couronne descellée",
+            "Urgences orthodontiques, extractions et traitements de canal",
           ],
           imageSrc:
             "https://img.b2bpic.net/free-photo/portrait-pretty-medical-nurse-smiling-camera-hospital-office-wearing-blue-uniform-healthcare-practitioner-sitting-desk-using-computer-modern-clinic-looking-monitor-medicine_482257-15886.jpg",
           imageAlt: "Accueil de la clinique prêt à répondre aux appels d'urgence dentaire",
-          ctaText: "Demander un rendez-vous",
+          ctaText: "Page urgence dentaire",
           featuredInOverview: true,
           isEmergency: true,
         },
@@ -930,7 +963,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           title: "Services",
           links: [
             { text: "Les 12 services", href: "#services-details" },
-            { text: "Urgence dentaire", href: "#emergency-dentistry" },
+            { text: "Urgence dentaire", href: "/emergency" },
             { text: "Technologies", href: "#our-technology" },
           ],
         },
@@ -953,6 +986,41 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         },
       ],
     },
+    emergencyPage: {
+      eyebrow: "Soins urgents · Westmount",
+      title: "Service d'urgence dentaire",
+      script: "assistance rapide",
+      introBeforePhone:
+        "Si vous faites face à l'une des urgences dentaires suivantes, veuillez appeler notre clinique au ",
+      introAfterPhone:
+        " et nous ferons tout notre possible pour vous recevoir dans les plus brefs délais :",
+      cardEyebrow: "Urgence dentaire",
+      cardTitle: "Besoin d'un service d'urgence dentaire ?",
+      cardCallPrefix: "Appelez le",
+      cardImageSrc:
+        "https://img.b2bpic.net/free-photo/female-doctor-sitting-beside-patient-dental-office_651396-3411.jpg",
+      cardImageAlt:
+        "Female doctor sitting beside patient in dental office",
+      conditions: [
+        "Mal de dents ou douleur intense",
+        "Dent fissurée, cassée ou ébréchée",
+        "Obturation cassée ou perdue",
+        "Infection ou abcès",
+        "Couronne, pont ou implant cassé ou descellé",
+        "Urgences orthodontiques",
+        "Extractions",
+        "Ajustement de prothèses dentaires",
+        "Traitements de canal",
+      ],
+      officeTitle: "Clinique",
+      contactTitle: "Contact",
+      telLabel: "Tél.",
+      faxLabel: "Téléc.",
+      hoursTitle: "Heures d'ouverture",
+      callCtaText: "Appeler maintenant",
+      bookCtaText: "Prendre rendez-vous en ligne",
+      backHomeText: "Retour à l'accueil",
+    },
   },
   en: {
     nav: {
@@ -965,6 +1033,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         { name: "Our Mission", href: "#our-clinic" },
         { name: "Technology", href: "#our-technology" },
         { name: "Team", href: "#team-framed-portraits" },
+        { name: "Emergency", href: "/emergency" },
         { name: "Contact", href: "#first-visit" },
       ],
     },
@@ -1221,18 +1290,20 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           category: "urgent",
           icon: "phone",
           title: "Emergency Dentistry",
-          shortDescription: "Dental emergency assistance.",
+          shortDescription: "Prompt dental emergency assistance in Westmount and Montreal.",
           expandedIntro:
-            "Reach Clinique Denticare directly by phone for dental emergency assistance or request an appointment online.",
+            "If you are experiencing a dental emergency, call our office directly at 514-933-6800 and we will do our best to accommodate you as soon as possible.",
           treatments: [
-            "Dental emergency assistance",
-            "Direct phone: 514-933-6800",
-            "Online appointment request page",
+            "Toothache or extreme pain",
+            "Cracked, broken or chipped tooth",
+            "Broken or lost filling",
+            "Infection, abscess, or loose crown",
+            "Orthodontic emergencies, extractions & root canals",
           ],
           imageSrc:
             "photo://welcoming dental clinic reception desk calm lighting healthcare assistance",
           imageAlt: "Welcoming dental clinic desk for emergency assistance",
-          ctaText: "Book appointment",
+          ctaText: "Emergency page",
           featuredInOverview: true,
           isEmergency: true,
         },
@@ -1606,7 +1677,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           title: "Services",
           links: [
             { text: "All 12 services", href: "#services-details" },
-            { text: "Emergency dentistry", href: "#emergency-dentistry" },
+            { text: "Emergency dentistry", href: "/emergency" },
             { text: "Dental technology", href: "#our-technology" },
           ],
         },
@@ -1628,6 +1699,41 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           ],
         },
       ],
+    },
+    emergencyPage: {
+      eyebrow: "Urgent Care · Westmount",
+      title: "Emergency Dental Service",
+      script: "prompt care",
+      introBeforePhone:
+        "If you are experiencing any of the following dental emergencies, please be sure to call our office at ",
+      introAfterPhone:
+        " and we will do our best to accommodate you as soon as possible:",
+      cardEyebrow: "Emergency Care",
+      cardTitle: "Need Emergency Dental Service?",
+      cardCallPrefix: "Call",
+      cardImageSrc:
+        "https://img.b2bpic.net/free-photo/girl-complaining-about-toothache-dentist-office_651396-1711.jpg",
+      cardImageAlt:
+        "Girl complaining about toothache in dentist office",
+      conditions: [
+        "Toothache or Extreme Pain",
+        "Cracked, Broken or Chipped Tooth",
+        "Broken or Lost Filling",
+        "Infection or Abscess",
+        "Broken or Loose Crown, Bridge or Implant",
+        "Orthodontic Emergencies",
+        "Extractions",
+        "Adjustment of Dentures",
+        "Root Canals",
+      ],
+      officeTitle: "Office",
+      contactTitle: "Contact",
+      telLabel: "Tel",
+      faxLabel: "Fax",
+      hoursTitle: "Open hours",
+      callCtaText: "Call now",
+      bookCtaText: "Book appointment online",
+      backHomeText: "Back to home",
     },
   },
 };

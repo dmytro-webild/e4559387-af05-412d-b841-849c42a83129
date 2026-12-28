@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   Activity,
@@ -114,15 +115,13 @@ function ServiceCard({
                 <Phone className="size-4" aria-hidden="true" />
                 <span>{CLINIC_INFO.phoneDisplay}</span>
               </a>
-              <a
-                href={CLINIC_INFO.appointmentUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/emergency"
                 className="inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-full border border-deep-foreground/55 px-7 py-3 font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.14em] text-deep-foreground transition-colors duration-300 hover:bg-deep-foreground/15"
               >
                 <span>{service.ctaText}</span>
                 <ArrowRight className="size-3.5" aria-hidden="true" />
-              </a>
+              </Link>
             </div>
 
             <button

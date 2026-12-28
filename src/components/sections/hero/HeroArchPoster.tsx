@@ -263,11 +263,11 @@ const HeroArchPoster = ({
               <div
                 className={
                   hasLabels
-                    ? "relative order-1 col-span-2 flex flex-col items-center lg:order-2 lg:col-span-1 lg:col-start-2"
-                    : "relative flex flex-col items-center"
+                    ? "relative order-1 col-span-2 flex translate-y-[5svh] flex-col items-center lg:order-2 lg:col-span-1 lg:col-start-2"
+                    : "relative flex translate-y-[5svh] flex-col items-center"
                 }
               >
-                <h1 aria-label={title} style={fit} className="w-min text-center text-[length:min(18vw,var(--fit))] leading-[0.9] lg:text-[length:min(clamp(3rem,1.2rem+6.2vw,7rem),var(--fit-lg))]">
+                <h1 aria-label={title} style={fit} className="w-min origin-center scale-x-[1.05] text-center text-[length:min(18vw,var(--fit))] leading-[0.9] lg:text-[length:min(clamp(3rem,1.2rem+6.2vw,7rem),var(--fit-lg))]">
                   <div aria-hidden="true">
                     {words.flatMap((word, wi) => [
                       <div key={wi} className="inline-block overflow-hidden whitespace-nowrap pb-[0.04em] align-top">
@@ -373,7 +373,7 @@ const HeroArchPoster = ({
                   href={cta.href}
                   target={/^https?:\/\//i.test(cta.href) ? "_blank" : undefined}
                   rel={/^https?:\/\//i.test(cta.href) ? "noopener noreferrer" : undefined}
-                  className="group relative flex size-[6.25rem] flex-col items-center justify-center gap-1 rounded-full bg-deep/80 text-deep-foreground backdrop-blur-md transition-[transform,background-color] duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:scale-105 hover:bg-deep focus-visible:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none lg:size-[7.25rem]"
+                  className="group relative flex size-[6.25rem] flex-col items-center justify-center gap-1 rounded-full bg-deep/80 text-deep-foreground backdrop-blur-md transition-transform duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:scale-105 focus-visible:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none lg:size-[7.25rem]"
                 >
                   <svg
                     aria-hidden="true"
