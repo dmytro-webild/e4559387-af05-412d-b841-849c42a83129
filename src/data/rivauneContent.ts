@@ -212,8 +212,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       labelRight: "Approche humaine",
       marquee: ["Soins doux", "Écoute attentive", "Technologie moderne"],
       imageSrc:
-        "photo://bright modern luxury dental clinic reception interior calm navy blue white architecture",
-      imageAlt: "Réception lumineuse et moderne de la clinique dentaire Rivaune à Montréal",
+        "https://img.b2bpic.net/free-photo/waiting-room-lobby-with-empty-reception-counter-desk-give-help-support-patients-with-consultation-appointments-professional-treatment-space-with-checkup-visits-clinical-exam_482257-50526.jpg",
+      imageAlt: "Waiting room lobby with empty reception counter desk to give help and support to patients with consultation appointments",
       cta: "Prendre RDV",
     },
     servicesNight: {
@@ -221,9 +221,9 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       cta: "Prendre RDV",
       exploreLabel: "Voir les détails des soins",
       overviewImageSrc:
-        "photo://modern serene dental clinic treatment room soft daylight calm interior architecture",
+        "https://img.b2bpic.net/free-photo/empty-cabinet-private-facility-equipped-with-x-ray-machine-modern-tools_482257-102935.jpg",
       overviewImageAlt:
-        "Salle de soin dentaire moderne baignée de lumière naturelle chez Rivaune",
+        "Empty cabinet in a private facility equipped with x ray machine and modern tools",
     },
     servicesShowcase: {
       eyebrow: "Nos soins dentaires",
@@ -265,8 +265,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           whenToConsider:
             "Pour votre examen périodique, un nettoyage de routine, une sensibilité nouvelle ou le suivi de toute la famille.",
           imageSrc:
-            "photo://dentist performing gentle routine dental checkup smiling adult patient modern blue clinic",
-          imageAlt: "Dentiste effectuant un examen dentaire de routine dans un climat rassurant",
+            "https://img.b2bpic.net/free-photo/closeup-african-american-pediatrician-doctor-writing-ill-diagnostic-clipboard-explaining-healthcare-treatment-parent-clinical-appointment-hospital-office-therapist-with-face-mask_482257-28718.jpg",
+          imageAlt: "Closeup of african american pediatrician doctor writing ill diagnostic on clipboard explaining healthcare treatment to p",
           ctaText: "Réserver un examen",
         },
         {
@@ -288,8 +288,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           whenToConsider:
             "Si vous souhaitez raviver la teinte de vos dents, adoucir des irrégularités ou discuter de la forme de votre sourire.",
           imageSrc:
-            "photo://confident woman natural bright healthy smile soft light portrait minimal clean",
-          imageAlt: "Femme affichant un sourire naturel et lumineux",
+            "https://img.b2bpic.net/free-photo/young-latin-woman-smiling-confident-standing-street_839833-34758.jpg",
+          imageAlt: "Young latin woman smiling confident standing at street",
           ctaText: "Discuter de mon sourire",
         },
         {
@@ -311,7 +311,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           whenToConsider:
             "Si vous avez une ou plusieurs dents manquantes et recherchez une solution fixe pour retrouver confort et fonction.",
           imageSrc:
-            "photo://modern dental implant model clean minimalist medical consultation room blue white",
+            "https://img.b2bpic.net/free-photo/top-view-career-guidance-items-dentists_23-2149443487.jpg",
           imageAlt: "Modèle de planification d'implant dentaire dans une salle de consultation moderne",
           ctaText: "Planifier une évaluation",
         },
@@ -334,7 +334,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           whenToConsider:
             "Si vous remarquez un léger chevauchement ou des espaces entre vos dents et préférez une approche discrète.",
           imageSrc:
-            "photo://clear orthodontic dental aligner tray held gently clean light blue minimal aesthetic",
+            "https://img.b2bpic.net/free-photo/dentures-placed-table-laboratory_1150-19651.jpg",
           imageAlt: "Gouttière d'alignement dentaire transparente présentée sur un fond clair",
           ctaText: "Vérifier mon admissibilité",
         },
@@ -357,8 +357,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           whenToConsider:
             "Pour un suivi orthodontique chez l'enfant, des dents qui se chevauchent ou une gêne liée à l'occlusion.",
           imageSrc:
-            "photo://dentist consulting patient orthodontic treatment plan screen modern clinic bright",
-          imageAlt: "Dentiste présentant un plan de traitement orthodontique à un patient",
+            "https://img.b2bpic.net/free-photo/dentist-talking-worried-woman-dental-checkup_329181-20771.jpg",
+          imageAlt: "Dentist talking to worried woman during dental checkup",
           ctaText: "Demander une consultation",
         },
         {
@@ -380,8 +380,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           whenToConsider:
             "En cas de douleur persistante au chaud ou au froid, de sensibilité à la mastication ou sur recommandation après examen.",
           imageSrc:
-            "photo://calm modern dental examination room soft daylight comfortable patient chair blue",
-          imageAlt: "Salle de soin apaisante équipée pour des traitements dentaires délicats",
+            "https://img.b2bpic.net/free-photo/well-organized-empty-medical-cabinet-ready-healthcare-services_482257-124048.jpg",
+          imageAlt: "Well organized empty medical cabinet ready for healthcare services",
           ctaText: "Prendre rendez-vous",
         },
         {
@@ -403,8 +403,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           whenToConsider:
             "Si vous remarquez des saignements au brossage ou à la soie dentaire, de l'inconfort ou une sensibilité des gencives.",
           imageSrc:
-            "photo://dental hygienist speaking kindly with smiling patient modern clean clinic",
-          imageAlt: "Hygiéniste dentaire discutant de santé des gencives avec une patiente",
+            "https://img.b2bpic.net/free-photo/female-doctor-standing-holding-box_107420-73955.jpg",
+          imageAlt: "Female doctor standing and holding a box",
           ctaText: "Consulter pour mes gencives",
         },
         {
@@ -432,7 +432,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Plombage ou couronne tombé",
           ],
           imageSrc:
-            "photo://welcoming dental clinic reception desk calm lighting healthcare assistance",
+            "https://img.b2bpic.net/free-photo/portrait-pretty-medical-nurse-smiling-camera-hospital-office-wearing-blue-uniform-healthcare-practitioner-sitting-desk-using-computer-modern-clinic-looking-monitor-medicine_482257-15886.jpg",
           imageAlt: "Accueil de la clinique dentaire prêt à répondre aux demandes d'urgence",
           ctaText: "Demander une visite urgente",
           isEmergency: true,
@@ -470,32 +470,32 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       quote: "Un environnement moderne et accueillant, conçu pour des soins dentaires attentifs et sans précipitation.",
       credit: "Rivaune — Clinique dentaire, Montréal",
       imageSrc:
-        "photo://architectural modern dental clinic lounge daylight minimalist glass wood blue accents",
+        "https://img.b2bpic.net/free-photo/two-leather-yellow-armchairs-coffee-table-restaurant_140725-8902.jpg",
       imageAlt: "Espace lounge et couloir lumineux d'une clinique dentaire moderne",
       items: [
         {
           title: "Salle de soin lumineuse",
           imageSrc:
-            "photo://bright minimalist private dental treatment suite ergonomic chair clean white architecture",
-          imageAlt: "Suite de soin dentaire privée, lumineuse et épurée",
+            "https://img.b2bpic.net/free-photo/senior-orthodontist-woman-with-face-mask-explaining-dentistry-radiography-patient-discussing-oral-treatment-prevent-infection-medical-examination-dental-office-stomatology-concept_482257-39544.jpg",
+          imageAlt: "Senior orthodontist woman with face mask explaining dentistry radiography to patient discussing oral treatment to preven",
         },
         {
           title: "Accueil chaleureux",
           imageSrc:
-            "photo://minimalist luxury dental clinic reception desk white stone soft blue light",
+            "https://img.b2bpic.net/free-photo/nobody-cabinet-with-documents-computer_482257-27156.jpg",
           imageAlt: "Comptoir d'accueil moderne et épuré de la clinique",
         },
         {
           title: "Espace consultation",
           imageSrc:
-            "photo://dentist discussing digital xray on screen with patient clean modern room",
+            "https://img.b2bpic.net/free-photo/professional-medic-woman-patient-medical-consultation_482257-118066.jpg",
           imageAlt: "Consultation personnalisée avec visualisation des images à l'écran",
         },
         {
           title: "Stérilisation et rigueur",
           imageSrc:
-            "photo://organized sterile modern dental instruments stainless steel clean clinical surface",
-          imageAlt: "Instruments dentaires préparés avec soin dans un environnement propre",
+            "https://img.b2bpic.net/free-photo/dentist-takes-instruments-doctor-protective-gloves-tool-lies-table_1157-40910.jpg",
+          imageAlt: "Dentist takes the instruments. Doctor in protective gloves.Tool lies on the table",
         },
       ],
     },
@@ -518,8 +518,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Les radiographies numériques permettent de visualiser rapidement vos dents et les structures environnantes directement sur l'écran de la salle de soin, sans attente inutile.",
           patientBenefit: "Un examen plus fluide et des explications illustrées sur-le-champ.",
           imageSrc:
-            "photo://dentist reviewing digital dental xray monitor clean blue clinic",
-          imageAlt: "Écran affichant une radiographie dentaire numérique en haute clarté",
+            "https://img.b2bpic.net/free-photo/young-male-dentist-examining-x-ray-with-female-patient_107420-74130.jpg",
+          imageAlt: "Young male dentist examining X-ray with the female patient",
         },
         {
           id: "intraoral-cameras",
@@ -531,7 +531,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Cette petite caméra montre en gros plan l'intérieur de votre bouche sur l'écran. C'est beaucoup plus simple de comprendre une petite fissure, une usure ou un besoin de soin quand on peut l'observer soi-même.",
           patientBenefit: "Des décisions éclairées en toute transparence, sans termes compliqués.",
           imageSrc:
-            "photo://dental intraoral camera close up modern bright examination room",
+            "https://img.b2bpic.net/free-photo/high-angle-dental-tools-arrangement_23-2149164339.jpg",
           imageAlt: "Caméra intraorale moderne utilisée lors d'une consultation dentaire",
         },
         {
@@ -544,8 +544,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Pour des interventions choisies — notamment certains soins des gencives ou petites retouches — le laser dentaire peut offrir une approche plus délicate que les instruments traditionnels.",
           patientBenefit: "Une option confortable et précise lorsque votre situation s'y prête.",
           imageSrc:
-            "photo://modern dental microscope laser medical equipment white blue minimal",
-          imageAlt: "Équipement dentaire de précision moderne dans un environnement clair",
+            "https://img.b2bpic.net/free-photo/young-hispanic-man-wearing-scientist-uniform-using-microscope-laboratory_839833-4089.jpg",
+          imageAlt: "Young hispanic man wearing scientist uniform using microscope at laboratory",
         },
         {
           id: "3d-imaging",
@@ -557,7 +557,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "L'imagerie 3D offre une perspective en volume de vos mâchoires et de vos dents. Elle est particulièrement utile pour évaluer avec soin l'emplacement et les étapes d'un projet d'implant dentaire.",
           patientBenefit: "Une planification plus complète et rassurante avant d'entreprendre un soin.",
           imageSrc:
-            "photo://3d dental cbct scanner modern radiology room clean white interior",
+            "https://img.b2bpic.net/free-photo/dentist-equipment_23-2148105074.jpg",
           imageAlt: "Système d'imagerie dentaire 3D dans une clinique contemporaine",
         },
       ],
@@ -676,7 +676,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         },
       ],
       imageSrc:
-        "photo://bright serene modern dental clinic waiting area soft daylight blue navy interior",
+        "https://img.b2bpic.net/free-photo/abstract-blur-hospital-clinic-interior_1203-7891.jpg",
       imageAlt: "Espace d'accueil lumineux et apaisant de la clinique dentaire",
     },
     contact: {
@@ -715,8 +715,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         "Douleur sévère, enflure ou dent cassée : appelez-nous directement pour un accompagnement rapide.",
       emergencyCalloutButton: "Appeler maintenant",
       imageSrc:
-        "photo://calm modern dental clinic consultation room daylight welcoming architecture minimalist",
-      imageAlt: "Espace de consultation calme et accueillant chez Rivaune — Clinique dentaire à Montréal",
+        "https://img.b2bpic.net/free-photo/close-up-dentist-pointing-digital-tablet-screen-female-patient_23-2147879190.jpg",
+      imageAlt: "Close-up of a dentist pointing on digital tablet screen to female patient",
     },
     footer: {
       brand: "Rivaune — Clinique dentaire",
@@ -773,8 +773,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       labelRight: "Human care",
       marquee: ["Gentle care", "Clear guidance", "Modern technology"],
       imageSrc:
-        "photo://bright modern luxury dental clinic reception interior calm navy blue white architecture",
-      imageAlt: "Bright and modern reception at Rivaune Dental Clinic in Montreal",
+        "https://img.b2bpic.net/free-photo/patients-sitting-chairs-waiting-room-stomatological-clinic-filling-stomatological-forms-while-doctor-working-background-concept-crowded-professional-orthodontist-reception-office_482257-3587.jpg",
+      imageAlt: "Patients sitting on chairs in waiting room of stomatological clinic filling in stomatological forms while doctor working",
       cta: "Book Visit",
     },
     servicesNight: {
@@ -782,9 +782,9 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       cta: "Book Visit",
       exploreLabel: "Explore full service details",
       overviewImageSrc:
-        "photo://modern serene dental clinic treatment room soft daylight calm interior architecture",
+        "https://img.b2bpic.net/free-photo/happy-young-woman-sitting-dental-chair_23-2147862029.jpg",
       overviewImageAlt:
-        "Modern dental treatment room filled with natural daylight at Rivaune",
+        "Happy young woman sitting on dental chair",
     },
     servicesShowcase: {
       eyebrow: "Our Dental Services",
@@ -826,8 +826,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           whenToConsider:
             "For regular checkups, cleanings, mild sensitivity, or ongoing preventive care for the whole family.",
           imageSrc:
-            "photo://dentist performing gentle routine dental checkup smiling adult patient modern blue clinic",
-          imageAlt: "Dentist performing a routine dental checkup in a calm clinic",
+            "https://img.b2bpic.net/free-photo/dentist-treats-childs-tooth-using-rubber-dam-closeup-tooth-treatment_169016-67018.jpg",
+          imageAlt: "The dentist treats the childs tooth using a rubber dam closeup of tooth treatment",
           ctaText: "Book a checkup",
         },
         {
@@ -849,8 +849,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           whenToConsider:
             "When you would like to refresh tooth colour, smooth minor uneven edges, or explore personalized aesthetic options.",
           imageSrc:
-            "photo://confident woman natural bright healthy smile soft light portrait minimal clean",
-          imageAlt: "Woman with a natural, healthy smile in soft light",
+            "https://img.b2bpic.net/free-photo/young-woman-smiling-while-posing_176474-95622.jpg",
+          imageAlt: "Young woman smiling while posing",
           ctaText: "Explore smile options",
         },
         {
@@ -872,8 +872,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           whenToConsider:
             "If you are missing one or more teeth and want a fixed, long-term replacement solution to discuss with your dentist.",
           imageSrc:
-            "photo://modern dental implant model clean minimalist medical consultation room blue white",
-          imageAlt: "Dental implant model prepared for patient consultation",
+            "https://img.b2bpic.net/free-photo/female-dentist-holding-dental-model-hands-concept-dentistry-dental-treatment_169016-67216.jpg",
+          imageAlt: "Female dentist holding dental model in hands concept of dentistry and dental treatment",
           ctaText: "Plan a consultation",
         },
         {
@@ -895,8 +895,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           whenToConsider:
             "If you have mild crowding or spacing and prefer a discreet, flexible alignment option.",
           imageSrc:
-            "photo://clear orthodontic dental aligner tray held gently clean light blue minimal aesthetic",
-          imageAlt: "Removable clear dental aligner tray on a light minimalist background",
+            "https://img.b2bpic.net/free-photo/close-up-dentist-instruments_23-2151053313.jpg",
+          imageAlt: "Close up on dentist instruments",
           ctaText: "Ask about aligners",
         },
         {
@@ -918,8 +918,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           whenToConsider:
             "For a child's early orthodontic evaluation, crowded teeth, or concerns with how your upper and lower teeth meet.",
           imageSrc:
-            "photo://dentist consulting patient orthodontic treatment plan screen modern clinic bright",
-          imageAlt: "Dentist explaining an orthodontic treatment plan on screen",
+            "https://img.b2bpic.net/free-photo/dentist-showing-dental-jaw-female-patient-clinic_23-2147862036.jpg",
+          imageAlt: "Dentist showing dental jaw to female patient in clinic",
           ctaText: "Book an assessment",
         },
         {
@@ -941,8 +941,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           whenToConsider:
             "If you experience lingering sensitivity to hot or cold, tenderness when biting, or after an exam identifies deep decay.",
           imageSrc:
-            "photo://calm modern dental examination room soft daylight comfortable patient chair blue",
-          imageAlt: "Calm, bright dental treatment room designed for comfortable care",
+            "https://img.b2bpic.net/free-photo/dentist-preparing-work-patient_23-2148338154.jpg",
+          imageAlt: "Dentist preparing to work on a patient",
           ctaText: "Request an appointment",
         },
         {
@@ -964,8 +964,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           whenToConsider:
             "If you notice bleeding when brushing or flossing, gum soreness, or lingering sensitivity along the gumline.",
           imageSrc:
-            "photo://dental hygienist speaking kindly with smiling patient modern clean clinic",
-          imageAlt: "Dental hygienist discussing gum care with a patient",
+            "https://img.b2bpic.net/free-photo/dentist-cleaning-child-s-teeth_23-2149195899.jpg",
+          imageAlt: "Dentist cleaning childs teeth",
           ctaText: "Schedule gum care",
         },
         {
