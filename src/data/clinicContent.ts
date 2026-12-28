@@ -289,9 +289,9 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     hero: {
       title: "Clinique Denticare",
       script: "",
-      labelLeft: "Place Alexis Nihon",
+      labelLeft: "",
       labelRight: "",
-      marquee: ["Confort et sécurité", "Soins personnalisés", "Technologie moderne"],
+      marquee: [],
       imageSrc:
         "https://img.b2bpic.net/free-photo/waiting-room-lobby-with-empty-reception-counter-desk-give-help-support-patients-with-consultation-appointments-professional-treatment-space-with-checkup-visits-clinical-exam_482257-50526.jpg",
       imageAlt:
@@ -971,14 +971,14 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     hero: {
       title: "Clinique Denticare",
       script: "",
-      labelLeft: "Alexis Nihon Complex",
+      labelLeft: "",
       labelRight: "",
-      marquee: ["Comfort & safety", "Personalized care", "Modern technology"],
+      marquee: [],
       imageSrc:
         "https://img.b2bpic.net/free-photo/waiting-room-lobby-with-empty-reception-counter-desk-give-help-support-patients-with-consultation-appointments-professional-treatment-space-with-checkup-visits-clinical-exam_482257-50526.jpg",
       imageAlt:
         "Bright, welcoming reception area at Clinique Denticare in Westmount, Montreal",
-      cta: "Book Visit",
+      cta: "Book Now",
     },
     servicesNight: {
       ariaLabel: "Overview of Clinique Denticare dental services",

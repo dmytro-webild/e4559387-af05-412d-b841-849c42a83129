@@ -28,6 +28,10 @@ export default function HomePage() {
           labelLeft={content.hero.labelLeft}
           labelRight={content.hero.labelRight}
           marquee={content.hero.marquee}
+          cta={{
+            text: content.hero.cta,
+            href: CLINIC_INFO.appointmentUrl,
+          }}
           imageSrc={content.hero.imageSrc}
           imageAlt={content.hero.imageAlt}
           intro={false}
