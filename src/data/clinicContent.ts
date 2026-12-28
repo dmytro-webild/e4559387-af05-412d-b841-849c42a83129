@@ -431,9 +431,9 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Obturations en amalgame",
           ],
           imageSrc:
-            "photo://dental crown bridge restoration model clean clinic",
+            "https://img.b2bpic.net/free-photo/dentist-showing-model-teeth-female-patient_107420-65408.jpg",
           imageAlt:
-            "Modèle de couronne et de pont dentaires en clinique pour la dentisterie restauratrice",
+            "Dentist showing model teeth to female patient",
           ctaText: "Prendre rendez-vous",
         },
         {
@@ -1111,9 +1111,9 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Amalgam fillings",
           ],
           imageSrc:
-            "photo://dental crown bridge restoration model clean clinic",
+            "https://img.b2bpic.net/free-photo/macro-photography-beautiful-female-smile-with-white-healthy-teeth_651396-3429.jpg",
           imageAlt:
-            "Dental crown and bridge restoration model in a clean dental clinic",
+            "Macro photography of a beautiful female smile with white healthy teeth",
           ctaText: "Book appointment",
         },
         {
