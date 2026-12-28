@@ -623,7 +623,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         {
           title: "Accueil à Westmount",
           imageSrc:
-            "photo://welcoming modern dental clinic reception desk",
+            "https://img.b2bpic.net/free-photo/portrait-smiling-front-desk-receptionist-waiting-greet-patients-private-practice-clinic-lobby-professional-healthcare-worker-offering-support-hospital-appointments_482257-46746.jpg",
           imageAlt: "Comptoir d'accueil moderne de la clinique",
         },
         {
@@ -658,8 +658,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "Système laser Waterlase MD documenté à la clinique pour appuyer certains soins dentaires selon l'évaluation du dentiste.",
           imageSrc:
-            "photo://modern dental laser clinical equipment",
-          imageAlt: "Équipement optique et laser dentaire de précision",
+            "https://img.b2bpic.net/free-photo/close-up-dentist-instruments_23-2151053264.jpg",
+          imageAlt: "Close up on dentist instruments",
         },
         {
           id: "digital-radiography",
@@ -682,8 +682,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "Les caméras intraorales permettent de présenter clairement l'intérieur de la bouche au patient lors des explications cliniques.",
           imageSrc:
-            "photo://dental intraoral camera examination screen",
-          imageAlt: "Caméra intraorale et instruments de consultation dentaire",
+            "https://img.b2bpic.net/free-photo/man-looking-computer-with-horizontal-green-screen-dentistry-cabinet-assistant-working-with-chroma-key-isolated-background-monitor-stomatological-care-checkup_482257-39879.jpg",
+          imageAlt: "Man looking at computer with horizontal green screen for dentistry at cabinet. Assistant working with chroma key and iso",
         },
         {
           id: "carivu",
@@ -856,8 +856,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         },
       ],
       imageSrc:
-        "photo://bright modern dental clinic waiting area",
-      imageAlt: "Intérieur lumineux et apaisant de Clinique Denticare",
+        "https://img.b2bpic.net/free-photo/top-view-hospital-reception-diverse-group-people-waiting-doctor-appointment-while-talking-about-medical-problems-professional-nurse-checking-appointment-mother-child_482257-45912.jpg",
+      imageAlt: "Top view of hospital reception diverse group of people waiting for next doctor appointment while talking about medical p",
     },
     contact: {
       title: "Prendre rendez-vous",
@@ -1297,8 +1297,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         "A welcoming environment for children, adults, and seniors, built on personalized care and modern dental technology.",
       credit: "Clinique Denticare · 1500 Atwater Avenue, Westmount",
       imageSrc:
-        "https://img.b2bpic.net/free-photo/empty-cabinet-private-facility-equipped-with-x-ray-machine-modern-tools_482257-102935.jpg",
-      imageAlt: "Bright architectural interior of a modern dental clinic",
+        "https://img.b2bpic.net/free-photo/3d-rendering-business-meeting-yellow-working-room-with-stair_105762-1996.jpg",
+      imageAlt: "3d rendering business meeting and yellow working room with stair",
       items: [
         {
           title: "Modern treatment suite",
@@ -1309,8 +1309,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         {
           title: "Westmount reception",
           imageSrc:
-            "photo://welcoming modern dental clinic reception desk",
-          imageAlt: "Clean welcoming dental clinic reception desk",
+            "https://img.b2bpic.net/free-photo/watercolor-hospital-health-care-illustration_23-2151621088.jpg",
+          imageAlt: "Watercolor hospital health care illustration",
         },
         {
           title: "Consultation space",
@@ -1344,8 +1344,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "Waterlase MD laser technology is available to support selected dental treatments as recommended by your dentist.",
           imageSrc:
-            "photo://modern dental laser clinical equipment",
-          imageAlt: "Modern dental laser equipment in a clean bright clinic",
+            "https://img.b2bpic.net/free-photo/dentist-hands-holding-endodontic-endomotor-handpiece_651396-3128.jpg",
+          imageAlt: "Dentist hands holding endodontic endomotor handpiece",
         },
         {
           id: "digital-radiography",
@@ -1368,8 +1368,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "Intraoral cameras allow patients and dentists to view clear close-up images of teeth and gums together on screen.",
           imageSrc:
-            "photo://dental intraoral camera examination screen",
-          imageAlt: "Compact intraoral camera inside a dental examination room",
+            "https://img.b2bpic.net/free-photo/dentist-doctor-patient-looking-digital-teeh-x-ray-dental-office-person-pov-stomatology-wearing-protective-face-mask-gloves-pointing-teeth-radiography-stomatological-clinic_482257-13097.jpg",
+          imageAlt: "Dentist doctor and patient looking at digital teeh x-ray in dental office, person pov. Stomatology wearing protective fa",
         },
         {
           id: "carivu",
@@ -1542,8 +1542,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         },
       ],
       imageSrc:
-        "photo://bright modern dental clinic waiting area",
-      imageAlt: "Bright and welcoming dental clinic waiting area",
+        "https://img.b2bpic.net/free-photo/digital-lavender-style-interior-design_23-2151561227.jpg",
+      imageAlt: "Digital lavender style interior design",
     },
     contact: {
       title: "Book Your Visit",
