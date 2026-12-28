@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   Activity,
@@ -18,6 +19,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import EraTitle from "@/components/kit/EraTitle";
+import EraArchWindow from "@/components/kit/EraArchWindow";
 import Media from "@/components/kit/Media";
 import Reveal from "@/components/kit/Reveal";
 import type {
@@ -63,6 +65,120 @@ function ServiceCard({
   const reduce = useReducedMotion();
   const Icon = ICON_MAP[service.icon];
   const panelId = `service-panel-${service.id}`;
+
+  if (service.isEmergency) {
+    return (
+      <article
+        id={service.id}
+        className="lg:col-span-2 bg-deep text-deep-foreground border border-deep p-[clamp(1.75rem,4vw,3.5rem)] scroll-mt-24"
+      >
+        <div className="grid grid-cols-1 gap-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-[1.25fr_0.9fr] lg:items-center">
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="inline-flex items-center gap-2 rounded-full border border-deep-foreground/35 px-4 py-1.5 text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] font-mono">
+                <Phone className="size-3.5" aria-hidden="true" />
+                {content.emergencyBadge}
+              </span>
+              <span className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-deep-foreground/65 tabular-nums font-mono">
+                {service.number}
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <h3 className="text-[length:var(--text-h2)] uppercase leading-[0.95] tracking-[var(--heading-tracking)] text-deep-foreground">
+                {service.title}
+              </h3>
+              <p className="max-w-[40rem] text-[length:var(--text-body-lg)] leading-[1.55] text-deep-foreground/85">
+                {service.shortDescription}
+              </p>
+            </div>
+
+            <ul className="grid grid-cols-1 gap-x-8 gap-y-2.5 sm:grid-cols-2">
+              {service.treatments.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-2.5 text-[length:var(--text-small)] text-deep-foreground/90"
+                >
+                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full border border-deep-foreground/30 text-accent-foreground">
+                    <Check className="size-3" aria-hidden="true" />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href={CLINIC_INFO.phoneHref}
+                className="inline-flex min-h-[3rem] items-center justify-center gap-3 rounded-full bg-deep-foreground px-7 py-3 font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.14em] text-deep transition-opacity duration-300 hover:opacity-90"
+              >
+                <Phone className="size-4" aria-hidden="true" />
+                <span>{CLINIC_INFO.phoneDisplay}</span>
+              </a>
+              <Link
+                to="/emergency"
+                className="inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-full border border-deep-foreground/55 px-7 py-3 font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.14em] text-deep-foreground transition-colors duration-300 hover:bg-deep-foreground/15"
+              >
+                <span>{service.ctaText}</span>
+                <ArrowRight className="size-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <button
+              type="button"
+              onClick={onToggle}
+              aria-expanded={expanded}
+              aria-controls={panelId}
+              className="mt-1 inline-flex w-fit cursor-pointer items-center gap-2 font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-deep-foreground/80 transition-colors hover:text-deep-foreground"
+            >
+              <span>{expanded ? content.collapseLabel : content.expandLabel}</span>
+              <ChevronDown
+                className={`size-4 transition-transform duration-300 ${expanded ? "rotate-180" : ""}`}
+                aria-hidden="true"
+              />
+            </button>
+
+            <AnimatePresence initial={false}>
+              {expanded && (
+                <motion.div
+                  id={panelId}
+                  initial={reduce ? { opacity: 1 } : { height: 0, opacity: 0 }}
+                  animate={reduce ? { opacity: 1 } : { height: "auto", opacity: 1 }}
+                  exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                  transition={{ duration: reduce ? 0 : 0.45, ease: EASE }}
+                  className="overflow-hidden"
+                >
+                  <div className="flex flex-col gap-4 border-t border-deep-foreground/20 pt-6">
+                    <p className="max-w-[44rem] text-[length:var(--text-body)] leading-[1.6] text-deep-foreground/85">
+                      {service.expandedIntro}
+                    </p>
+                    <p className="text-[length:var(--text-small)] leading-[1.5] text-deep-foreground/75">
+                      <span className="font-semibold text-deep-foreground">
+                        {content.emergencyCallLabel}:
+                      </span>{" "}
+                      {content.emergencyNote}
+                    </p>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          <div className="border border-deep-foreground/20 p-2">
+            <EraArchWindow className="aspect-[4/3] w-full rounded-[var(--radius-image)] lg:aspect-[5/4]">
+              <Media
+                src={service.imageSrc}
+                alt={service.imageAlt}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 size-full object-cover"
+              />
+            </EraArchWindow>
+          </div>
+        </div>
+      </article>
+    );
+  }
 
   return (
     <article
