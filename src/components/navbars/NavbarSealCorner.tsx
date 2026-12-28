@@ -14,6 +14,8 @@ type NavbarSealCornerProps = {
   menuText?: string;
   closeText?: string;
   delay?: number;
+  lang?: "fr" | "en";
+  onToggleLang?: () => void;
 };
 
 const EASE_OUT: [number, number, number, number] = [0.25, 1, 0.5, 1];
@@ -26,6 +28,8 @@ const NavbarSealCorner = ({
   menuText = "Menu",
   closeText = "Close",
   delay = 2.2,
+  lang,
+  onToggleLang,
 }: NavbarSealCornerProps) => {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
@@ -70,9 +74,21 @@ const NavbarSealCorner = ({
           )}
         </a>
 
-        <div className="pointer-events-auto absolute right-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] flex h-[4.5rem] items-center gap-[0.75rem]">
+        <div className="pointer-events-auto absolute right-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] flex h-[4.5rem] items-center gap-[0.6rem] sm:gap-[0.75rem]">
+          {lang && onToggleLang && (
+            <button
+              type="button"
+              onClick={onToggleLang}
+              aria-label={lang === "fr" ? "Switch language to English" : "Passer en français"}
+              className="flex h-[2.75rem] cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border border-current px-[0.9rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[0.14em] transition-opacity duration-300 hover:opacity-75"
+            >
+              <span className={lang === "fr" ? "opacity-100" : "opacity-50"}>FR</span>
+              <span aria-hidden="true" className="opacity-40">/</span>
+              <span className={lang === "en" ? "opacity-100" : "opacity-50"}>EN</span>
+            </button>
+          )}
           {cta && (
-            <a href={cta.href} className="flex h-[2.75rem] items-center whitespace-nowrap rounded-full border border-current px-[1.25rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-70">
+            <a href={cta.href} className="hidden h-[2.75rem] items-center whitespace-nowrap rounded-full border border-current px-[1.25rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-70 sm:flex">
               {cta.text}
             </a>
           )}
@@ -82,7 +98,7 @@ const NavbarSealCorner = ({
               aria-expanded={open}
               aria-label={open ? closeText : menuText}
               onClick={() => setOpen((v) => !v)}
-              className="flex size-[2.75rem] flex-col items-center justify-center gap-[0.3rem] rounded-full border border-current lg:hidden"
+              className="flex size-[2.75rem] flex-col items-center justify-center gap-[0.3rem] rounded-full border border-current"
             >
               <div aria-hidden="true" className="h-px w-[1rem] bg-current" />
               <div aria-hidden="true" className="h-px w-[1rem] bg-current" />
@@ -110,7 +126,7 @@ const NavbarSealCorner = ({
             animate={reduce ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0% round 0 0 0vw 0vw)" }}
             exit={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0% round 0 0 50vw 50vw)" }}
             transition={{ duration: 0.8, ease: [0.75, 0, 0.25, 1] }}
-            className="fixed inset-0 z-[70] flex flex-col bg-deep px-[var(--gutter)] pb-[var(--gutter)] pt-[clamp(1rem,3vh,1.75rem)] text-deep-foreground lg:hidden"
+            className="fixed inset-0 z-[70] flex flex-col bg-deep px-[var(--gutter)] pb-[var(--gutter)] pt-[clamp(1rem,3vh,1.75rem)] text-deep-foreground"
           >
             <div className="flex justify-end">
               <button type="button" onClick={() => setOpen(false)} aria-label={closeText} className="flex size-[2.75rem] items-center justify-center rounded-full border border-current">
