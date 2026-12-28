@@ -26,6 +26,12 @@ export default function HomePage() {
           script={content.hero.script}
           labelLeft={content.hero.labelLeft}
           labelRight={content.hero.labelRight}
+          eyebrow={
+            lang === "fr"
+              ? "Soins dentaires à Montréal"
+              : "Dental Care in Montreal"
+          }
+          subtitle={`${content.hero.labelLeft}. ${content.hero.labelRight}.`}
           marquee={content.hero.marquee}
           imageSrc={content.hero.imageSrc}
           imageAlt={content.hero.imageAlt}
@@ -33,6 +39,11 @@ export default function HomePage() {
             text: content.hero.cta,
             href: "#contact-plum-form",
           }}
+          secondaryCta={{
+            text: lang === "fr" ? "Découvrir la clinique" : "Explore Our Clinic",
+            href: "#our-clinic",
+          }}
+          scrollLabel={lang === "fr" ? "Défiler" : "Scroll Down"}
         />
       </div>
 
