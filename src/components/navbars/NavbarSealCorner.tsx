@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 
@@ -33,91 +33,172 @@ const NavbarSealCorner = ({
 }: NavbarSealCornerProps) => {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(() =>
+    typeof window !== "undefined" ? window.scrollY > 40 : false,
+  );
+  const [activeHref, setActiveHref] = useState("");
+  const [skipIntroDelay] = useState(() =>
+    typeof window !== "undefined" ? window.scrollY > 40 : false,
+  );
   const panelRef = useRef<HTMLDivElement>(null);
   const ringId = useId();
   const { scrollYProgress } = useScroll();
   const percent = useTransform(scrollYProgress, (v) => String(Math.round(v * 100)).padStart(2, "0"));
   useMenuDialog(open, panelRef, () => setOpen(false));
   const ring = `${brand} · ${brand} · `;
+  const effectiveDelay = reduce || skipIntroDelay || !delay ? 0 : delay;
+
+  useEffect(() => {
+    const hashIds = navItems
+      .map((item) => item.href)
+      .filter((href) => href.startsWith("#") && href.length > 1);
+
+    const updateFromScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 40);
+
+      if (!hashIds.length) return;
+      const probeY = y + 160;
+      let current = "";
+      for (const href of hashIds) {
+        const el = document.getElementById(href.slice(1));
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + y;
+        if (probeY >= top) current = href;
+      }
+      setActiveHref(current);
+    };
+
+    updateFromScroll();
+    window.addEventListener("scroll", updateFromScroll, { passive: true });
+    window.addEventListener("resize", updateFromScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateFromScroll);
+      window.removeEventListener("resize", updateFromScroll);
+    };
+  }, [navItems]);
 
   return (
     <>
       <motion.nav
         aria-label="Main"
-        initial={reduce || !delay ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay }}
-        className="pointer-events-none fixed inset-0 z-50 text-white mix-blend-difference"
+        initial={effectiveDelay ? { opacity: 0, y: -12 } : false}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: EASE_OUT, delay: effectiveDelay }}
+        className={`fixed inset-x-0 top-0 z-50 border-b text-deep-foreground backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-500 ease-[var(--ease-out)] ${
+          scrolled
+            ? "border-deep-foreground/15 bg-deep/95 shadow-[0_8px_30px_rgba(2,44,66,0.18)]"
+            : "border-deep-foreground/15 bg-deep/70"
+        }`}
       >
-        <a href="#" aria-label={brand} className="pointer-events-auto absolute left-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] block size-[4.5rem]">
-          {logoSrc ? (
-            <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="size-full object-contain object-left" />
-          ) : (
-            <>
-              <svg viewBox="0 0 100 100" fill="none" className="absolute inset-0 size-full animate-[spin_30s_linear_infinite] motion-reduce:animate-none">
-                <defs>
-                  <path id={ringId} d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
-                </defs>
-                <text fill="currentColor" className="text-[length:var(--text-label)] uppercase tracking-[0.3em]">
-                  <textPath href={`#${ringId}`} textLength="236">
-                    {ring}
-                  </textPath>
-                </text>
-              </svg>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1} className="absolute left-1/2 top-1/2 size-[1.25rem] -translate-x-1/2 -translate-y-1/2">
-                {[0, 45, 90, 135].map((deg) => (
-                  <path key={deg} d="M12 1 V23" transform={`rotate(${deg} 12 12)`} />
-                ))}
-                <circle cx="12" cy="12" r="3.2" />
-              </svg>
-            </>
-          )}
-        </a>
+        <div className="mx-auto flex h-[4.25rem] w-full max-w-[var(--max-w)] items-center justify-between gap-3 px-4 sm:px-[var(--gutter)] lg:h-[4.5rem] lg:gap-4 lg:px-5 xl:px-[var(--gutter)]">
+          <a
+            href="#"
+            aria-label={brand}
+            className="relative flex size-[3.1rem] shrink-0 items-center justify-center transition-opacity duration-300 hover:opacity-80 lg:size-[3.25rem] xl:size-[3.5rem]"
+          >
+            {logoSrc ? (
+              <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="size-full object-contain object-left" />
+            ) : (
+              <>
+                <svg viewBox="0 0 100 100" fill="none" className="absolute inset-0 size-full animate-[spin_30s_linear_infinite] motion-reduce:animate-none">
+                  <defs>
+                    <path id={ringId} d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
+                  </defs>
+                  <text fill="currentColor" className="text-[length:var(--text-label)] uppercase tracking-[0.3em]">
+                    <textPath href={`#${ringId}`} textLength="236">
+                      {ring}
+                    </textPath>
+                  </text>
+                </svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1} className="absolute left-1/2 top-1/2 size-[1rem] -translate-x-1/2 -translate-y-1/2">
+                  {[0, 45, 90, 135].map((deg) => (
+                    <path key={deg} d="M12 1 V23" transform={`rotate(${deg} 12 12)`} />
+                  ))}
+                  <circle cx="12" cy="12" r="3.2" />
+                </svg>
+              </>
+            )}
+          </a>
 
-        <div className="pointer-events-auto absolute right-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] flex h-[4.5rem] items-center gap-[0.6rem] sm:gap-[0.75rem]">
-          {lang && onToggleLang && (
-            <button
-              type="button"
-              onClick={onToggleLang}
-              aria-label={lang === "fr" ? "Switch language to English" : "Passer en français"}
-              className="flex h-[2.75rem] cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border border-current px-[0.9rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[0.14em] transition-opacity duration-300 hover:opacity-75"
-            >
-              <span className={lang === "fr" ? "opacity-100" : "opacity-50"}>FR</span>
-              <span aria-hidden="true" className="opacity-40">/</span>
-              <span className={lang === "en" ? "opacity-100" : "opacity-50"}>EN</span>
-            </button>
-          )}
-          {cta && (
-            <a
-              href={cta.href}
-              target={/^https?:\/\//i.test(cta.href) ? "_blank" : undefined}
-              rel={/^https?:\/\//i.test(cta.href) ? "noopener noreferrer" : undefined}
-              className="hidden h-[2.75rem] items-center whitespace-nowrap rounded-full border border-current px-[1.25rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-70 sm:flex"
-            >
-              {cta.text}
-            </a>
-          )}
           {navItems.length > 0 && (
-            <button
-              type="button"
-              aria-expanded={open}
-              aria-label={open ? closeText : menuText}
-              onClick={() => setOpen((v) => !v)}
-              className="flex size-[2.75rem] flex-col items-center justify-center gap-[0.3rem] rounded-full border border-current"
-            >
-              <div aria-hidden="true" className="h-px w-[1rem] bg-current" />
-              <div aria-hidden="true" className="h-px w-[1rem] bg-current" />
-            </button>
+            <ul className="hidden min-w-0 items-center justify-center gap-3 lg:flex xl:gap-6">
+              {navItems.map((item) => {
+                const isActive = activeHref === item.href;
+                return (
+                  <li key={item.href} className="shrink-0">
+                    <a
+                      href={item.href}
+                      aria-current={isActive ? "true" : undefined}
+                      className={`relative inline-flex items-center whitespace-nowrap py-1.5 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.06em] transition-opacity duration-300 xl:text-[length:var(--text-label)] xl:tracking-[0.14em] ${
+                        isActive ? "opacity-100" : "opacity-80 hover:opacity-100"
+                      }`}
+                    >
+                      {item.name}
+                      <span
+                        aria-hidden="true"
+                        className={`absolute inset-x-0 bottom-0 h-px origin-left bg-deep-foreground transition-transform duration-300 ease-[var(--ease-out)] ${
+                          isActive ? "scale-x-100" : "scale-x-0"
+                        }`}
+                      />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           )}
-        </div>
 
-        <div className="absolute left-[calc(var(--gutter)+2.25rem)] top-1/2 hidden -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-[0.75rem] lg:flex">
-          <div className="relative h-[8rem] w-px bg-current/25">
-            <motion.div style={{ scaleY: scrollYProgress }} className="absolute inset-0 origin-top bg-current" />
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+            {lang && onToggleLang && (
+              <button
+                type="button"
+                onClick={onToggleLang}
+                aria-label={lang === "fr" ? "Switch language to English" : "Passer en français"}
+                className="flex h-[2.4rem] cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border border-deep-foreground/35 px-2.5 font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.08em] transition-colors duration-300 hover:border-deep-foreground hover:bg-deep-foreground/10 xl:h-[2.6rem] xl:px-3.5 xl:text-[length:var(--text-label)] xl:tracking-[0.12em]"
+              >
+                <span className={lang === "fr" ? "opacity-100" : "opacity-50"}>FR</span>
+                <span aria-hidden="true" className="opacity-40">/</span>
+                <span className={lang === "en" ? "opacity-100" : "opacity-50"}>EN</span>
+              </button>
+            )}
+            {cta && (
+              <a
+                href={cta.href}
+                target={/^https?:\/\//i.test(cta.href) ? "_blank" : undefined}
+                rel={/^https?:\/\//i.test(cta.href) ? "noopener noreferrer" : undefined}
+                className="hidden h-[2.4rem] items-center whitespace-nowrap rounded-full border border-deep-foreground bg-deep-foreground px-3.5 font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-deep transition-opacity duration-300 hover:opacity-90 sm:inline-flex xl:h-[2.6rem] xl:px-5 xl:text-[length:var(--text-label)] xl:tracking-[0.12em]"
+              >
+                {cta.text}
+              </a>
+            )}
+            {navItems.length > 0 && (
+              <button
+                type="button"
+                aria-expanded={open}
+                aria-label={open ? closeText : menuText}
+                onClick={() => setOpen((v) => !v)}
+                className="flex size-[2.5rem] cursor-pointer flex-col items-center justify-center gap-[0.3rem] rounded-full border border-deep-foreground/45 transition-colors duration-300 hover:border-deep-foreground lg:hidden"
+              >
+                <div aria-hidden="true" className="h-px w-[1rem] bg-current" />
+                <div aria-hidden="true" className="h-px w-[1rem] bg-current" />
+              </button>
+            )}
           </div>
-          <motion.p aria-hidden="true" className="text-[length:var(--text-label)] tabular-nums tracking-[0.1em]">{percent}</motion.p>
         </div>
       </motion.nav>
+
+      <motion.div
+        aria-hidden="true"
+        initial={effectiveDelay ? { opacity: 0 } : false}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.7, delay: effectiveDelay }}
+        className="pointer-events-none fixed left-[calc(var(--gutter)+1.75rem)] top-1/2 z-40 hidden -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-[0.75rem] text-white mix-blend-difference lg:flex"
+      >
+        <div className="relative h-[8rem] w-px bg-current/25">
+          <motion.div style={{ scaleY: scrollYProgress }} className="absolute inset-0 origin-top bg-current" />
+        </div>
+        <motion.p className="text-[length:var(--text-label)] tabular-nums tracking-[0.1em]">{percent}</motion.p>
+      </motion.div>
 
       <AnimatePresence>
         {open && (
