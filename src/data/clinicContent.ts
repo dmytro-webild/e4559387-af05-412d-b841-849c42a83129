@@ -430,8 +430,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Obturations en amalgame",
           ],
           imageSrc:
-            "photo://modern dental crown restoration ceramic model clean white clinic",
-          imageAlt: "Restauration dentaire comprenant couronnes et ponts",
+            "https://images.pexels.com/photos/28054874/pexels-photo-28054874.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          imageAlt: "modern dental crown restoration ceramic model clean white clinic",
           ctaText: "Prendre rendez-vous",
         },
         {
@@ -512,7 +512,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Accompagnement de la douleur chronique liée à la mâchoire",
           ],
           imageSrc:
-            "photo://dentist assessing patient jaw joint tmj consultation modern clinic",
+            "https://img.b2bpic.net/free-photo/woman-dentist_23-2148105060.jpg",
           imageAlt: "Évaluation de l'articulation de la mâchoire en clinique dentaire",
           ctaText: "Prendre rendez-vous",
         },
@@ -531,8 +531,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Protecteurs buccaux sportifs sur mesure",
           ],
           imageSrc:
-            "photo://clear custom dental night guard mouthguard clean white surface",
-          imageAlt: "Plaque occlusale dentaire sur mesure transparente",
+            "https://images.pexels.com/photos/35495060/pexels-photo-35495060.jpeg?auto=compress&cs=tinysrgb&w=1920",
+          imageAlt: "clear custom dental night guard mouthguard clean white surface",
           ctaText: "Prendre rendez-vous",
         },
         {
@@ -572,8 +572,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Examen de dépistage ViziLite Pro",
           ],
           imageSrc:
-            "photo://modern oral screening examination light dentist clinic clean room",
-          imageAlt: "Examen de dépistage buccal en clinique dentaire moderne",
+            "https://img.b2bpic.net/free-photo/attractive-patient-redviolet-dress-laying-dental-chair-while-female-dentist-treating-her-teeth-with-special-instruments_627829-9769.jpg",
+          imageAlt: "Attractive patient in redviolet dress laying on the dental chair while female dentist treating her teeth with special in",
           ctaText: "Prendre rendez-vous",
         },
       ],
@@ -693,7 +693,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "Technologie CariVu utilisée en complément de l'examen dentaire pour observer la structure des dents et appuyer le dépistage des caries.",
           imageSrc:
-            "photo://dental diagnostic imaging screen tooth detection modern clinic",
+            "https://img.b2bpic.net/free-photo/male-doctor-showing-xray-pictures-teeth-tablet_651396-1391.jpg",
           imageAlt: "Dépistage des caries à l'aide d'un outil d'imagerie dentaire",
         },
         {
@@ -705,8 +705,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "Le système VELscope est utilisé lors des examens de dépistage buccal afin d'examiner les tissus de la bouche en complément de l'examen visuel.",
           imageSrc:
-            "photo://oral health screening light dentist examination room",
-          imageAlt: "Technologie de dépistage buccal en clinique dentaire",
+            "https://img.b2bpic.net/free-photo/dentist-doing-dental-treatment-female-patient_23-2147862072.jpg",
+          imageAlt: "Dentist doing dental treatment on female patient",
         },
         {
           id: "biojva",
@@ -717,7 +717,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "BioJVA appuie l'évaluation de l'articulation temporo-mandibulaire dans le cadre du suivi des troubles de la mâchoire.",
           imageSrc:
-            "photo://modern dental diagnostic sensor jaw joint analysis clinic",
+            "https://img.b2bpic.net/free-photo/close-up-dentist-instruments_23-2151053320.jpg",
           imageAlt: "Analyse diagnostique de l'articulation de la mâchoire",
         },
         {
@@ -729,7 +729,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "Outil BioTENS documenté à la clinique en soutien aux évaluations et soins reliés à l'articulation de la mâchoire.",
           imageSrc:
-            "photo://clean modern medical therapy device minimalist clinic room",
+            "https://img.b2bpic.net/free-photo/unoccupied-modern-clinic-workspace-with-nobody-it-having-turned-computer-screen-showing-medical-report-medical-room-having-firstaid-kit-contemporary-hospital-furniture-patients-documents_482257-41197.jpg",
           imageAlt: "Équipement clinique moderne pour l'accompagnement de l'ATM",
         },
         {
@@ -1075,8 +1075,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Amalgam fillings",
           ],
           imageSrc:
-            "photo://modern dental crown restoration ceramic model clean white clinic",
-          imageAlt: "Dental crown and restorative model inside a modern clinic",
+            "https://img.b2bpic.net/free-photo/woman-dentist-checks-level-teeth-whitening-with-dentist-s-color-dentist-office_613910-17771.jpg",
+          imageAlt: "A woman dentist checks the level of teeth whitening with a dentists color in the dentist office.",
           ctaText: "Book appointment",
         },
         {
@@ -1156,8 +1156,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Chronic jaw pain management",
           ],
           imageSrc:
-            "photo://dentist assessing patient jaw joint tmj consultation modern clinic",
-          imageAlt: "Jaw joint and TMJ consultation inside a modern dental office",
+            "https://img.b2bpic.net/free-photo/female-patient-looking-dental-mold-with-orthodontist_23-2148985830.jpg",
+          imageAlt: "Female patient looking at dental mold with orthodontist",
           ctaText: "Book appointment",
         },
         {
@@ -1174,8 +1174,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Custom sports mouth guards",
           ],
           imageSrc:
-            "photo://clear custom dental night guard mouthguard clean white surface",
-          imageAlt: "Custom clear dental night guard resting on a bright surface",
+            "https://images.pexels.com/photos/17981389/pexels-photo-17981389.jpeg?auto=compress&cs=tinysrgb&w=800",
+          imageAlt: "clear custom dental night guard mouthguard clean white surface",
           ctaText: "Book appointment",
         },
         {
@@ -1213,8 +1213,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "ViziLite Pro oral screening",
           ],
           imageSrc:
-            "photo://modern oral screening examination light dentist clinic clean room",
-          imageAlt: "Oral screening examination in a bright modern dental clinic",
+            "https://img.b2bpic.net/free-photo/beautiful-girl-dentist_1157-18615.jpg",
+          imageAlt: "Beautiful girl in a dentist",
           ctaText: "Book appointment",
         },
       ],
@@ -1334,8 +1334,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "CariVu is used alongside clinical examinations to assist in observing tooth structure and detecting caries.",
           imageSrc:
-            "photo://dental diagnostic imaging screen tooth detection modern clinic",
-          imageAlt: "Dental diagnostic imaging screen showing tooth structure",
+            "https://img.b2bpic.net/free-photo/close-up-dentist-using-instruments_23-2151053276.jpg",
+          imageAlt: "Close up on dentist using instruments",
         },
         {
           id: "velscope",
@@ -1346,8 +1346,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "VELscope supports oral screening examinations by helping clinicians examine oral tissues alongside a routine visual check.",
           imageSrc:
-            "photo://oral health screening light dentist examination room",
-          imageAlt: "Oral screening device inside a bright dental suite",
+            "https://img.b2bpic.net/free-photo/doctor-examining-patient_1170-2120.jpg",
+          imageAlt: "Doctor examining a patient",
         },
         {
           id: "biojva",
@@ -1358,8 +1358,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "BioJVA supports TMJ assessments by evaluating jaw joint vibration and function during examination.",
           imageSrc:
-            "photo://modern dental diagnostic sensor jaw joint analysis clinic",
-          imageAlt: "Modern diagnostic technology supporting TMJ assessment",
+            "https://img.b2bpic.net/free-photo/dentist-taking-female-patients-tooth-x-ray_107420-73925.jpg",
+          imageAlt: "Dentist taking a female patients tooth x-ray",
         },
         {
           id: "biotens",
@@ -1370,8 +1370,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "BioTENS technology is documented at the clinic in connection with TMJ assessments and related care.",
           imageSrc:
-            "photo://clean modern medical therapy device minimalist clinic room",
-          imageAlt: "Clean modern clinical equipment in a minimalist treatment room",
+            "https://img.b2bpic.net/free-photo/luxury-modern-apartment-boasts-elegant-furniture-design-generated-by-ai_188544-26999.jpg",
+          imageAlt: "Luxury modern apartment boasts elegant furniture design generated by AI",
         },
         {
           id: "cerec",
