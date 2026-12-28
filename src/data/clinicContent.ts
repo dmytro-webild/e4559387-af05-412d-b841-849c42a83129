@@ -533,8 +533,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Protecteurs buccaux sportifs sur mesure",
           ],
           imageSrc:
-            "photo://dentist holding clear dental aligner mouthguard model in modern clinic",
-          imageAlt: "Dentiste présentant un modèle dentaire avec protecteur buccal transparent en clinique",
+            "https://img.b2bpic.net/free-photo/young-female-holding-toy-teeth_23-2148396151.jpg",
+          imageAlt: "Young female holding toy teeth",
           ctaText: "Prendre rendez-vous",
         },
         {
@@ -1211,8 +1211,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Custom sports mouth guards",
           ],
           imageSrc:
-            "photo://dentist holding clear dental aligner mouthguard model in modern clinic",
-          imageAlt: "Dentist holding a dental model with a clear protective mouthguard in a modern clinic",
+            "https://img.b2bpic.net/free-photo/close-up-dentist-instruments_23-2151053323.jpg",
+          imageAlt: "Close up on dentist instruments",
           ctaText: "Book appointment",
         },
         {
