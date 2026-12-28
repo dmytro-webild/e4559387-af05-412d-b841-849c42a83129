@@ -23,6 +23,7 @@ export default function Layout() {
           closeText={content.nav.closeText}
           lang={lang}
           onToggleLang={toggleLang}
+          delay={0}
           cta={{
             text: content.nav.cta,
             href: CLINIC_INFO.appointmentUrl,

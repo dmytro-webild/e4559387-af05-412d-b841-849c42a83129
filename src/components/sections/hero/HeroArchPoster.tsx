@@ -1,5 +1,5 @@
-import { useRef, useState, type CSSProperties, type MouseEvent } from "react";
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type Transition } from "motion/react";
+import { useRef, useState, type CSSProperties } from "react";
+import { motion, useReducedMotion, useScroll, useTransform, type Transition } from "motion/react";
 import { MotionMedia } from "@/components/kit/Media";
 
 type HeroArchPosterProps = {
@@ -10,7 +10,6 @@ type HeroArchPosterProps = {
   marquee?: string[];
   imageSrc?: string;
   imageAlt?: string;
-  cta?: { text: string; href: string };
   intro?: boolean;
   introDelay?: number;
 };
@@ -45,8 +44,7 @@ const HeroArchPoster = ({
   marquee = ["By day", "By night"],
   imageSrc = "https://images.pexels.com/photos/35495060/pexels-photo-35495060.jpeg?auto=compress&cs=tinysrgb&w=1920",
   imageAlt = "",
-  cta = { text: "Book a stay", href: "#contact" },
-  intro = true,
+  intro = false,
   introDelay = 0,
 }: HeroArchPosterProps) => {
   const reduce = useReducedMotion();
@@ -63,10 +61,6 @@ const HeroArchPoster = ({
   const scrollYProgress = useTransform(scrollY, (v) => Math.min(1, Math.max(0, v / geo.H)));
   const imageY = useTransform(scrollYProgress, [0, 0.5], ["0%", "-8%"]);
   const titleY = useTransform(scrollYProgress, [0, 0.4], ["0vh", "-80vh"]);
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 180, damping: 18 });
-  const sy = useSpring(my, { stiffness: 180, damping: 18 });
   const words = title.split(/\s+/).filter(Boolean);
   const longest = Math.max(1, ...words.map((w) => w.length));
   const fit = { "--fit": `${150 / longest}vw`, "--fit-lg": `${110 / longest}vw` } as CSSProperties;
@@ -89,17 +83,6 @@ const HeroArchPoster = ({
   ];
   const times = [0, RISE_AT / INTRO_END, DIVE_AT / INTRO_END, 1];
   const archTransition: Transition = { duration: INTRO_END, delay: introDelay, times, ease: ["linear", EASE_RISE, EASE_DIVE] };
-
-  const pull = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (reduce) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set((e.clientX - r.left - r.width / 2) * 0.3);
-    my.set((e.clientY - r.top - r.height / 2) * 0.3);
-  };
-  const release = () => {
-    mx.set(0);
-    my.set(0);
-  };
 
   const letters = (text: string, from: number, step: number) =>
     Array.from(text).map((ch, i) => (
@@ -227,7 +210,7 @@ const HeroArchPoster = ({
         >
           <motion.div
             initial={opening ? { scale: 0.8, y: "-20vh" } : false}
-            animate={{ scale: [0.8, 0.8, 1], y: ["-20vh", "-20vh", "0vh"] }}
+            animate={opening ? { scale: [0.8, 0.8, 1], y: ["-20vh", "-20vh", "0vh"] } : { scale: 1, y: "0vh" }}
             transition={opening ? { duration: INTRO_END, delay: introDelay, times: [0, DIVE_AT / INTRO_END, 1], ease: ["linear", EASE_DIVE] } : { duration: 0 }}
             className="absolute inset-0 origin-bottom"
           >
@@ -327,37 +310,6 @@ const HeroArchPoster = ({
               </motion.div>
             )}
           </motion.div>
-
-          {cta && (
-            <motion.a
-              href={cta.href}
-              target={/^https?:\/\//i.test(cta.href) ? "_blank" : undefined}
-              rel={/^https?:\/\//i.test(cta.href) ? "noopener noreferrer" : undefined}
-              onMouseMove={pull}
-              onMouseLeave={release}
-              initial={reduce ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, ease: EASE_OUT, delay: restDelay + 0.1 }}
-              style={{ x: sx, y: sy }}
-              className="group absolute bottom-[clamp(1.5rem,5vh,3rem)] left-1/2 -ml-[3.5rem] flex size-[7rem] items-center justify-center rounded-full"
-            >
-              <svg viewBox="0 0 112 112" fill="none" className="absolute inset-0 size-full -rotate-90">
-                <circle cx="56" cy="56" r="55" stroke="currentColor" strokeOpacity={0.35} strokeWidth={1} />
-                <circle
-                  cx="56"
-                  cy="56"
-                  r="55"
-                  stroke="currentColor"
-                  strokeWidth={1}
-                  pathLength={1}
-                  strokeDasharray="1"
-                  strokeDashoffset="1"
-                  className="transition-[stroke-dashoffset] duration-[var(--dur-slow)] ease-[var(--ease-in-out)] group-hover:[stroke-dashoffset:0] group-focus-visible:[stroke-dashoffset:0]"
-                />
-              </svg>
-              <p className="relative max-w-[5rem] text-center text-[length:var(--text-label)] uppercase leading-[1.3] tracking-[var(--label-tracking)]">{cta.text}</p>
-            </motion.a>
-          )}
         </motion.div>
       </div>
     </section>
