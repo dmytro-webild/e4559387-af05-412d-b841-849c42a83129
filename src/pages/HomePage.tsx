@@ -30,10 +30,7 @@ export default function HomePage() {
           marquee={content.hero.marquee}
           imageSrc={content.hero.imageSrc}
           imageAlt={content.hero.imageAlt}
-          cta={{
-            text: content.hero.cta,
-            href: CLINIC_INFO.appointmentUrl,
-          }}
+          intro={false}
         />
       </div>
 
