@@ -1,5 +1,6 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { Phone } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import EraTitle from "@/components/kit/EraTitle";
@@ -14,15 +15,25 @@ type Detail = { label: string; value: string };
 
 type FormLabels = { name?: string; email?: string; enquiry?: string; message?: string; sending?: string; sent?: string; thanks?: string; error?: string };
 
+type EmergencyCallout = {
+  title: string;
+  body: string;
+  phoneDisplay: string;
+  phoneHref: string;
+  buttonText: string;
+};
+
 type ContactPlumFormProps = {
   title?: string;
   script?: string;
   options?: string[];
+  selectedOption?: string;
   labels?: FormLabels;
   submitText?: string;
   imageSrc?: string;
   imageAlt?: string;
   details?: Detail[];
+  emergencyCallout?: EmergencyCallout;
   ariaLabel?: string;
   className?: string;
 };
@@ -31,20 +42,33 @@ const ContactPlumForm = ({
   title = "Get in touch",
   script = "hello",
   options = ["A booking", "An event", "Something else"],
+  selectedOption,
   labels,
   submitText = "Send",
   imageSrc,
   imageAlt = "",
   details = [],
+  emergencyCallout,
   ariaLabel,
   className,
 }: ContactPlumFormProps) => {
   const reduce = useReducedMotion();
   const kit = useKitMotion();
   const formRef = useRef<HTMLFormElement>(null);
+  const [topic, setTopic] = useState(selectedOption && options.includes(selectedOption) ? selectedOption : options[0] ?? "");
   const form = useSiteForm(() => formRef.current?.reset());
   const sectionRef = useRef<HTMLElement>(null);
   usePreloadImages(sectionRef, "200%");
+
+  useEffect(() => {
+    if (selectedOption && options.includes(selectedOption)) {
+      setTopic(selectedOption);
+    }
+  }, [selectedOption, options]);
+
+  useEffect(() => {
+    setTopic((current) => (options.includes(current) ? current : (options[0] ?? "")));
+  }, [options]);
 
   const fade = (delay: number) => ({
     initial: reduce ? false : { opacity: 0, y: 20 },
@@ -73,7 +97,7 @@ const ContactPlumForm = ({
             {options.length > 0 && (
               <label className="flex flex-col gap-2">
                 <p className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-secondary-foreground/75">{labels?.enquiry ?? "Enquiry"}</p>
-                <select name="topic" defaultValue={options[0]} className="border-0 border-b border-secondary-foreground/30 bg-transparent py-2 text-[length:var(--text-body)] text-secondary-foreground outline-none transition-colors duration-300 focus:border-secondary-foreground">
+                <select name="topic" value={topic} onChange={(e) => setTopic(e.target.value)} className="border-0 border-b border-secondary-foreground/30 bg-transparent py-2 text-[length:var(--text-body)] text-secondary-foreground outline-none transition-colors duration-300 focus:border-secondary-foreground">
                   {options.map((option) => (
                     <option key={option} value={option} className="bg-secondary text-secondary-foreground">
                       {option}
@@ -86,7 +110,7 @@ const ContactPlumForm = ({
               <p className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-secondary-foreground/75">{labels?.message ?? "Message"}</p>
               <textarea name="message" rows={3} className="resize-none border-0 border-b border-secondary-foreground/30 bg-transparent py-2 text-[length:var(--text-body)] text-secondary-foreground outline-none transition-colors duration-300 focus:border-secondary-foreground" />
             </label>
-            <div className="flex items-center gap-6">
+            <div className="flex flex-wrap items-center gap-6">
               <button type="submit" disabled={form.sent || form.sending} className="btn-secondary disabled:cursor-default">
                 {form.sending ? (labels?.sending ?? "Sending") : form.sent ? (labels?.sent ?? "Sent") : form.failed ? (labels?.error ?? "Not sent, please try again") : submitText}
               </button>
@@ -95,6 +119,24 @@ const ContactPlumForm = ({
               </p>
             </div>
           </motion.form>
+          {emergencyCallout && (
+            <motion.div {...fade(0.28)} className="flex flex-col gap-4 border border-deep/20 bg-deep p-6 text-deep-foreground">
+              <div className="flex items-center gap-2.5 font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-accent-foreground">
+                <Phone className="size-4" aria-hidden="true" />
+                <span>{emergencyCallout.title}</span>
+              </div>
+              <p className="text-[length:var(--text-small)] leading-[1.55] text-deep-foreground/85">
+                {emergencyCallout.body}
+              </p>
+              <a
+                href={emergencyCallout.phoneHref}
+                className="inline-flex min-h-[2.75rem] w-fit items-center gap-2.5 rounded-full bg-deep-foreground px-6 py-2.5 font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.14em] text-deep transition-opacity duration-300 hover:opacity-90"
+              >
+                <Phone className="size-3.5" aria-hidden="true" />
+                <span>{emergencyCallout.buttonText} · {emergencyCallout.phoneDisplay}</span>
+              </a>
+            </motion.div>
+          )}
         </div>
 
         <div className="flex flex-col gap-8">

@@ -10,6 +10,7 @@ type ServicesNightListProps = {
   imageSrc?: string;
   imageAlt?: string;
   cta?: { text: string; href: string };
+  exploreLink?: { text: string; href: string };
   ariaLabel?: string;
 };
 
@@ -50,6 +51,7 @@ const ServicesNightList = ({
   imageSrc = "https://images.pexels.com/photos/28054874/pexels-photo-28054874.jpeg?auto=compress&cs=tinysrgb&w=1600",
   imageAlt = "Villa pool at dusk",
   cta,
+  exploreLink,
   ariaLabel,
 }: ServicesNightListProps) => {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -181,6 +183,11 @@ const ServicesNightList = ({
                 </motion.div>
               )}
             </AnimatePresence>
+            {exploreLink && (
+              <a href={exploreLink.href} className="btn-link mt-6 text-white">
+                {exploreLink.text}
+              </a>
+            )}
           </div>
           {cta && <Ring text={cta.text} href={cta.href} />}
         </div>
