@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { MotionMedia } from "@/components/kit/Media";
+import FloatingGlassTooth from "@/components/kit/FloatingGlassTooth";
 
 type HeroArchPosterProps = {
   title?: string;
@@ -177,6 +178,17 @@ const HeroArchPoster = ({
           opacity="0.7"
         />
       </svg>
+
+      {/* Centerpiece floating translucent glass 3D tooth with orbiting light rings */}
+      <motion.div
+        aria-hidden="true"
+        initial={reduce || !intro ? false : { opacity: 0, scale: 0.92 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.05, ease: EASE_OUT, delay: introDelay + 0.18 }}
+        className="pointer-events-none absolute right-[-6%] top-[34%] z-10 h-[15rem] w-[15rem] -translate-y-1/2 opacity-50 sm:right-[2%] sm:top-[48%] sm:h-[23rem] sm:w-[23rem] sm:opacity-90 lg:left-[47%] lg:right-auto lg:top-[15%] lg:h-[28rem] lg:w-[28rem] lg:translate-y-0 lg:opacity-100 xl:left-[48.5%] xl:top-[13%] xl:h-[33rem] xl:w-[33rem]"
+      >
+        <FloatingGlassTooth scrollProgress={scrollProgress} className="h-full w-full" />
+      </motion.div>
 
       {/* Main content container */}
       <motion.div
