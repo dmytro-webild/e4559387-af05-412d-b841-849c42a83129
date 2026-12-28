@@ -217,9 +217,9 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       labelRight: "Montréal",
       marquee: ["Soins doux", "Précision numérique", "Approche humaine"],
       imageSrc:
-        "photo://bright minimalist luxury dental clinic reception white marble glass natural daylight ice blue",
+        "https://img.b2bpic.net/free-photo/3d-rendering-modern-luxury-hotel-office-reception-lounge-hall_105762-1977.jpg",
       imageAlt:
-        "Réception lumineuse et moderne de la clinique dentaire Rivaune avec marbre blanc, verre et lumière naturelle",
+        "3d rendering modern luxury hotel and office reception and lounge hall",
       cta: "Prendre rendez-vous",
       secondaryCta: "Découvrir nos soins",
       scrollHint: "Défiler",
@@ -783,9 +783,9 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       labelRight: "Montreal",
       marquee: ["Gentle care", "Digital precision", "Personal approach"],
       imageSrc:
-        "photo://bright minimalist luxury dental clinic reception white marble glass natural daylight ice blue",
+        "https://img.b2bpic.net/free-photo/bathroom-symbols-dark-wall_23-2149956484.jpg",
       imageAlt:
-        "Bright modern luxury dental clinic reception with white marble desk, glass panels, and soft natural daylight",
+        "Bathroom symbols on dark wall",
       cta: "Book an Appointment",
       secondaryCta: "Explore Services",
       scrollHint: "Scroll",
