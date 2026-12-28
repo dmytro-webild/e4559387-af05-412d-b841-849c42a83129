@@ -23,7 +23,6 @@ export default function HomePage() {
       <div id="hero" data-section="hero">
         <HeroArchPoster
           title={content.hero.title}
-          subtitle={content.hero.subtitle}
           script={content.hero.script}
           labelLeft={content.hero.labelLeft}
           labelRight={content.hero.labelRight}
@@ -34,11 +33,6 @@ export default function HomePage() {
             text: content.hero.cta,
             href: "#contact-plum-form",
           }}
-          secondaryCta={{
-            text: content.hero.secondaryCta,
-            href: "#services-details",
-          }}
-          scrollHint={content.hero.scrollHint}
         />
       </div>
 

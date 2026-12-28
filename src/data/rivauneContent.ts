@@ -76,7 +76,6 @@ export type SiteContent = {
   };
   hero: {
     title: string;
-    subtitle: string;
     script: string;
     labelLeft: string;
     labelRight: string;
@@ -84,8 +83,6 @@ export type SiteContent = {
     imageSrc: string;
     imageAlt: string;
     cta: string;
-    secondaryCta: string;
-    scrollHint: string;
   };
   servicesNight: {
     ariaLabel: string;
@@ -209,20 +206,15 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       ],
     },
     hero: {
-      title: "Un sourire en santé commence ici.",
-      subtitle:
-        "Des soins dentaires d'exception, une technologie de pointe et une approche personnelle au cœur de Montréal.",
-      script: "Rivaune",
-      labelLeft: "Rivaune — Clinique dentaire",
-      labelRight: "Montréal",
-      marquee: ["Soins doux", "Précision numérique", "Approche humaine"],
+      title: "Rivaune Dentaire",
+      script: "Montréal",
+      labelLeft: "Sourires sains",
+      labelRight: "Approche humaine",
+      marquee: ["Soins doux", "Écoute attentive", "Technologie moderne"],
       imageSrc:
-        "https://img.b2bpic.net/free-photo/3d-rendering-modern-luxury-hotel-office-reception-lounge-hall_105762-1977.jpg",
-      imageAlt:
-        "3d rendering modern luxury hotel and office reception and lounge hall",
-      cta: "Prendre rendez-vous",
-      secondaryCta: "Découvrir nos soins",
-      scrollHint: "Défiler",
+        "https://img.b2bpic.net/free-photo/waiting-room-lobby-with-empty-reception-counter-desk-give-help-support-patients-with-consultation-appointments-professional-treatment-space-with-checkup-visits-clinical-exam_482257-50526.jpg",
+      imageAlt: "Waiting room lobby with empty reception counter desk to give help and support to patients with consultation appointments",
+      cta: "Prendre RDV",
     },
     servicesNight: {
       ariaLabel: "Aperçu de nos huit soins dentaires",
@@ -775,20 +767,15 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       ],
     },
     hero: {
-      title: "A Healthier Smile Starts Here.",
-      subtitle:
-        "Exceptional dental care, advanced technology and a personal approach in the heart of Montreal.",
-      script: "Rivaune",
-      labelLeft: "Rivaune Dental Clinic",
-      labelRight: "Montreal",
-      marquee: ["Gentle care", "Digital precision", "Personal approach"],
+      title: "Rivaune Dental",
+      script: "Montreal",
+      labelLeft: "Healthy smiles",
+      labelRight: "Human care",
+      marquee: ["Gentle care", "Clear guidance", "Modern technology"],
       imageSrc:
-        "https://img.b2bpic.net/free-photo/bathroom-symbols-dark-wall_23-2149956484.jpg",
-      imageAlt:
-        "Bathroom symbols on dark wall",
-      cta: "Book an Appointment",
-      secondaryCta: "Explore Services",
-      scrollHint: "Scroll",
+        "https://img.b2bpic.net/free-photo/patients-sitting-chairs-waiting-room-stomatological-clinic-filling-stomatological-forms-while-doctor-working-background-concept-crowded-professional-orthodontist-reception-office_482257-3587.jpg",
+      imageAlt: "Patients sitting on chairs in waiting room of stomatological clinic filling in stomatological forms while doctor working",
+      cta: "Book Visit",
     },
     servicesNight: {
       ariaLabel: "Overview of our eight dental services",
