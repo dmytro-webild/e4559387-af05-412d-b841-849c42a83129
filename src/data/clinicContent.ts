@@ -283,8 +283,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         { name: "Notre mission", href: "#our-clinic" },
         { name: "Technologie", href: "#our-technology" },
         { name: "Équipe", href: "#team-framed-portraits" },
-        { name: "Première visite", href: "#first-visit" },
-        { name: "Contact", href: "#contact-plum-form" },
+        { name: "Contact", href: "#first-visit" },
       ],
     },
     hero: {
@@ -432,8 +431,9 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Obturations en amalgame",
           ],
           imageSrc:
-            "https://images.pexels.com/photos/28054874/pexels-photo-28054874.jpeg?auto=compress&cs=tinysrgb&w=1600",
-          imageAlt: "modern dental crown restoration ceramic model clean white clinic",
+            "https://img.b2bpic.net/free-photo/dentist-showing-model-teeth-female-patient_107420-65408.jpg",
+          imageAlt:
+            "Dentist showing model teeth to female patient",
           ctaText: "Prendre rendez-vous",
         },
         {
@@ -965,8 +965,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         { name: "Our Mission", href: "#our-clinic" },
         { name: "Technology", href: "#our-technology" },
         { name: "Team", href: "#team-framed-portraits" },
-        { name: "Visit Us", href: "#first-visit" },
-        { name: "Contact", href: "#contact-plum-form" },
+        { name: "Contact", href: "#first-visit" },
       ],
     },
     hero: {
@@ -1112,8 +1111,9 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Amalgam fillings",
           ],
           imageSrc:
-            "https://img.b2bpic.net/free-photo/woman-dentist-checks-level-teeth-whitening-with-dentist-s-color-dentist-office_613910-17771.jpg",
-          imageAlt: "A woman dentist checks the level of teeth whitening with a dentists color in the dentist office.",
+            "https://img.b2bpic.net/free-photo/macro-photography-beautiful-female-smile-with-white-healthy-teeth_651396-3429.jpg",
+          imageAlt:
+            "Macro photography of a beautiful female smile with white healthy teeth",
           ctaText: "Book appointment",
         },
         {
