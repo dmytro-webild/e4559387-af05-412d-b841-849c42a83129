@@ -18,9 +18,11 @@ export default function Layout() {
       <header data-webild-section="Header">
         <NavbarSealCorner
           brand={content.nav.brand}
+          subtitle={lang === "fr" ? "Clinique dentaire" : "Dental Clinic"}
           navItems={content.nav.items}
           menuText={content.nav.menuText}
           closeText={content.nav.closeText}
+          delay={0}
           lang={lang}
           onToggleLang={toggleLang}
           cta={{
