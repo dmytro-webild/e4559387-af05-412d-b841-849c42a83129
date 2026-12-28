@@ -79,10 +79,6 @@ export default function HomePage() {
         <TechnologyShowcase content={content.technology} />
       </div>
 
-      <div id="your-first-visit" data-section="your-first-visit">
-        <FirstVisitSteps content={content.firstVisit} />
-      </div>
-
       <div id="team-framed-portraits" data-section="team-framed-portraits">
         <TeamFramedPortraits
           eyebrow={content.team.eyebrow}
@@ -93,6 +89,10 @@ export default function HomePage() {
           dentists={content.team.dentists}
           hygienists={content.team.hygienists}
         />
+      </div>
+
+      <div id="your-first-visit" data-section="your-first-visit">
+        <FirstVisitSteps content={content.firstVisit} />
       </div>
 
       <div id="metrics-plus-count" data-section="metrics-plus-count">
