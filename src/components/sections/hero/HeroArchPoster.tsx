@@ -331,6 +331,8 @@ const HeroArchPoster = ({
           {cta && (
             <motion.a
               href={cta.href}
+              target={/^https?:\/\//i.test(cta.href) ? "_blank" : undefined}
+              rel={/^https?:\/\//i.test(cta.href) ? "noopener noreferrer" : undefined}
               onMouseMove={pull}
               onMouseLeave={release}
               initial={reduce ? false : { opacity: 0 }}

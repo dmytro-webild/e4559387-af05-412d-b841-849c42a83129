@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { LanguageContext, type Language } from "./languageContext";
 
-const STORAGE_KEY = "rivaune-lang";
+const STORAGE_KEY = "clinique-denticare-lang";
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Language>(() => {
@@ -19,8 +19,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = lang === "fr" ? "fr-CA" : "en-CA";
     document.title =
       lang === "fr"
-        ? "Rivaune | Clinique dentaire à Montréal"
-        : "Rivaune | Dental Clinic in Montreal";
+        ? "Clinique Denticare | Dentiste à Westmount, Montréal"
+        : "Clinique Denticare | Dental Clinic in Westmount, Montreal";
     try {
       window.localStorage.setItem(STORAGE_KEY, lang);
     } catch {

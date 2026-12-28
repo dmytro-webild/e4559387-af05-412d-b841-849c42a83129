@@ -1,0 +1,72 @@
+{
+  "name": "Clinique Denticare",
+  "location": "Westmount, Montreal, Quebec, Canada",
+  "address": {
+    "street": "1500 Atwater Avenue, Suite G41",
+    "city": "Westmount",
+    "province": "QC",
+    "postalCode": "H3Z 1X5",
+    "full": "1500 Atwater Avenue, Suite G41, Westmount, QC, H3Z 1X5",
+    "fullFr": "1500, avenue Atwater, bureau G41, Westmount, QC H3Z 1X5",
+    "landmark": "Alexis Nihon Complex",
+    "landmarkFr": "Complexe Place Alexis Nihon"
+  },
+  "contact": {
+    "phoneDisplay": "514-933-6800",
+    "phoneHref": "tel:+15149336800",
+    "email": "info@cliniquedenticare.com",
+    "emailHref": "mailto:info@cliniquedenticare.com",
+    "website": "https://cliniquedenticare.com",
+    "appointmentUrl": "https://cliniquedenticare.com/make-appointments/",
+    "googleMapsEmbedUrl": "https://maps.google.com/maps?q=1500+Atwater+Avenue,+Suite+G41,+Westmount,+QC,+H3Z+1X5&t=&z=16&ie=UTF8&iwloc=&output=embed",
+    "googleMapsLinkUrl": "https://www.google.com/maps/search/?api=1&query=1500+Atwater+Avenue+Suite+G41+Westmount+QC+H3Z+1X5"
+  },
+  "languages": ["English", "French"],
+  "openingHours": {
+    "en": [
+      { "days": "Monday–Friday", "hours": "8:00 AM – 7:00 PM" },
+      { "days": "Saturday", "hours": "9:00 AM – 5:00 PM" },
+      { "days": "Sunday", "hours": "Closed" }
+    ],
+    "fr": [
+      { "days": "Lundi–vendredi", "hours": "8 h 00 – 19 h 00" },
+      { "days": "Samedi", "hours": "9 h 00 – 17 h 00" },
+      { "days": "Dimanche", "hours": "Fermé" }
+    ]
+  },
+  "team": {
+    "dentists": [
+      { "name": "Dr. Frereidoun Harandian", "nameFr": "Dr Frereidoun Harandian" },
+      { "name": "Dr. Mical Sirois", "nameFr": "Dre Mical Sirois" },
+      { "name": "Dr. Naeimeh Parsaei", "nameFr": "Dre Naeimeh Parsaei" }
+    ],
+    "hygienists": [
+      { "name": "Caroline Denault", "nameFr": "Caroline Denault" },
+      { "name": "Emmanuelle Aubin", "nameFr": "Emmanuelle Aubin" }
+    ]
+  },
+  "services": [
+    "General dentistry",
+    "Cosmetic dentistry",
+    "Orthodontics",
+    "Dental implants",
+    "Restorative dentistry",
+    "Gum treatments",
+    "Root canal therapy",
+    "Dentures",
+    "TMJ treatment",
+    "Dental protection",
+    "Emergency dentistry",
+    "Oral cancer screening"
+  ],
+  "technologies": [
+    "Waterlase MD laser technology",
+    "Digital radiography",
+    "Intraoral cameras",
+    "CariVu caries detection",
+    "VELscope oral screening",
+    "BioJVA TMJ analysis",
+    "BioTENS technology",
+    "CEREC restorations"
+  ]
+}

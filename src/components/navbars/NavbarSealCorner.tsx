@@ -88,7 +88,12 @@ const NavbarSealCorner = ({
             </button>
           )}
           {cta && (
-            <a href={cta.href} className="hidden h-[2.75rem] items-center whitespace-nowrap rounded-full border border-current px-[1.25rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-70 sm:flex">
+            <a
+              href={cta.href}
+              target={/^https?:\/\//i.test(cta.href) ? "_blank" : undefined}
+              rel={/^https?:\/\//i.test(cta.href) ? "noopener noreferrer" : undefined}
+              className="hidden h-[2.75rem] items-center whitespace-nowrap rounded-full border border-current px-[1.25rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-70 sm:flex"
+            >
               {cta.text}
             </a>
           )}
@@ -154,7 +159,13 @@ const NavbarSealCorner = ({
             </ul>
             {cta && (
               <div className="mt-auto flex justify-center pt-[2rem]">
-                <a href={cta.href} onClick={() => setOpen(false)} className="btn-secondary w-full">
+                <a
+                  href={cta.href}
+                  target={/^https?:\/\//i.test(cta.href) ? "_blank" : undefined}
+                  rel={/^https?:\/\//i.test(cta.href) ? "noopener noreferrer" : undefined}
+                  onClick={() => setOpen(false)}
+                  className="btn-secondary w-full"
+                >
                   <p className="btn-label">{cta.text}</p>
                 </a>
               </div>

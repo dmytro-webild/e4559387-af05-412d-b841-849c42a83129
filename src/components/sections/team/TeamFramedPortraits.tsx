@@ -1,85 +1,135 @@
-import { useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { usePreloadImages } from "@/components/kit/kitMotion";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import EraTitle from "@/components/kit/EraTitle";
 import EraArchWindow from "@/components/kit/EraArchWindow";
-import Media from "@/components/kit/Media";
+import Reveal from "@/components/kit/Reveal";
+import type { TeamMember } from "@/data/clinicContent";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Person = { name: string; role?: string; imageSrc?: string; imageAlt?: string };
-
 type TeamFramedPortraitsProps = {
+  eyebrow?: string;
   title?: string;
   script?: string;
-  items?: Person[];
+  dentistsLabel: string;
+  hygienistsLabel: string;
+  dentists: TeamMember[];
+  hygienists: TeamMember[];
   ariaLabel?: string;
   className?: string;
 };
 
 const EASE: [number, number, number, number] = [0.25, 1, 0.5, 1];
 
+function TeamGroup({
+  label,
+  members,
+  columnsClass,
+  reduce,
+}: {
+  label: string;
+  members: TeamMember[];
+  columnsClass: string;
+  reduce: boolean | null;
+}) {
+  return (
+    <div className="flex flex-col items-center gap-[clamp(1.75rem,3vw,2.5rem)]">
+      <div className="flex w-full max-w-[64rem] items-center gap-4">
+        <span aria-hidden="true" className="h-px flex-1 bg-border" />
+        <h3 className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
+          {label}
+        </h3>
+        <span aria-hidden="true" className="h-px flex-1 bg-border" />
+      </div>
+
+      <ul className={cn("grid w-full gap-x-[var(--gap)] gap-y-[clamp(2rem,4vw,3rem)]", columnsClass)}>
+        {members.map((member, i) => (
+          <li key={member.name} className="flex min-w-0 flex-col gap-4">
+            <div className="border border-border bg-background p-2">
+              <EraArchWindow className="aspect-[4/5] w-full bg-card">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_50%_35%,var(--background),var(--card))]"
+                >
+                  <span className="font-serif text-[length:clamp(3.25rem,2.4rem+3vw,5.25rem)] uppercase tracking-[0.04em] text-accent/80">
+                    {member.initials}
+                  </span>
+                </div>
+              </EraArchWindow>
+            </div>
+            <motion.div
+              initial={reduce ? false : "hidden"}
+              whileInView="show"
+              viewport={{ once: true, amount: 0.5 }}
+              className="flex flex-col items-center gap-1.5 text-center"
+            >
+              <div className="overflow-hidden pb-[0.08em]">
+                <motion.p
+                  variants={{
+                    hidden: { y: "105%" },
+                    show: {
+                      y: "0%",
+                      transition: { duration: 1.0, ease: EASE, delay: (i % 3) * 0.08 },
+                    },
+                  }}
+                  className="font-serif text-[length:clamp(1.375rem,1.1rem+0.9vw,1.9rem)] uppercase leading-[1.05] text-foreground [overflow-wrap:anywhere]"
+                >
+                  {member.name}
+                </motion.p>
+              </div>
+            </motion.div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 const TeamFramedPortraits = ({
-  title = "Our hosts",
-  script = "Family",
-  items = [
-    { name: "Elena Marsh", role: "Owner", imageSrc: "https://images.pexels.com/photos/17981389/pexels-photo-17981389.jpeg?auto=compress&cs=tinysrgb&w=800", imageAlt: "Portrait of Elena Marsh" },
-    { name: "Daniel Okafor", role: "Head chef", imageSrc: "https://images.pexels.com/photos/6605421/pexels-photo-6605421.jpeg?auto=compress&cs=tinysrgb&w=800", imageAlt: "Portrait of Daniel Okafor" },
-    { name: "Marc Soler", role: "Concierge", imageSrc: "https://images.pexels.com/photos/18232479/pexels-photo-18232479.jpeg?auto=compress&cs=tinysrgb&w=800", imageAlt: "Portrait of Marc Soler" },
-  ],
+  eyebrow,
+  title = "Dental Team",
+  script = "Westmount",
+  dentistsLabel,
+  hygienistsLabel,
+  dentists,
+  hygienists,
   ariaLabel,
   className,
 }: TeamFramedPortraitsProps) => {
   const reduce = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-  usePreloadImages(sectionRef, "200%");
 
   return (
     <section
-      ref={sectionRef}
-      aria-label={ariaLabel ?? title ?? "Team"}
+      aria-label={ariaLabel ?? title}
       className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}
     >
-      <div className="mx-auto w-[var(--container)]">
+      <div className="mx-auto flex w-[var(--container)] flex-col items-center">
+        {eyebrow && (
+          <Reveal
+            as="p"
+            variant="fade"
+            className="mb-4 font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-accent"
+          >
+            {eyebrow}
+          </Reveal>
+        )}
         <EraTitle text={title} script={script} rule />
-        <ul className="mx-auto mt-[clamp(3rem,6vw,5rem)] grid max-w-[64rem] grid-cols-2 gap-x-[var(--gap)] gap-y-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-3 xl:grid-cols-4">
-          {items.map((item, i) => (
-            <li key={i} className="flex min-w-0 flex-col gap-4">
-              <div className="border border-border p-2">
-                <EraArchWindow className="aspect-[3/4] w-full">
-                  {item.imageSrc && (
-                    <Media src={item.imageSrc} alt={item.imageAlt ?? item.name} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-                  )}
-                </EraArchWindow>
-              </div>
-              <motion.div
-                initial={reduce ? false : "hidden"}
-                whileInView="show"
-                viewport={{ once: true, amount: 0.5 }}
-                className="flex flex-col items-center gap-2 text-center"
-              >
-                <div className="overflow-hidden pb-[0.08em]">
-                  <motion.h3
-                    variants={{ hidden: { y: "105%" }, show: { y: "0%", transition: { duration: 1.2, ease: EASE, delay: (i % 4) * 0.08 } } }}
-                    className="text-[length:var(--text-h3)] [overflow-wrap:anywhere]"
-                  >
-                    {item.name}
-                  </motion.h3>
-                </div>
-                {item.role && (
-                  <motion.p
-                    variants={{ hidden: { clipPath: "inset(-20% 100% -20% 0%)" }, show: { clipPath: "inset(-20% 0% -20% 0%)", transition: { duration: 1.2, ease: [0.75, 0, 0.25, 1], delay: 0.2 + (i % 4) * 0.08 } } }}
-                    className="text-[length:var(--text-label)] tracking-[var(--label-tracking)] uppercase text-muted-foreground"
-                  >
-                    {item.role}
-                  </motion.p>
-                )}
-              </motion.div>
-            </li>
-          ))}
-        </ul>
+
+        <div className="mt-[clamp(3rem,6vw,5rem)] flex w-full flex-col gap-[clamp(3.5rem,6vw,5rem)]">
+          <TeamGroup
+            label={dentistsLabel}
+            members={dentists}
+            columnsClass="mx-auto max-w-[64rem] grid-cols-1 sm:grid-cols-3"
+            reduce={reduce}
+          />
+          <TeamGroup
+            label={hygienistsLabel}
+            members={hygienists}
+            columnsClass="mx-auto max-w-[42rem] grid-cols-1 sm:grid-cols-2"
+            reduce={reduce}
+          />
+        </div>
       </div>
     </section>
   );

@@ -3,7 +3,7 @@ import EraArchWindow from "@/components/kit/EraArchWindow";
 import EraTitle from "@/components/kit/EraTitle";
 import Media from "@/components/kit/Media";
 import Reveal from "@/components/kit/Reveal";
-import type { SiteContent } from "@/data/rivauneContent";
+import type { SiteContent } from "@/data/clinicContent";
 
 type OurClinicSectionProps = {
   content: SiteContent["ourClinic"];
