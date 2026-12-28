@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 
@@ -25,7 +24,7 @@ const NavbarSealCorner = ({
   brand = "Villa Solenne",
   logoSrc,
   navItems = [],
-  cta,
+  cta = { text: "Book a stay", href: "#contact" },
   menuText = "Menu",
   closeText = "Close",
   delay = 2.2,
@@ -33,8 +32,6 @@ const NavbarSealCorner = ({
   onToggleLang,
 }: NavbarSealCornerProps) => {
   const reduce = useReducedMotion();
-  const location = useLocation();
-  const isHome = location.pathname === "/";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(() =>
     typeof window !== "undefined" ? window.scrollY > 40 : false,
@@ -51,11 +48,6 @@ const NavbarSealCorner = ({
   const ring = `${brand} · ${brand} · `;
   const effectiveDelay = reduce || skipIntroDelay || !delay ? 0 : delay;
 
-  const resolveHref = (href: string) => {
-    if (href.startsWith("#") && !isHome) return `/${href}`;
-    return href;
-  };
-
   useEffect(() => {
     const hashIds = navItems
       .map((item) => item.href)
@@ -65,15 +57,7 @@ const NavbarSealCorner = ({
       const y = window.scrollY;
       setScrolled(y > 40);
 
-      if (!isHome) {
-        setActiveHref(location.pathname);
-        return;
-      }
-
-      if (!hashIds.length) {
-        setActiveHref("");
-        return;
-      }
+      if (!hashIds.length) return;
       const probeY = y + 160;
       let current = "";
       for (const href of hashIds) {
@@ -92,9 +76,7 @@ const NavbarSealCorner = ({
       window.removeEventListener("scroll", updateFromScroll);
       window.removeEventListener("resize", updateFromScroll);
     };
-  }, [navItems, isHome, location.pathname]);
-
-  const langLabel = lang === "fr" ? "English" : "Français";
+  }, [navItems]);
 
   return (
     <>
@@ -109,27 +91,14 @@ const NavbarSealCorner = ({
             : "border-deep-foreground/15 bg-deep/70"
         }`}
       >
-        <div className="flex h-[4.25rem] w-full items-center justify-between gap-3 px-4 sm:px-6 lg:h-[4.5rem] lg:gap-6 lg:px-8">
-          <Link
-            to="/"
-            onClick={() => {
-              if (isHome) window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-            }}
+        <div className="mx-auto flex h-[4.25rem] w-full max-w-[var(--max-w)] items-center justify-between gap-3 px-4 sm:px-[var(--gutter)] lg:h-[4.5rem] lg:gap-4 lg:px-5 xl:px-[var(--gutter)]">
+          <a
+            href="#"
             aria-label={brand}
-            className={
-              logoSrc
-                ? "inline-flex h-[2.55rem] shrink-0 items-center justify-center rounded-full bg-white/95 px-3.5 py-1 shadow-sm transition-opacity duration-300 hover:opacity-90 lg:h-[2.85rem] lg:px-4"
-                : "relative flex size-[3.1rem] shrink-0 items-center justify-center transition-opacity duration-300 hover:opacity-80 lg:size-[3.25rem] xl:size-[3.5rem]"
-            }
+            className="relative flex size-[3.1rem] shrink-0 items-center justify-center transition-opacity duration-300 hover:opacity-80 lg:size-[3.25rem] xl:size-[3.5rem]"
           >
             {logoSrc ? (
-              <img
-                src={logoSrc}
-                alt={brand}
-                loading="eager"
-                decoding="async"
-                className="h-full w-auto object-contain"
-              />
+              <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="size-full object-contain object-left" />
             ) : (
               <>
                 <svg viewBox="0 0 100 100" fill="none" className="absolute inset-0 size-full animate-[spin_30s_linear_infinite] motion-reduce:animate-none">
@@ -150,53 +119,48 @@ const NavbarSealCorner = ({
                 </svg>
               </>
             )}
-          </Link>
+          </a>
 
           {navItems.length > 0 && (
-            <ul className="hidden min-w-0 flex-1 items-center justify-center gap-3.5 lg:flex xl:gap-7">
+            <ul className="hidden min-w-0 items-center justify-center gap-3 lg:flex xl:gap-6">
               {navItems.map((item) => {
                 const isActive = activeHref === item.href;
-                const to = resolveHref(item.href);
-                const isRoute = item.href.startsWith("/") || !isHome;
-                const linkClass = `relative inline-flex items-center whitespace-nowrap py-1.5 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.06em] transition-opacity duration-300 xl:text-[length:var(--text-label)] xl:tracking-[0.14em] ${
-                  isActive ? "opacity-100" : "opacity-80 hover:opacity-100"
-                }`;
-                const underline = (
-                  <span
-                    aria-hidden="true"
-                    className={`absolute inset-x-0 bottom-0 h-px origin-left bg-deep-foreground transition-transform duration-300 ease-[var(--ease-out)] ${
-                      isActive ? "scale-x-100" : "scale-x-0"
-                    }`}
-                  />
-                );
                 return (
                   <li key={item.href} className="shrink-0">
-                    {isRoute ? (
-                      <Link
-                        to={to}
-                        aria-current={isActive ? "page" : undefined}
-                        className={linkClass}
-                      >
-                        {item.name}
-                        {underline}
-                      </Link>
-                    ) : (
-                      <a
-                        href={to}
-                        aria-current={isActive ? "true" : undefined}
-                        className={linkClass}
-                      >
-                        {item.name}
-                        {underline}
-                      </a>
-                    )}
+                    <a
+                      href={item.href}
+                      aria-current={isActive ? "true" : undefined}
+                      className={`relative inline-flex items-center whitespace-nowrap py-1.5 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.06em] transition-opacity duration-300 xl:text-[length:var(--text-label)] xl:tracking-[0.14em] ${
+                        isActive ? "opacity-100" : "opacity-80 hover:opacity-100"
+                      }`}
+                    >
+                      {item.name}
+                      <span
+                        aria-hidden="true"
+                        className={`absolute inset-x-0 bottom-0 h-px origin-left bg-deep-foreground transition-transform duration-300 ease-[var(--ease-out)] ${
+                          isActive ? "scale-x-100" : "scale-x-0"
+                        }`}
+                      />
+                    </a>
                   </li>
                 );
               })}
             </ul>
           )}
 
-          <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-2.5 lg:ml-0">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+            {lang && onToggleLang && (
+              <button
+                type="button"
+                onClick={onToggleLang}
+                aria-label={lang === "fr" ? "Switch language to English" : "Passer en français"}
+                className="flex h-[2.4rem] cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border border-deep-foreground/35 px-2.5 font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.08em] transition-colors duration-300 hover:border-deep-foreground hover:bg-deep-foreground/10 xl:h-[2.6rem] xl:px-3.5 xl:text-[length:var(--text-label)] xl:tracking-[0.12em]"
+              >
+                <span className={lang === "fr" ? "opacity-100" : "opacity-50"}>FR</span>
+                <span aria-hidden="true" className="opacity-40">/</span>
+                <span className={lang === "en" ? "opacity-100" : "opacity-50"}>EN</span>
+              </button>
+            )}
             {cta && (
               <a
                 href={cta.href}
@@ -217,16 +181,6 @@ const NavbarSealCorner = ({
               >
                 <div aria-hidden="true" className="h-px w-[1rem] bg-current" />
                 <div aria-hidden="true" className="h-px w-[1rem] bg-current" />
-              </button>
-            )}
-            {lang && onToggleLang && (
-              <button
-                type="button"
-                onClick={onToggleLang}
-                aria-label={lang === "fr" ? "Switch language to English" : "Passer en français"}
-                className="flex h-[2.4rem] cursor-pointer items-center whitespace-nowrap rounded-full border border-deep-foreground/35 px-3.5 font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.1em] transition-colors duration-300 hover:border-deep-foreground hover:bg-deep-foreground/10 xl:h-[2.6rem] xl:px-4 xl:text-[length:var(--text-label)] xl:tracking-[0.12em]"
-              >
-                {langLabel}
               </button>
             )}
           </div>
@@ -269,40 +223,20 @@ const NavbarSealCorner = ({
               </button>
             </div>
             <ul className="mt-[clamp(2rem,8vh,4rem)] flex flex-col items-center gap-[0.5rem] text-center">
-              {navItems.map((item, i) => {
-                const to = resolveHref(item.href);
-                const isRoute = item.href.startsWith("/") || !isHome;
-                return (
-                  <li key={`${i}-${item.href}`} className="overflow-hidden">
-                    {isRoute ? (
-                      <motion.div
-                        initial={reduce ? false : { y: "100%" }}
-                        animate={{ y: "0%" }}
-                        transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.3 + i * 0.06 }}
-                      >
-                        <Link
-                          to={to}
-                          onClick={() => setOpen(false)}
-                          className="block font-[family-name:var(--font-heading)] text-[length:var(--text-h1)] uppercase leading-[0.9] tracking-[-0.02em] [overflow-wrap:anywhere]"
-                        >
-                          {item.name}
-                        </Link>
-                      </motion.div>
-                    ) : (
-                      <motion.a
-                        href={to}
-                        onClick={() => setOpen(false)}
-                        initial={reduce ? false : { y: "100%" }}
-                        animate={{ y: "0%" }}
-                        transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.3 + i * 0.06 }}
-                        className="block font-[family-name:var(--font-heading)] text-[length:var(--text-h1)] uppercase leading-[0.9] tracking-[-0.02em] [overflow-wrap:anywhere]"
-                      >
-                        {item.name}
-                      </motion.a>
-                    )}
-                  </li>
-                );
-              })}
+              {navItems.map((item, i) => (
+                <li key={`${i}-${item.href}`} className="overflow-hidden">
+                  <motion.a
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    initial={reduce ? false : { y: "100%" }}
+                    animate={{ y: "0%" }}
+                    transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.3 + i * 0.06 }}
+                    className="block font-[family-name:var(--font-heading)] text-[length:var(--text-h1)] uppercase leading-[0.9] tracking-[-0.02em] [overflow-wrap:anywhere]"
+                  >
+                    {item.name}
+                  </motion.a>
+                </li>
+              ))}
             </ul>
             {cta && (
               <div className="mt-auto flex justify-center pt-[2rem]">
