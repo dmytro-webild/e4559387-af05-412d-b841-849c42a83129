@@ -3,6 +3,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import EraTitle from "@/components/kit/EraTitle";
 import EraArchWindow from "@/components/kit/EraArchWindow";
+import Media from "@/components/kit/Media";
 import Reveal from "@/components/kit/Reveal";
 import type { TeamMember } from "@/data/clinicContent";
 
@@ -48,14 +49,26 @@ function TeamGroup({
           <li key={member.name} className="flex min-w-0 flex-col gap-4">
             <div className="border border-border bg-background p-2">
               <EraArchWindow className="aspect-[4/5] w-full bg-card">
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_50%_35%,var(--background),var(--card))]"
-                >
-                  <span className="font-serif text-[length:clamp(3.25rem,2.4rem+3vw,5.25rem)] uppercase tracking-[0.04em] text-accent/80">
-                    {member.initials}
-                  </span>
-                </div>
+                {member.imageSrc ? (
+                  <div className="absolute inset-0 bg-white">
+                    <Media
+                      src={member.imageSrc}
+                      alt={member.imageAlt ?? member.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 h-full w-full origin-top scale-[1.08] object-cover object-top"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_50%_35%,var(--background),var(--card))]"
+                  >
+                    <span className="font-serif text-[length:clamp(3.25rem,2.4rem+3vw,5.25rem)] uppercase tracking-[0.04em] text-accent/80">
+                      {member.initials}
+                    </span>
+                  </div>
+                )}
               </EraArchWindow>
             </div>
             <motion.div

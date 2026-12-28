@@ -70,6 +70,8 @@ export type FirstVisitStep = {
 export type TeamMember = {
   name: string;
   initials: string;
+  imageSrc?: string;
+  imageAlt?: string;
 };
 
 export type ClinicInfo = {
@@ -786,13 +788,48 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       dentistsLabel: "Dentistes",
       hygienistsLabel: "Hygiénistes dentaires",
       dentists: [
-        { name: "Dr Frereidoun Harandian", initials: "FH" },
-        { name: "Dre Mical Sirois", initials: "MS" },
-        { name: "Dre Naeimeh Parsaei", initials: "NP" },
+        {
+          name: "Dr Frereidoun Harandian",
+          initials: "FH",
+          imageSrc:
+            "https://storage.googleapis.com/webild/users/user_3NosEXHUths7VHk9ulSCHsGiE5H/uploaded-1798462094424-47h3mvz3.jpg",
+          imageAlt:
+            "Portrait du Dr Frereidoun Harandian, dentiste à Clinique Denticare",
+        },
+        {
+          name: "Dre Mical Sirois",
+          initials: "MS",
+          imageSrc:
+            "https://storage.googleapis.com/webild/users/user_3NosEXHUths7VHk9ulSCHsGiE5H/uploaded-1798462094424-pz8qxvmo.jpg",
+          imageAlt:
+            "Portrait de la Dre Mical Sirois, dentiste à Clinique Denticare",
+        },
+        {
+          name: "Dre Naeimeh Parsaei",
+          initials: "NP",
+          imageSrc:
+            "https://storage.googleapis.com/webild/users/user_3NosEXHUths7VHk9ulSCHsGiE5H/uploaded-1798462094425-p3s9b1jc.jpg",
+          imageAlt:
+            "Portrait de la Dre Naeimeh Parsaei, dentiste à Clinique Denticare",
+        },
       ],
       hygienists: [
-        { name: "Caroline Denault", initials: "CD" },
-        { name: "Emmanuelle Aubin", initials: "EA" },
+        {
+          name: "Caroline Denault",
+          initials: "CD",
+          imageSrc:
+            "https://storage.googleapis.com/webild/users/user_3NosEXHUths7VHk9ulSCHsGiE5H/uploaded-1798462094422-zehh3st1.jpg",
+          imageAlt:
+            "Portrait de Caroline Denault, hygiéniste dentaire à Clinique Denticare",
+        },
+        {
+          name: "Emmanuelle Aubin",
+          initials: "EA",
+          imageSrc:
+            "https://storage.googleapis.com/webild/users/user_3NosEXHUths7VHk9ulSCHsGiE5H/uploaded-1798462094424-zfzlcknt.jpg",
+          imageAlt:
+            "Portrait d'Emmanuelle Aubin, hygiéniste dentaire à Clinique Denticare",
+        },
       ],
     },
     metrics: {
@@ -1427,13 +1464,48 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       dentistsLabel: "Dentists",
       hygienistsLabel: "Dental Hygienists",
       dentists: [
-        { name: "Dr. Frereidoun Harandian", initials: "FH" },
-        { name: "Dr. Mical Sirois", initials: "MS" },
-        { name: "Dr. Naeimeh Parsaei", initials: "NP" },
+        {
+          name: "Dr. Frereidoun Harandian",
+          initials: "FH",
+          imageSrc:
+            "https://storage.googleapis.com/webild/users/user_3NosEXHUths7VHk9ulSCHsGiE5H/uploaded-1798462094424-47h3mvz3.jpg",
+          imageAlt:
+            "Portrait of Dr. Frereidoun Harandian, dentist at Clinique Denticare",
+        },
+        {
+          name: "Dr. Mical Sirois",
+          initials: "MS",
+          imageSrc:
+            "https://storage.googleapis.com/webild/users/user_3NosEXHUths7VHk9ulSCHsGiE5H/uploaded-1798462094424-pz8qxvmo.jpg",
+          imageAlt:
+            "Portrait of Dr. Mical Sirois, dentist at Clinique Denticare",
+        },
+        {
+          name: "Dr. Naeimeh Parsaei",
+          initials: "NP",
+          imageSrc:
+            "https://storage.googleapis.com/webild/users/user_3NosEXHUths7VHk9ulSCHsGiE5H/uploaded-1798462094425-p3s9b1jc.jpg",
+          imageAlt:
+            "Portrait of Dr. Naeimeh Parsaei, dentist at Clinique Denticare",
+        },
       ],
       hygienists: [
-        { name: "Caroline Denault", initials: "CD" },
-        { name: "Emmanuelle Aubin", initials: "EA" },
+        {
+          name: "Caroline Denault",
+          initials: "CD",
+          imageSrc:
+            "https://storage.googleapis.com/webild/users/user_3NosEXHUths7VHk9ulSCHsGiE5H/uploaded-1798462094422-zehh3st1.jpg",
+          imageAlt:
+            "Portrait of Caroline Denault, dental hygienist at Clinique Denticare",
+        },
+        {
+          name: "Emmanuelle Aubin",
+          initials: "EA",
+          imageSrc:
+            "https://storage.googleapis.com/webild/users/user_3NosEXHUths7VHk9ulSCHsGiE5H/uploaded-1798462094424-zfzlcknt.jpg",
+          imageAlt:
+            "Portrait of Emmanuelle Aubin, dental hygienist at Clinique Denticare",
+        },
       ],
     },
     metrics: {
