@@ -1,5 +1,6 @@
 import { useRef, useState, type CSSProperties } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type Transition } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 import { MotionMedia } from "@/components/kit/Media";
 
 type HeroArchPosterProps = {
@@ -8,6 +9,7 @@ type HeroArchPosterProps = {
   labelLeft?: string;
   labelRight?: string;
   marquee?: string[];
+  cta?: { text: string; href: string };
   imageSrc?: string;
   imageAlt?: string;
   intro?: boolean;
@@ -42,6 +44,7 @@ const HeroArchPoster = ({
   labelLeft = "A place",
   labelRight = "to return to",
   marquee = ["By day", "By night"],
+  cta,
   imageSrc = "https://images.pexels.com/photos/35495060/pexels-photo-35495060.jpeg?auto=compress&cs=tinysrgb&w=1920",
   imageAlt = "",
   intro = false,
@@ -63,12 +66,13 @@ const HeroArchPoster = ({
   const titleY = useTransform(scrollYProgress, [0, 0.4], ["0vh", "-80vh"]);
   const words = title.split(/\s+/).filter(Boolean);
   const longest = Math.max(1, ...words.map((w) => w.length));
-  const fit = { "--fit": `${150 / longest}vw`, "--fit-lg": `${110 / longest}vw` } as CSSProperties;
+  const fit = { "--fit": `${120 / longest}vw`, "--fit-lg": `${80 / longest}vw` } as CSSProperties;
   const offsets = words.map((_, wi) => words.slice(0, wi).join("").length);
   const start = opening ? introDelay + DIVE_AT + 0.05 : introDelay;
   const scriptDelay = opening ? introDelay + DIVE_AT + 0.35 : introDelay + words.join("").length * 0.03 + 0.4;
   const restDelay = opening ? introDelay + DIVE_AT + 0.6 : scriptDelay + 0.2;
   const ticker = marquee.length ? marquee : [""];
+  const hasLabels = Boolean(labelLeft || labelRight);
 
   const { W, H } = geo;
   const top0 = H * 1.04;
@@ -231,9 +235,15 @@ const HeroArchPoster = ({
 
           <motion.div
             style={reduce ? undefined : { y: titleY }}
-            className="relative mx-auto flex h-full w-[var(--container)] flex-col items-center pt-[7.5rem] lg:pt-[clamp(6.25rem,12vh,8.5rem)]"
+            className="relative mx-auto flex h-full w-[var(--container)] flex-col items-center justify-center pb-[clamp(2.5rem,8vh,5rem)] pt-[4.25rem] lg:pt-[4.5rem]"
           >
-            <div className="grid w-full grid-cols-2 items-end justify-items-center gap-x-[1.5rem] gap-y-[2rem] lg:grid-cols-[1fr_auto_1fr] lg:gap-[4vw]">
+            <div
+              className={
+                hasLabels
+                  ? "grid w-full grid-cols-2 items-end justify-items-center gap-x-[1.5rem] gap-y-[2rem] lg:grid-cols-[1fr_auto_1fr] lg:gap-[4vw]"
+                  : "flex w-full flex-col items-center justify-center"
+              }
+            >
               {labelLeft && (
                 <div
                   className={`order-2 overflow-hidden lg:order-1 lg:col-span-1 lg:justify-self-end lg:pb-[1.5em] ${
@@ -250,8 +260,14 @@ const HeroArchPoster = ({
                   </motion.p>
                 </div>
               )}
-              <div className="relative order-1 col-span-2 flex flex-col items-center lg:order-2 lg:col-span-1">
-                <h1 aria-label={title} style={fit} className="w-min text-center text-[length:min(25vw,var(--fit))] leading-[0.86] lg:text-[length:min(var(--text-display),var(--fit-lg))]">
+              <div
+                className={
+                  hasLabels
+                    ? "relative order-1 col-span-2 flex flex-col items-center lg:order-2 lg:col-span-1 lg:col-start-2"
+                    : "relative flex flex-col items-center"
+                }
+              >
+                <h1 aria-label={title} style={fit} className="w-min text-center text-[length:min(18vw,var(--fit))] leading-[0.9] lg:text-[length:min(clamp(3rem,1.2rem+6.2vw,7rem),var(--fit-lg))]">
                   <div aria-hidden="true">
                     {words.flatMap((word, wi) => [
                       <div key={wi} className="inline-block overflow-hidden whitespace-nowrap pb-[0.04em] align-top">
@@ -283,19 +299,21 @@ const HeroArchPoster = ({
                   </motion.p>
                 )}
               </div>
-              {labelRight ? (
-                <div className="order-3 justify-self-end overflow-hidden lg:justify-self-start lg:pb-[1.5em]">
-                  <motion.p
-                    initial={reduce ? false : { opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.9, ease: "easeOut", delay: start + 0.3 }}
-                    className="font-[family-name:var(--font-heading)] text-[length:6vw] uppercase leading-none lg:text-[clamp(1rem,1.5vw,1.375rem)]"
-                  >
-                    {labelRight}
-                  </motion.p>
-                </div>
-              ) : (
-                <div aria-hidden="true" className="hidden lg:order-3 lg:block" />
+              {hasLabels && (
+                labelRight ? (
+                  <div className="order-3 justify-self-end overflow-hidden lg:justify-self-start lg:pb-[1.5em]">
+                    <motion.p
+                      initial={reduce ? false : { opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.9, ease: "easeOut", delay: start + 0.3 }}
+                      className="font-[family-name:var(--font-heading)] text-[length:6vw] uppercase leading-none lg:text-[clamp(1rem,1.5vw,1.375rem)]"
+                    >
+                      {labelRight}
+                    </motion.p>
+                  </div>
+                ) : (
+                  <div aria-hidden="true" className="hidden lg:order-3 lg:block" />
+                )
               )}
             </div>
 
@@ -320,6 +338,73 @@ const HeroArchPoster = ({
               </motion.div>
             )}
           </motion.div>
+
+          {cta && (
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 20, scale: 0.92 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.7, ease: EASE_OUT, delay: restDelay }}
+              className="absolute bottom-[clamp(1.5rem,5vh,3.25rem)] right-[var(--gutter)] z-20"
+            >
+              <motion.div
+                animate={reduce ? undefined : { y: [0, -5, 0] }}
+                transition={
+                  reduce
+                    ? undefined
+                    : { duration: 4, repeat: Infinity, ease: "easeInOut", delay: restDelay + 0.6 }
+                }
+                className="relative flex items-center justify-center"
+              >
+                {!reduce && (
+                  <motion.span
+                    aria-hidden="true"
+                    initial={{ scale: 1, opacity: 0.45 }}
+                    animate={{ scale: [1, 1.18], opacity: [0.45, 0] }}
+                    transition={{
+                      duration: 2.6,
+                      repeat: Infinity,
+                      ease: "easeOut",
+                      delay: restDelay + 0.6,
+                    }}
+                    className="pointer-events-none absolute inset-0 rounded-full border border-deep-foreground/70"
+                  />
+                )}
+                <a
+                  href={cta.href}
+                  target={/^https?:\/\//i.test(cta.href) ? "_blank" : undefined}
+                  rel={/^https?:\/\//i.test(cta.href) ? "noopener noreferrer" : undefined}
+                  className="group relative flex size-[6.25rem] flex-col items-center justify-center gap-1 rounded-full bg-deep/80 text-deep-foreground backdrop-blur-md transition-[transform,background-color] duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:scale-105 hover:bg-deep focus-visible:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none lg:size-[7.25rem]"
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 112 112"
+                    fill="none"
+                    className="pointer-events-none absolute inset-0 size-full -rotate-90"
+                  >
+                    <circle cx="56" cy="56" r="55" stroke="currentColor" strokeOpacity={0.4} strokeWidth={1} />
+                    <circle
+                      cx="56"
+                      cy="56"
+                      r="55"
+                      stroke="currentColor"
+                      strokeWidth={1.5}
+                      pathLength={1}
+                      strokeDasharray="1"
+                      strokeDashoffset="1"
+                      className="transition-[stroke-dashoffset] duration-[var(--dur-slow)] ease-[var(--ease-in-out)] group-hover:[stroke-dashoffset:0] group-focus-visible:[stroke-dashoffset:0]"
+                    />
+                  </svg>
+                  <span className="relative max-w-[5rem] text-center font-mono text-[length:var(--text-label)] font-semibold uppercase leading-[1.25] tracking-[0.14em]">
+                    {cta.text}
+                  </span>
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="relative size-3.5 transition-transform duration-[var(--dur-fast)] ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                  />
+                </a>
+              </motion.div>
+            </motion.div>
+          )}
         </motion.div>
       </div>
     </section>
