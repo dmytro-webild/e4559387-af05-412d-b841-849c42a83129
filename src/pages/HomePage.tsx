@@ -23,15 +23,10 @@ export default function HomePage() {
       <div id="hero" data-section="hero">
         <HeroArchPoster
           title={content.hero.title}
+          subtitle={content.hero.subtitle}
           script={content.hero.script}
           labelLeft={content.hero.labelLeft}
           labelRight={content.hero.labelRight}
-          eyebrow={
-            lang === "fr"
-              ? "Soins dentaires à Montréal"
-              : "Dental Care in Montreal"
-          }
-          subtitle={`${content.hero.labelLeft}. ${content.hero.labelRight}.`}
           marquee={content.hero.marquee}
           imageSrc={content.hero.imageSrc}
           imageAlt={content.hero.imageAlt}
@@ -40,10 +35,10 @@ export default function HomePage() {
             href: "#contact-plum-form",
           }}
           secondaryCta={{
-            text: lang === "fr" ? "Découvrir la clinique" : "Explore Our Clinic",
-            href: "#our-clinic",
+            text: content.hero.secondaryCta,
+            href: "#services-details",
           }}
-          scrollLabel={lang === "fr" ? "Défiler" : "Scroll Down"}
+          scrollHint={content.hero.scrollHint}
         />
       </div>
 

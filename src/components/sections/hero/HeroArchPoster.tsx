@@ -1,303 +1,311 @@
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { MotionMedia } from "@/components/kit/Media";
-import FloatingGlassTooth from "@/components/kit/FloatingGlassTooth";
 
 type HeroArchPosterProps = {
   title?: string;
+  subtitle?: string;
   script?: string;
   labelLeft?: string;
   labelRight?: string;
-  eyebrow?: string;
-  subtitle?: string;
   marquee?: string[];
   imageSrc?: string;
   imageAlt?: string;
   cta?: { text: string; href: string };
   secondaryCta?: { text: string; href: string };
-  scrollLabel?: string;
+  scrollHint?: string;
   intro?: boolean;
   introDelay?: number;
 };
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+const DESKTOP_MASK =
+  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.04) 10%, rgba(0,0,0,0.13) 19%, rgba(0,0,0,0.30) 28%, rgba(0,0,0,0.56) 38%, rgba(0,0,0,0.81) 48%, rgba(0,0,0,0.95) 57%, rgba(0,0,0,1) 63%)";
+
+const MOBILE_MASK =
+  "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.1) 11%, rgba(0,0,0,0.38) 24%, rgba(0,0,0,0.74) 37%, rgba(0,0,0,0.94) 47%, rgba(0,0,0,1) 54%)";
+
 const HeroArchPoster = ({
-  title = "Rivaune Dentaire",
-  script = "Montréal",
-  labelLeft = "Sourires sains",
-  labelRight = "Approche humaine",
-  eyebrow,
-  subtitle,
-  imageSrc = "",
-  imageAlt = "",
-  cta = { text: "Prendre RDV", href: "#contact-plum-form" },
-  secondaryCta = { text: "Découvrir la clinique", href: "#our-clinic" },
-  scrollLabel = "Défiler",
+  title = "Un sourire en santé commence ici.",
+  subtitle = "Des soins dentaires d'exception, une technologie de pointe et une approche personnelle au cœur de Montréal.",
+  script = "Rivaune",
+  labelLeft = "Rivaune — Clinique dentaire",
+  labelRight = "Montréal",
+  marquee = ["Soins doux", "Précision numérique", "Approche humaine"],
+  imageSrc = "https://img.b2bpic.net/free-photo/empty-stomatology-orthodontist-hospital-cabinet-with-nobody-it_482257-10435.jpg",
+  imageAlt = "Empty stomatology orthodontist hospital cabinet with nobody in it",
+  cta = { text: "Prendre rendez-vous", href: "#contact-plum-form" },
+  secondaryCta = { text: "Découvrir nos soins", href: "#services-details" },
+  scrollHint = "Défiler",
   intro = true,
   introDelay = 0,
 }: HeroArchPosterProps) => {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotion() ?? false;
   const sectionRef = useRef<HTMLElement>(null);
 
-  const { scrollY } = useScroll();
-  const viewportH = typeof window === "undefined" ? 900 : window.innerHeight || 900;
-  const scrollProgress = useTransform(scrollY, (v) => Math.min(1, Math.max(0, v / viewportH)));
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
 
-  const photoY = useTransform(scrollProgress, [0, 1], ["0%", "8%"]);
-  const photoScale = useTransform(scrollProgress, [0, 1], [1.02, 1.09]);
-  const contentY = useTransform(scrollProgress, [0, 1], ["0%", "-10%"]);
-  const contentOpacity = useTransform(scrollProgress, [0, 0.65], [1, 0.15]);
+  const imageY = useTransform(scrollYProgress, [0, 1], ["-3%", "3%"]);
+  const imageScale = useTransform(scrollYProgress, [0, 1], [1.08, 1.12]);
+  const copyY = useTransform(scrollYProgress, [0, 1], ["0%", "-8%"]);
 
-  const titleLines = title.split(/\s+/).filter(Boolean);
-  const resolvedEyebrow =
-    eyebrow ?? [labelLeft, labelRight].filter(Boolean).join(" · ");
-  const resolvedSubtitle =
-    subtitle ??
-    (labelLeft && labelRight ? `${labelLeft}. ${labelRight}.` : labelLeft || labelRight);
+  const ticker = marquee.length ? marquee : [""];
+  const baseDelay = intro && !reduce ? introDelay + 0.12 : 0;
 
-  const reveal = (delayOffset: number, yOffset = 18) => {
-    if (!intro || reduce) {
-      return { initial: false as const, animate: { opacity: 1, y: 0 } };
-    }
-    return {
-      initial: { opacity: 0, y: yOffset },
-      animate: { opacity: 1, y: 0 },
-      transition: { duration: 0.78, ease: EASE_OUT, delay: introDelay + delayOffset },
-    };
-  };
+  const words = title.trim().split(/\s+/).filter(Boolean);
 
   return (
     <section
       ref={sectionRef}
       aria-label="Hero"
-      className="sticky top-0 z-[-1] min-h-svh w-full overflow-hidden bg-background text-foreground"
+      className="relative z-0 flex w-full flex-col overflow-hidden bg-background text-foreground lg:block lg:min-h-[max(100svh,46rem)]"
     >
-      {/* Full-bleed clinic photograph with subtle scroll parallax */}
+      {/* Ambient white-to-ice-blue canvas supporting the editorial typography */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(155deg,#FFFFFF_0%,#F6F9FC_42%,var(--background)_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_65%_at_18%_28%,rgb(255_255_255/0.9)_0%,rgb(255_255_255/0.35)_52%,transparent_80%)]"
+      />
+
+      {/* Desktop Right-Side Photograph: full height, seamlessly feathered into the left canvas via mask-image */}
       <motion.div
-        style={reduce ? undefined : { y: photoY, scale: photoScale }}
-        className="absolute inset-0 will-change-transform"
+        initial={intro && !reduce ? { opacity: 0.88 } : false}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.15, ease: EASE_OUT, delay: introDelay }}
+        style={{ maskImage: DESKTOP_MASK, WebkitMaskImage: DESKTOP_MASK }}
+        className="pointer-events-none absolute inset-y-0 left-[40%] right-0 hidden overflow-hidden lg:block xl:left-[38%]"
       >
         <MotionMedia
           src={imageSrc}
           alt={imageAlt}
           loading="eager"
-          decoding="async"
           fetchPriority="high"
-          className="h-full w-full object-cover object-[70%_center] sm:object-[64%_center] lg:object-[62%_center]"
+          decoding="async"
+          style={reduce ? undefined : { y: imageY, scale: imageScale }}
+          className="absolute inset-0 size-full object-cover object-center"
+        />
+        {/* Subtle tonal edge glaze so the transition blends softly with ice blue without washing out the photo */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgb(234_241_247/0.2)_0%,transparent_42%)]"
+        />
+        {/* Whisper-soft top depth for balanced framing against fixed navigation */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-background/25 to-transparent"
         />
       </motion.div>
 
-      {/* Bright, seamless multi-stop ice-blue/white atmospheric mist blending text area into photo */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(95deg, rgba(234,242,249,0.97) 0%, rgba(234,242,249,0.94) 24%, rgba(231,241,249,0.78) 40%, rgba(226,238,248,0.34) 58%, rgba(226,238,248,0.08) 76%, rgba(226,238,248,0.02) 100%)",
-        }}
-      />
-
-      {/* Mobile vertical soft veil so stacked text always remains crisp above the clinic photo */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 lg:hidden"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(234,242,249,0.92) 0%, rgba(234,242,249,0.76) 44%, rgba(230,240,248,0.36) 72%, rgba(226,238,248,0.52) 100%)",
-        }}
-      />
-
-      {/* Soft top luminous band ensuring crisp navbar legibility over the entire width */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[11rem]"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(232,241,249,0.88) 0%, rgba(232,241,249,0.44) 52%, rgba(232,241,249,0) 100%)",
-        }}
-      />
-
-      {/* Soft bottom vignette brightening the scroll indicator */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[10rem]"
-        style={{
-          background:
-            "linear-gradient(0deg, rgba(220,234,245,0.55) 0%, rgba(220,234,245,0.18) 55%, rgba(220,234,245,0) 100%)",
-        }}
-      />
-
-      {/* Ethereal azure light bloom softening the mist-to-photo transition */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-[14%] left-[14%] h-[42rem] w-[42rem] rounded-full opacity-55 blur-3xl sm:h-[52rem] sm:w-[52rem]"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(164,218,247,0.58) 0%, rgba(212,236,249,0.22) 48%, transparent 74%)",
-        }}
-      />
-
-      {/* Delicate sweeping architectural refraction arcs */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="xMidYMid slice"
-        className="pointer-events-none absolute inset-0 h-full w-full"
-      >
-        <defs>
-          <linearGradient id="heroArcSoft" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.82" />
-            <stop offset="48%" stopColor="#bfe7fb" stopOpacity="0.48" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id="heroArcLower" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.72" />
-            <stop offset="60%" stopColor="#a7def7" stopOpacity="0.32" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M-60 95 C 210 60, 440 120, 625 255"
-          fill="none"
-          stroke="url(#heroArcSoft)"
-          strokeWidth="2.2"
-        />
-        <path
-          d="M-80 680 C 170 720, 390 785, 595 920"
-          fill="none"
-          stroke="url(#heroArcLower)"
-          strokeWidth="2.6"
-        />
-        <path
-          d="M845 -30 C 895 70, 945 135, 1020 190"
-          fill="none"
-          stroke="url(#heroArcSoft)"
-          strokeWidth="2"
-          opacity="0.7"
-        />
-      </svg>
-
-      {/* Centerpiece floating translucent glass 3D tooth with orbiting light rings */}
-      <motion.div
-        aria-hidden="true"
-        initial={reduce || !intro ? false : { opacity: 0, scale: 0.92 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1.05, ease: EASE_OUT, delay: introDelay + 0.18 }}
-        className="pointer-events-none absolute right-[-6%] top-[34%] z-10 h-[15rem] w-[15rem] -translate-y-1/2 opacity-50 sm:right-[2%] sm:top-[48%] sm:h-[23rem] sm:w-[23rem] sm:opacity-90 lg:left-[47%] lg:right-auto lg:top-[15%] lg:h-[28rem] lg:w-[28rem] lg:translate-y-0 lg:opacity-100 xl:left-[48.5%] xl:top-[13%] xl:h-[33rem] xl:w-[33rem]"
-      >
-        <FloatingGlassTooth scrollProgress={scrollProgress} className="h-full w-full" />
-      </motion.div>
-
-      {/* Main content container */}
-      <motion.div
-        style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
-        className="relative z-20 mx-auto flex min-h-svh w-[var(--container)] flex-col justify-between pb-[clamp(1.75rem,4vh,2.75rem)] pt-[clamp(6.5rem,13vh,8.5rem)]"
-      >
-        <div className="my-auto flex max-w-[38rem] flex-col items-start py-6 lg:max-w-[40rem] lg:py-0">
-          {/* Eyebrow with hairline flanking rules */}
-          {resolvedEyebrow && (
-            <motion.div
-              {...reveal(0.05, 12)}
-              className="mb-6 flex items-center gap-3.5 text-deep/90 sm:mb-7"
-            >
-              <span aria-hidden="true" className="h-px w-8 bg-deep/45 sm:w-12" />
-              <p className="m-0 font-[family-name:var(--font-label)] text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-deep/90 sm:text-[0.75rem]">
-                {resolvedEyebrow}
-              </p>
-              <span aria-hidden="true" className="h-px w-8 bg-deep/45 sm:w-12" />
-            </motion.div>
-          )}
-
-          {/* Stacked monumental Title-Case serif headline */}
-          <motion.h1
-            {...reveal(0.14, 24)}
-            className="m-0 font-[family-name:var(--font-heading)] text-[length:clamp(3.6rem,9.8vw,6.8rem)] font-normal normal-case leading-[0.89] tracking-[-0.025em] text-deep"
-          >
-            {titleLines.map((word, index) => (
-              <span key={`${word}-${index}`} className="block">
-                {word}
-              </span>
-            ))}
-          </motion.h1>
-
-          {/* Calligraphic teal script city accent */}
-          {script && (
-            <motion.p
-              {...reveal(0.26, 18)}
-              className="-mt-1 mb-5 ml-[clamp(0.75rem,3vw,2.6rem)] font-[family-name:var(--font-script)] text-[length:clamp(2.8rem,6.4vw,4.9rem)] font-normal leading-[1.02] tracking-[0] text-accent sm:-mt-2 sm:mb-6"
-            >
-              {script}
-            </motion.p>
-          )}
-
-          {/* Crisp supporting line */}
-          {resolvedSubtitle && (
-            <motion.p
-              {...reveal(0.36, 14)}
-              className="m-0 mb-8 max-w-[30rem] font-[family-name:var(--font-body)] text-[length:clamp(1.0625rem,1.45vw,1.3rem)] font-normal leading-[1.45] tracking-[-0.01em] text-foreground/90 sm:mb-9"
-            >
-              {resolvedSubtitle}
-            </motion.p>
-          )}
-
-          {/* Primary dark navy pill CTA + subtle circular clinic explore action */}
+      {/* Main Editorial Content Container */}
+      <div className="relative z-10 mx-auto flex w-[var(--container)] flex-col justify-between pb-6 pt-[clamp(6.5rem,11vh,8.25rem)] lg:min-h-[max(100svh,46rem)] lg:pb-[clamp(1.75rem,3.8vh,2.75rem)] lg:pl-[4.75rem] 2xl:pl-0">
+        {/* Left Editorial Column (45-50% visual weight) */}
+        <div className="flex flex-1 flex-col justify-center lg:w-[46%] lg:max-w-[34rem] xl:w-[45%] xl:max-w-[36rem]">
           <motion.div
-            {...reveal(0.45, 14)}
-            className="flex flex-wrap items-center gap-4 sm:gap-6"
+            style={reduce ? undefined : { y: copyY }}
+            className="flex flex-col items-start gap-[clamp(1.25rem,2.4vh,1.95rem)]"
           >
-            {cta && (
-              <a
-                href={cta.href}
-                className="group inline-flex min-h-[3.25rem] items-center gap-3.5 rounded-full bg-deep px-7 py-3 text-[0.9375rem] font-medium tracking-[0.01em] text-deep-foreground shadow-[0_14px_30px_rgba(2,44,66,0.22)] transition-all duration-300 hover:bg-accent hover:text-white hover:shadow-[0_16px_34px_rgba(23,113,147,0.3)] sm:px-8"
-              >
-                <span>{cta.text}</span>
-                <ArrowRight
-                  className="size-4 transition-transform duration-300 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </a>
-            )}
+            {/* Eyebrow Metadata */}
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, ease: EASE_OUT, delay: baseDelay }}
+              className="flex flex-wrap items-center gap-x-3.5 gap-y-1 font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-accent"
+            >
+              <span className="inline-block h-px w-8 bg-accent/70" aria-hidden="true" />
+              <span>{labelLeft}</span>
+              {labelRight && (
+                <>
+                  <span className="text-foreground/30" aria-hidden="true">·</span>
+                  <span className="text-foreground/72">{labelRight}</span>
+                </>
+              )}
+            </motion.div>
 
-            {secondaryCta && (
-              <a
-                href={secondaryCta.href}
-                className="group inline-flex items-center gap-3 text-[0.9rem] font-medium tracking-[0.01em] text-deep transition-colors duration-300 hover:text-accent"
+            {/* Oversized Editorial Serif Headline in Deep Navy */}
+            <div className="relative flex w-fit max-w-full flex-col">
+              <h1
+                aria-label={title}
+                className="max-w-[11ch] normal-case font-[family-name:var(--font-heading)] text-[length:clamp(3.15rem,11.8vw,4.75rem)] font-normal leading-[0.98] tracking-[-0.025em] text-foreground [text-wrap:balance] lg:max-w-[10.5ch] lg:text-[length:clamp(3.25rem,5.4vw,6.15rem)] lg:leading-[0.96]"
               >
-                <span className="flex size-10 items-center justify-center rounded-full border border-deep/35 bg-white/45 text-deep backdrop-blur-sm transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+                {words.map((word, index) => (
+                  <span
+                    key={`${word}-${index}`}
+                    className="-mt-[0.22em] mr-[0.2em] -mb-[0.06em] inline-block overflow-hidden pb-[0.12em] pt-[0.22em] align-top last:mr-0"
+                  >
+                    <motion.span
+                      aria-hidden="true"
+                      className="inline-block"
+                      initial={reduce ? false : { y: "118%", opacity: 0 }}
+                      animate={{ y: "0%", opacity: 1 }}
+                      transition={{
+                        duration: 0.85,
+                        ease: EASE_OUT,
+                        delay: baseDelay + 0.08 + index * 0.055,
+                      }}
+                    >
+                      {word}
+                    </motion.span>
+                  </span>
+                ))}
+              </h1>
+
+              {script && (
+                <motion.p
+                  aria-hidden="true"
+                  initial={reduce ? false : { opacity: 0, x: -10 }}
+                  animate={{ opacity: 0.88, x: 0 }}
+                  transition={{ duration: 0.9, ease: EASE_OUT, delay: baseDelay + 0.42 }}
+                  className="pointer-events-none mt-1.5 -rotate-2 font-[family-name:var(--font-script)] text-[clamp(2rem,6.5vw,2.75rem)] normal-case leading-[1.05] text-accent lg:mt-2 lg:self-end lg:pr-1 lg:text-right lg:text-[clamp(2.4rem,3.2vw,3.35rem)]"
+                >
+                  {script}
+                </motion.p>
+              )}
+            </div>
+
+            {/* Supporting Editorial Copy */}
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, ease: EASE_OUT, delay: baseDelay + 0.32 }}
+              className="max-w-[30rem] font-sans text-[length:var(--text-body-lg)] font-normal leading-[1.62] text-foreground/82"
+            >
+              {subtitle}
+            </motion.p>
+
+            {/* Primary Teal CTA & Secondary Link */}
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, ease: EASE_OUT, delay: baseDelay + 0.44 }}
+              className="flex w-full flex-wrap items-center gap-x-7 gap-y-4 pt-1 sm:w-auto"
+            >
+              {cta && (
+                <a
+                  href={cta.href}
+                  className="group relative inline-flex min-h-[3.35rem] w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-accent px-8 py-3.5 font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.16em] text-white shadow-[0_14px_34px_-12px_rgb(23_113_147/0.52)] transition-[transform,background-color,box-shadow] duration-300 ease-[var(--ease-out)] hover:-translate-y-0.5 hover:bg-deep hover:shadow-[0_18px_40px_-12px_rgb(2_44_66/0.52)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent active:translate-y-0 sm:w-auto"
+                >
+                  <span>{cta.text}</span>
                   <ArrowRight
-                    className="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                    className="size-4 transition-transform duration-300 ease-[var(--ease-out)] group-hover:translate-x-1"
                     aria-hidden="true"
                   />
-                </span>
-                <span>{secondaryCta.text}</span>
-              </a>
-            )}
+                </a>
+              )}
+
+              {secondaryCta && (
+                <a
+                  href={secondaryCta.href}
+                  className="btn-link text-foreground transition-colors duration-300 hover:text-accent"
+                >
+                  <span>{secondaryCta.text}</span>
+                </a>
+              )}
+            </motion.div>
           </motion.div>
         </div>
 
-        {/* Bottom-center frosted Scroll Down indicator */}
+        {/* Desktop Bottom Editorial Rail */}
         <motion.div
-          {...reveal(0.56, 10)}
-          className="flex justify-center pt-4"
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.85, ease: EASE_OUT, delay: baseDelay + 0.56 }}
+          className="mt-8 hidden items-center justify-between gap-6 border-t border-foreground/12 pt-4 lg:flex"
         >
+          {marquee.length > 0 && (
+            <div className="min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,black_82%,transparent)] lg:max-w-[28rem]">
+              <div className="flex w-max animate-[marquee-horizontal_30s_linear_infinite] motion-reduce:animate-none">
+                {[0, 1].map((copy) => (
+                  <div
+                    key={copy}
+                    aria-hidden={copy === 1 ? true : undefined}
+                    className="flex shrink-0 items-center"
+                  >
+                    {[...ticker, ...ticker].map((word, i) => (
+                      <p
+                        key={`${copy}-${i}-${word}`}
+                        className="shrink-0 pr-7 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-foreground/72"
+                      >
+                        {word}
+                        <span className="ml-7 text-accent/60" aria-hidden="true">·</span>
+                      </p>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           <a
             href="#services"
-            aria-label={scrollLabel}
-            className="group flex flex-col items-center gap-2 text-deep/90 transition-colors duration-300 hover:text-accent"
+            aria-label={scrollHint}
+            className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-foreground/12 bg-white/75 px-4 py-2 font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-foreground shadow-[0_6px_20px_-12px_rgb(11_37_69/0.2)] backdrop-blur-md transition-colors duration-300 hover:border-accent/45 hover:bg-white/95 hover:text-accent"
           >
-            <span className="flex size-11 items-center justify-center rounded-full border border-deep/30 bg-white/35 backdrop-blur-md transition-all duration-300 group-hover:border-accent group-hover:bg-white/65">
-              <ChevronDown
-                className="size-5 transition-transform duration-300 group-hover:translate-y-0.5"
-                aria-hidden="true"
-              />
-            </span>
-            <span className="font-[family-name:var(--font-body)] text-[0.75rem] font-medium tracking-[0.08em]">
-              {scrollLabel}
-            </span>
+            <span>{scrollHint}</span>
+            <ArrowDown className="size-3.5" aria-hidden="true" />
           </a>
         </motion.div>
+      </div>
+
+      {/* Mobile & Tablet Photograph: sits cleanly below headline/CTA with continuous top gradient blend */}
+      <motion.div
+        initial={intro && !reduce ? { opacity: 0.9, y: 12 } : false}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.95, ease: EASE_OUT, delay: baseDelay + 0.18 }}
+        className="pointer-events-none relative -mt-6 w-full lg:hidden"
+      >
+        <div
+          style={{ maskImage: MOBILE_MASK, WebkitMaskImage: MOBILE_MASK }}
+          className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10]"
+        >
+          <MotionMedia
+            src={imageSrc}
+            alt={imageAlt}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="size-full object-cover object-center"
+          />
+        </div>
+
+        {/* Subtle Mobile Marquee Rail Anchoring Into Next Section */}
+        {marquee.length > 0 && (
+          <div className="border-t border-foreground/10 bg-background/95 py-3.5 backdrop-blur-sm">
+            <div className="mx-auto w-[var(--container)] overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+              <div className="flex w-max animate-[marquee-horizontal_30s_linear_infinite] motion-reduce:animate-none">
+                {[0, 1].map((copy) => (
+                  <div
+                    key={copy}
+                    aria-hidden={copy === 1 ? true : undefined}
+                    className="flex shrink-0 items-center"
+                  >
+                    {[...ticker, ...ticker].map((word, i) => (
+                      <p
+                        key={`${copy}-${i}-${word}`}
+                        className="shrink-0 pr-6 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-foreground/72"
+                      >
+                        {word}
+                        <span className="ml-6 text-accent/60" aria-hidden="true">·</span>
+                      </p>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </motion.div>
     </section>
   );
