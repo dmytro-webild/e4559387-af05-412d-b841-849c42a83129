@@ -19,8 +19,7 @@ export type ServiceCategoryKey =
   | "all"
   | "preventive"
   | "cosmetic"
-  | "restorative"
-  | "urgent";
+  | "restorative";
 
 export type DentalService = {
   id: string;
@@ -35,7 +34,6 @@ export type DentalService = {
   imageAlt: string;
   ctaText: string;
   featuredInOverview?: boolean;
-  isEmergency?: boolean;
 };
 
 export type TechIconKey =
@@ -76,8 +74,12 @@ export type TeamMember = {
 
 export type ClinicInfo = {
   name: string;
+  logoSrc: string;
   phoneDisplay: string;
   phoneHref: string;
+  faxDisplay: string;
+  faxHref: string;
+  metro: string;
   email: string;
   emailHref: string;
   website: string;
@@ -104,8 +106,13 @@ export type ClinicInfo = {
 
 export const CLINIC_INFO: ClinicInfo = {
   name: clinicInfoData.name,
+  logoSrc:
+    "https://storage.googleapis.com/webild/users/user_3NosEXHUths7VHk9ulSCHsGiE5H/uploaded-1798465336877-t4ilo2ff.png",
   phoneDisplay: clinicInfoData.contact.phoneDisplay,
   phoneHref: clinicInfoData.contact.phoneHref,
+  faxDisplay: clinicInfoData.contact.faxDisplay,
+  faxHref: clinicInfoData.contact.faxHref,
+  metro: clinicInfoData.contact.metro,
   email: clinicInfoData.contact.email,
   emailHref: clinicInfoData.contact.emailHref,
   website: clinicInfoData.contact.website,
@@ -172,9 +179,6 @@ export type SiteContent = {
     treatmentsLabel: string;
     expandLabel: string;
     collapseLabel: string;
-    emergencyBadge: string;
-    emergencyCallLabel: string;
-    emergencyNote: string;
     items: DentalService[];
   };
   ourClinic: {
@@ -269,6 +273,27 @@ export type SiteContent = {
     appointmentText: string;
     columns: { title: string; links: { text: string; href: string }[] }[];
   };
+  emergencyPage: {
+    eyebrow: string;
+    title: string;
+    script: string;
+    introBeforePhone: string;
+    introAfterPhone: string;
+    cardEyebrow: string;
+    cardTitle: string;
+    cardCallPrefix: string;
+    cardImageSrc: string;
+    cardImageAlt: string;
+    conditions: string[];
+    officeTitle: string;
+    contactTitle: string;
+    telLabel: string;
+    faxLabel: string;
+    hoursTitle: string;
+    callCtaText: string;
+    bookCtaText: string;
+    backHomeText: string;
+  };
 };
 
 export const SITE_CONTENT: Record<Language, SiteContent> = {
@@ -283,6 +308,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         { name: "Notre mission", href: "#our-clinic" },
         { name: "Technologie", href: "#our-technology" },
         { name: "Équipe", href: "#team-framed-portraits" },
+        { name: "Urgence", href: "/emergency" },
         { name: "Contact", href: "#first-visit" },
       ],
     },
@@ -301,7 +327,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     servicesNight: {
       ariaLabel: "Aperçu des services dentaires de Clinique Denticare",
       cta: "Prendre RDV",
-      exploreLabel: "Voir les 12 services dentaires",
+      exploreLabel: "Voir les 11 services dentaires",
       overviewImageSrc:
         "https://img.b2bpic.net/free-photo/empty-cabinet-private-facility-equipped-with-x-ray-machine-modern-tools_482257-102935.jpg",
       overviewImageAlt:
@@ -309,24 +335,19 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     },
     servicesShowcase: {
       eyebrow: "Nos soins dentaires",
-      title: "Douze services sous un même toit",
+      title: "Onze services sous un même toit",
       script: "sur mesure",
       intro:
         "De la prévention aux soins restaurateurs, esthétiques, orthodontiques et d'urgence, Clinique Denticare accompagne les enfants, les adultes et les aînés à Westmount, Montréal.",
       filters: [
-        { key: "all", label: "Tous les services (12)" },
+        { key: "all", label: "Tous les services (11)" },
         { key: "preventive", label: "Prévention et santé" },
         { key: "cosmetic", label: "Esthétique et orthodontie" },
         { key: "restorative", label: "Restauration et prothèses" },
-        { key: "urgent", label: "Urgence" },
       ],
       treatmentsLabel: "Soins offerts",
       expandLabel: "En savoir plus",
       collapseLabel: "Réduire",
-      emergencyBadge: "Urgence dentaire",
-      emergencyCallLabel: "Appeler la clinique",
-      emergencyNote:
-        "Pour une assistance en cas d'urgence dentaire, communiquez directement avec la clinique par téléphone au 514-933-6800.",
       items: [
         {
           id: "general-dentistry",
@@ -538,30 +559,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           ctaText: "Prendre rendez-vous",
         },
         {
-          id: "emergency-dentistry",
-          number: "11",
-          category: "urgent",
-          icon: "phone",
-          title: "Urgence dentaire",
-          shortDescription:
-            "Assistance pour les urgences dentaires à Westmount et Montréal.",
-          expandedIntro:
-            "En situation d'urgence dentaire, notre équipe est disponible par téléphone pour vous orienter et organiser une assistance clinique.",
-          treatments: [
-            "Assistance en cas d'urgence dentaire",
-            "Contact téléphonique direct : 514-933-6800",
-            "Demande de rendez-vous en ligne disponible",
-          ],
-          imageSrc:
-            "https://img.b2bpic.net/free-photo/portrait-pretty-medical-nurse-smiling-camera-hospital-office-wearing-blue-uniform-healthcare-practitioner-sitting-desk-using-computer-modern-clinic-looking-monitor-medicine_482257-15886.jpg",
-          imageAlt: "Accueil de la clinique prêt à répondre aux appels d'urgence dentaire",
-          ctaText: "Demander un rendez-vous",
-          featuredInOverview: true,
-          isEmergency: true,
-        },
-        {
           id: "oral-cancer-screening",
-          number: "12",
+          number: "11",
           category: "preventive",
           icon: "scanSearch",
           title: "Dépistage du cancer buccal",
@@ -929,8 +928,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         {
           title: "Services",
           links: [
-            { text: "Les 12 services", href: "#services-details" },
-            { text: "Urgence dentaire", href: "#emergency-dentistry" },
+            { text: "Les 11 services", href: "#services-details" },
+            { text: "Urgence dentaire", href: "/emergency" },
             { text: "Technologies", href: "#our-technology" },
           ],
         },
@@ -953,6 +952,41 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         },
       ],
     },
+    emergencyPage: {
+      eyebrow: "Soins urgents · Westmount",
+      title: "Service d'urgence dentaire",
+      script: "assistance rapide",
+      introBeforePhone:
+        "Si vous faites face à l'une des urgences dentaires suivantes, veuillez appeler notre clinique au ",
+      introAfterPhone:
+        " et nous ferons tout notre possible pour vous recevoir dans les plus brefs délais :",
+      cardEyebrow: "Urgence dentaire",
+      cardTitle: "Besoin d'un service d'urgence dentaire ?",
+      cardCallPrefix: "Appelez le",
+      cardImageSrc:
+        "https://img.b2bpic.net/free-photo/female-doctor-sitting-beside-patient-dental-office_651396-3411.jpg",
+      cardImageAlt:
+        "Female doctor sitting beside patient in dental office",
+      conditions: [
+        "Mal de dents ou douleur intense",
+        "Dent fissurée, cassée ou ébréchée",
+        "Obturation cassée ou perdue",
+        "Infection ou abcès",
+        "Couronne, pont ou implant cassé ou descellé",
+        "Urgences orthodontiques",
+        "Extractions",
+        "Ajustement de prothèses dentaires",
+        "Traitements de canal",
+      ],
+      officeTitle: "Clinique",
+      contactTitle: "Contact",
+      telLabel: "Tél.",
+      faxLabel: "Téléc.",
+      hoursTitle: "Heures d'ouverture",
+      callCtaText: "Appeler maintenant",
+      bookCtaText: "Prendre rendez-vous en ligne",
+      backHomeText: "Retour à l'accueil",
+    },
   },
   en: {
     nav: {
@@ -965,6 +999,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         { name: "Our Mission", href: "#our-clinic" },
         { name: "Technology", href: "#our-technology" },
         { name: "Team", href: "#team-framed-portraits" },
+        { name: "Emergency", href: "/emergency" },
         { name: "Contact", href: "#first-visit" },
       ],
     },
@@ -983,31 +1018,26 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     servicesNight: {
       ariaLabel: "Overview of Clinique Denticare dental services",
       cta: "Book Visit",
-      exploreLabel: "Explore all 12 dental services",
+      exploreLabel: "Explore all 11 dental services",
       overviewImageSrc:
         "https://img.b2bpic.net/free-photo/happy-young-woman-sitting-dental-chair_23-2147862029.jpg",
       overviewImageAlt: "Patient seated comfortably in a bright dental treatment room",
     },
     servicesShowcase: {
       eyebrow: "Our Dental Services",
-      title: "Twelve services under one roof",
+      title: "Eleven services under one roof",
       script: "personalized",
       intro:
         "From preventive care and orthodontics to implants, restorative treatments, and emergency assistance, Clinique Denticare welcomes children, adults, and seniors in Westmount, Montreal.",
       filters: [
-        { key: "all", label: "All services (12)" },
+        { key: "all", label: "All services (11)" },
         { key: "preventive", label: "Preventive & Health" },
         { key: "cosmetic", label: "Cosmetic & Orthodontics" },
         { key: "restorative", label: "Restorative & Implants" },
-        { key: "urgent", label: "Emergency" },
       ],
       treatmentsLabel: "Included treatments",
       expandLabel: "Read more",
       collapseLabel: "Show less",
-      emergencyBadge: "Emergency Dentistry",
-      emergencyCallLabel: "Call the clinic",
-      emergencyNote:
-        "For dental emergency assistance, please call Clinique Denticare directly at 514-933-6800.",
       items: [
         {
           id: "general-dentistry",
@@ -1216,29 +1246,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           ctaText: "Book appointment",
         },
         {
-          id: "emergency-dentistry",
-          number: "11",
-          category: "urgent",
-          icon: "phone",
-          title: "Emergency Dentistry",
-          shortDescription: "Dental emergency assistance.",
-          expandedIntro:
-            "Reach Clinique Denticare directly by phone for dental emergency assistance or request an appointment online.",
-          treatments: [
-            "Dental emergency assistance",
-            "Direct phone: 514-933-6800",
-            "Online appointment request page",
-          ],
-          imageSrc:
-            "photo://welcoming dental clinic reception desk calm lighting healthcare assistance",
-          imageAlt: "Welcoming dental clinic desk for emergency assistance",
-          ctaText: "Book appointment",
-          featuredInOverview: true,
-          isEmergency: true,
-        },
-        {
           id: "oral-cancer-screening",
-          number: "12",
+          number: "11",
           category: "preventive",
           icon: "scanSearch",
           title: "Oral Cancer Screening",
@@ -1605,8 +1614,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         {
           title: "Services",
           links: [
-            { text: "All 12 services", href: "#services-details" },
-            { text: "Emergency dentistry", href: "#emergency-dentistry" },
+            { text: "All 11 services", href: "#services-details" },
+            { text: "Emergency dentistry", href: "/emergency" },
             { text: "Dental technology", href: "#our-technology" },
           ],
         },
@@ -1628,6 +1637,41 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           ],
         },
       ],
+    },
+    emergencyPage: {
+      eyebrow: "Urgent Care · Westmount",
+      title: "Emergency Dental Service",
+      script: "prompt care",
+      introBeforePhone:
+        "If you are experiencing any of the following dental emergencies, please be sure to call our office at ",
+      introAfterPhone:
+        " and we will do our best to accommodate you as soon as possible:",
+      cardEyebrow: "Emergency Care",
+      cardTitle: "Need Emergency Dental Service?",
+      cardCallPrefix: "Call",
+      cardImageSrc:
+        "https://img.b2bpic.net/free-photo/girl-complaining-about-toothache-dentist-office_651396-1711.jpg",
+      cardImageAlt:
+        "Girl complaining about toothache in dentist office",
+      conditions: [
+        "Toothache or Extreme Pain",
+        "Cracked, Broken or Chipped Tooth",
+        "Broken or Lost Filling",
+        "Infection or Abscess",
+        "Broken or Loose Crown, Bridge or Implant",
+        "Orthodontic Emergencies",
+        "Extractions",
+        "Adjustment of Dentures",
+        "Root Canals",
+      ],
+      officeTitle: "Office",
+      contactTitle: "Contact",
+      telLabel: "Tel",
+      faxLabel: "Fax",
+      hoursTitle: "Open hours",
+      callCtaText: "Call now",
+      bookCtaText: "Book appointment online",
+      backHomeText: "Back to home",
     },
   },
 };

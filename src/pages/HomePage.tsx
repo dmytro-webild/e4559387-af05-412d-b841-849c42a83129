@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import HeroArchPoster from "@/components/sections/hero/HeroArchPoster";
 import ServicesNightList from "@/components/sections/features/ServicesNightList";
 import ServicesShowcase from "@/components/sections/features/ServicesShowcase";
@@ -14,10 +16,20 @@ import { useLanguage } from "@/utils/languageContext";
 
 export default function HomePage() {
   const { lang } = useLanguage();
+  const location = useLocation();
   const content = SITE_CONTENT[lang];
   const featuredServices = content.servicesShowcase.items.filter(
     (service) => service.featuredInOverview,
   );
+
+  useEffect(() => {
+    if (!location.hash) return;
+    const id = location.hash.slice(1);
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.hash]);
 
   return (
     <>
@@ -132,13 +144,6 @@ export default function HomePage() {
           options={content.contact.options}
           labels={content.contact.labels}
           details={content.contact.details}
-          emergencyCallout={{
-            title: content.contact.emergencyCalloutTitle,
-            body: content.contact.emergencyCalloutBody,
-            phoneDisplay: CLINIC_INFO.phoneDisplay,
-            phoneHref: CLINIC_INFO.phoneHref,
-            buttonText: content.contact.emergencyCalloutButton,
-          }}
         />
       </div>
     </>

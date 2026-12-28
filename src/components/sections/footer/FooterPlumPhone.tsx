@@ -1,3 +1,4 @@
+import { Link, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -46,6 +47,8 @@ const FooterPlumPhone = ({
   className,
 }: FooterPlumPhoneProps) => {
   const reduce = useReducedMotion();
+  const location = useLocation();
+  const isHome = location.pathname === "/";
   const toTop = () => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   const resolvedPhoneHref = phoneHref ?? `tel:${phone.replace(/[^\d+]/g, "")}`;
 
@@ -59,13 +62,15 @@ const FooterPlumPhone = ({
     >
       <div className="mx-auto flex w-[var(--container)] flex-col items-center text-center">
         {logoSrc ? (
-          <img
-            src={logoSrc}
-            alt={brand}
-            loading="lazy"
-            decoding="async"
-            className="h-[2.75rem] w-auto max-w-[14rem] object-contain"
-          />
+          <div className="inline-flex items-center justify-center rounded-full bg-white/95 px-7 py-2.5 shadow-sm">
+            <img
+              src={logoSrc}
+              alt={brand}
+              loading="lazy"
+              decoding="async"
+              className="h-[3.25rem] w-auto object-contain"
+            />
+          </div>
         ) : (
           <>
             <svg aria-hidden="true" viewBox="0 0 40 40" className="h-10 w-10 text-current">
@@ -143,6 +148,19 @@ const FooterPlumPhone = ({
                 </p>
                 {column.links.map((link) => {
                   const external = /^https?:\/\//i.test(link.href);
+                  const isRoute = !external && (link.href.startsWith("/") || (link.href.startsWith("#") && !isHome));
+                  const targetHref = link.href.startsWith("#") && !isHome ? `/${link.href}` : link.href;
+                  if (isRoute) {
+                    return (
+                      <Link
+                        key={`${column.title}-${link.text}`}
+                        to={targetHref}
+                        className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] transition-opacity hover:opacity-75 [overflow-wrap:anywhere]"
+                      >
+                        {link.text}
+                      </Link>
+                    );
+                  }
                   return (
                     <a
                       key={`${column.title}-${link.text}`}

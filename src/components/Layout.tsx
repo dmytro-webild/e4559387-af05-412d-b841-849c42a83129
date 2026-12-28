@@ -18,16 +18,13 @@ export default function Layout() {
       <header data-webild-section="Header">
         <NavbarSealCorner
           brand={content.nav.brand}
+          logoSrc={CLINIC_INFO.logoSrc}
           navItems={content.nav.items}
           menuText={content.nav.menuText}
           closeText={content.nav.closeText}
           lang={lang}
           onToggleLang={toggleLang}
           delay={0}
-          cta={{
-            text: content.nav.cta,
-            href: CLINIC_INFO.appointmentUrl,
-          }}
         />
       </header>
       <main
@@ -41,6 +38,7 @@ export default function Layout() {
       <footer data-webild-section="Footer" id="footer" data-section="footer">
         <FooterPlumPhone
           brand={content.footer.brand}
+          logoSrc={CLINIC_INFO.logoSrc}
           phone={CLINIC_INFO.phoneDisplay}
           phoneHref={CLINIC_INFO.phoneHref}
           email={CLINIC_INFO.email}
