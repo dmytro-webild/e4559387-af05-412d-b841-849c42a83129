@@ -283,8 +283,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         { name: "Notre mission", href: "#our-clinic" },
         { name: "Technologie", href: "#our-technology" },
         { name: "Équipe", href: "#team-framed-portraits" },
-        { name: "Première visite", href: "#first-visit" },
-        { name: "Contact", href: "#contact-plum-form" },
+        { name: "Contact", href: "#first-visit" },
       ],
     },
     hero: {
@@ -432,8 +431,9 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Obturations en amalgame",
           ],
           imageSrc:
-            "https://images.pexels.com/photos/28054874/pexels-photo-28054874.jpeg?auto=compress&cs=tinysrgb&w=1600",
-          imageAlt: "modern dental crown restoration ceramic model clean white clinic",
+            "photo://dental crown bridge restoration model clean clinic",
+          imageAlt:
+            "Modèle de couronne et de pont dentaires en clinique pour la dentisterie restauratrice",
           ctaText: "Prendre rendez-vous",
         },
         {
@@ -965,8 +965,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         { name: "Our Mission", href: "#our-clinic" },
         { name: "Technology", href: "#our-technology" },
         { name: "Team", href: "#team-framed-portraits" },
-        { name: "Visit Us", href: "#first-visit" },
-        { name: "Contact", href: "#contact-plum-form" },
+        { name: "Contact", href: "#first-visit" },
       ],
     },
     hero: {
@@ -1112,8 +1111,9 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Amalgam fillings",
           ],
           imageSrc:
-            "https://img.b2bpic.net/free-photo/woman-dentist-checks-level-teeth-whitening-with-dentist-s-color-dentist-office_613910-17771.jpg",
-          imageAlt: "A woman dentist checks the level of teeth whitening with a dentists color in the dentist office.",
+            "photo://dental crown bridge restoration model clean clinic",
+          imageAlt:
+            "Dental crown and bridge restoration model in a clean dental clinic",
           ctaText: "Book appointment",
         },
         {
