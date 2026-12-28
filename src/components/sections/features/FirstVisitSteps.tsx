@@ -2,7 +2,7 @@ import { ArrowRight, ClipboardCheck, MessageCircle, Search } from "lucide-react"
 import DrawOnScroll from "@/components/animation/DrawOnScroll";
 import EraTitle from "@/components/kit/EraTitle";
 import Reveal from "@/components/kit/Reveal";
-import type { FirstVisitStep, SiteContent } from "@/data/rivauneContent";
+import { CLINIC_INFO, type FirstVisitStep, type SiteContent } from "@/data/clinicContent";
 
 type FirstVisitStepsProps = {
   content: SiteContent["firstVisit"];
@@ -96,7 +96,9 @@ export default function FirstVisitSteps({ content }: FirstVisitStepsProps) {
             {content.closingNote}
           </p>
           <a
-            href="#contact-plum-form"
+            href={CLINIC_INFO.appointmentUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex min-h-[2.75rem] shrink-0 items-center justify-center gap-2.5 rounded-full bg-deep-foreground px-7 py-3 font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.14em] text-deep transition-opacity duration-300 hover:opacity-90"
           >
             <span>{content.ctaText}</span>

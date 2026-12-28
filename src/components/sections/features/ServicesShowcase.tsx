@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
+  Activity,
   AlignCenter,
   Anchor,
   ArrowRight,
@@ -8,8 +9,11 @@ import {
   ChevronDown,
   Droplets,
   HeartPulse,
+  Layers,
   Phone,
+  ScanSearch,
   ShieldCheck,
+  ShieldPlus,
   Smile,
   Sparkles,
 } from "lucide-react";
@@ -22,12 +26,11 @@ import type {
   ServiceCategoryKey,
   ServiceIconKey,
   SiteContent,
-} from "@/data/rivauneContent";
-import { CLINIC_INFO } from "@/data/rivauneContent";
+} from "@/data/clinicContent";
+import { CLINIC_INFO } from "@/data/clinicContent";
 
 type ServicesShowcaseProps = {
   content: SiteContent["servicesShowcase"];
-  onSelectService?: (serviceTitle: string) => void;
 };
 
 const EASE: [number, number, number, number] = [0.25, 1, 0.5, 1];
@@ -41,6 +44,10 @@ const ICON_MAP: Record<ServiceIconKey, typeof ShieldCheck> = {
   heart: HeartPulse,
   droplets: Droplets,
   phone: Phone,
+  layers: Layers,
+  activity: Activity,
+  shieldPlus: ShieldPlus,
+  scanSearch: ScanSearch,
 };
 
 function ServiceCard({
@@ -48,21 +55,15 @@ function ServiceCard({
   expanded,
   onToggle,
   content,
-  onSelectService,
 }: {
   service: DentalService;
   expanded: boolean;
   onToggle: () => void;
   content: SiteContent["servicesShowcase"];
-  onSelectService?: (serviceTitle: string) => void;
 }) {
   const reduce = useReducedMotion();
   const Icon = ICON_MAP[service.icon];
   const panelId = `service-panel-${service.id}`;
-
-  const handleBookClick = () => {
-    onSelectService?.(service.title);
-  };
 
   if (service.isEmergency) {
     return (
@@ -91,21 +92,19 @@ function ServiceCard({
               </p>
             </div>
 
-            {service.emergencySymptoms && service.emergencySymptoms.length > 0 && (
-              <ul className="grid grid-cols-1 gap-x-8 gap-y-2.5 sm:grid-cols-2">
-                {service.emergencySymptoms.map((symptom) => (
-                  <li
-                    key={symptom}
-                    className="flex items-center gap-2.5 text-[length:var(--text-small)] text-deep-foreground/90"
-                  >
-                    <span className="flex size-5 shrink-0 items-center justify-center rounded-full border border-deep-foreground/30 text-accent-foreground">
-                      <Check className="size-3" aria-hidden="true" />
-                    </span>
-                    {symptom}
-                  </li>
-                ))}
-              </ul>
-            )}
+            <ul className="grid grid-cols-1 gap-x-8 gap-y-2.5 sm:grid-cols-2">
+              {service.treatments.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-2.5 text-[length:var(--text-small)] text-deep-foreground/90"
+                >
+                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full border border-deep-foreground/30 text-accent-foreground">
+                    <Check className="size-3" aria-hidden="true" />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
@@ -116,8 +115,9 @@ function ServiceCard({
                 <span>{CLINIC_INFO.phoneDisplay}</span>
               </a>
               <a
-                href="#contact-plum-form"
-                onClick={handleBookClick}
+                href={CLINIC_INFO.appointmentUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-full border border-deep-foreground/55 px-7 py-3 font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.14em] text-deep-foreground transition-colors duration-300 hover:bg-deep-foreground/15"
               >
                 <span>{service.ctaText}</span>
@@ -149,28 +149,14 @@ function ServiceCard({
                   transition={{ duration: reduce ? 0 : 0.45, ease: EASE }}
                   className="overflow-hidden"
                 >
-                  <div className="flex flex-col gap-5 border-t border-deep-foreground/20 pt-6">
+                  <div className="flex flex-col gap-4 border-t border-deep-foreground/20 pt-6">
                     <p className="max-w-[44rem] text-[length:var(--text-body)] leading-[1.6] text-deep-foreground/85">
                       {service.expandedIntro}
                     </p>
-                    <div>
-                      <p className="mb-3 font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-deep-foreground/65">
-                        {content.benefitsLabel}
-                      </p>
-                      <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                        {service.benefits.map((benefit) => (
-                          <li
-                            key={benefit}
-                            className="flex items-start gap-2.5 text-[length:var(--text-small)] leading-[1.5] text-deep-foreground/90"
-                          >
-                            <Check className="mt-0.5 size-4 shrink-0 text-accent-foreground" aria-hidden="true" />
-                            <span>{benefit}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
                     <p className="text-[length:var(--text-small)] leading-[1.5] text-deep-foreground/75">
-                      <span className="font-semibold text-deep-foreground">{content.emergencyCallLabel}:</span>{" "}
+                      <span className="font-semibold text-deep-foreground">
+                        {content.emergencyCallLabel}:
+                      </span>{" "}
                       {content.emergencyNote}
                     </p>
                   </div>
@@ -250,30 +236,21 @@ function ServiceCard({
 
                 <div>
                   <p className="mb-3 font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-                    {content.benefitsLabel}
+                    {content.treatmentsLabel}
                   </p>
                   <ul className="flex flex-col gap-2.5">
-                    {service.benefits.map((benefit) => (
+                    {service.treatments.map((treatment) => (
                       <li
-                        key={benefit}
+                        key={treatment}
                         className="flex items-start gap-2.5 text-[length:var(--text-small)] leading-[1.5] text-foreground/90"
                       >
                         <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
                           <Check className="size-3" aria-hidden="true" />
                         </span>
-                        <span>{benefit}</span>
+                        <span>{treatment}</span>
                       </li>
                     ))}
                   </ul>
-                </div>
-
-                <div className="border-l-2 border-accent/45 pl-4">
-                  <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-                    {content.whenLabel}
-                  </p>
-                  <p className="mt-1 text-[length:var(--text-small)] leading-[1.55] text-foreground/80">
-                    {service.whenToConsider}
-                  </p>
                 </div>
               </div>
             </motion.div>
@@ -296,8 +273,9 @@ function ServiceCard({
           </button>
 
           <a
-            href="#contact-plum-form"
-            onClick={handleBookClick}
+            href={CLINIC_INFO.appointmentUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn-link"
           >
             <span>{service.ctaText}</span>
@@ -309,10 +287,7 @@ function ServiceCard({
   );
 }
 
-export default function ServicesShowcase({
-  content,
-  onSelectService,
-}: ServicesShowcaseProps) {
+export default function ServicesShowcase({ content }: ServicesShowcaseProps) {
   const [activeFilter, setActiveFilter] = useState<ServiceCategoryKey>("all");
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
@@ -333,11 +308,20 @@ export default function ServicesShowcase({
     >
       <div className="mx-auto w-[var(--container)]">
         <div className="flex flex-col items-center gap-6 text-center">
-          <Reveal as="p" variant="fade" className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
+          <Reveal
+            as="p"
+            variant="fade"
+            className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-accent"
+          >
             {content.eyebrow}
           </Reveal>
           <EraTitle text={content.title} script={content.script} rule className="max-w-[14ch]" />
-          <Reveal as="p" variant="up" delay={0.1} className="max-w-[44rem] text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground">
+          <Reveal
+            as="p"
+            variant="up"
+            delay={0.1}
+            className="max-w-[44rem] text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground"
+          >
             {content.intro}
           </Reveal>
         </div>
@@ -376,7 +360,6 @@ export default function ServicesShowcase({
               expanded={Boolean(expandedIds[service.id])}
               onToggle={() => toggleItem(service.id)}
               content={content}
-              onSelectService={onSelectService}
             />
           ))}
         </div>

@@ -26,25 +26,33 @@ const STEP_MS = 5000;
 const EASE: [number, number, number, number] = [0.25, 1, 0.5, 1];
 const EASE_IN_OUT: [number, number, number, number] = [0.75, 0, 0.25, 1];
 
-const Ring = ({ text, href }: { text: string; href: string }) => (
-  <a href={href} className="group relative flex size-[6rem] shrink-0 items-center justify-center rounded-full lg:size-[7rem]">
-    <svg aria-hidden="true" viewBox="0 0 112 112" fill="none" className="absolute inset-0 size-full -rotate-90">
-      <circle cx="56" cy="56" r="55" stroke="currentColor" strokeOpacity={0.35} strokeWidth={1} />
-      <circle
-        cx="56"
-        cy="56"
-        r="55"
-        stroke="currentColor"
-        strokeWidth={1}
-        pathLength={1}
-        strokeDasharray="1"
-        strokeDashoffset="1"
-        className="transition-[stroke-dashoffset] duration-[var(--dur-slow)] ease-[var(--ease-in-out)] group-hover:[stroke-dashoffset:0] group-focus-visible:[stroke-dashoffset:0]"
-      />
-    </svg>
-    <p className="relative max-w-[5rem] text-center text-[length:var(--text-label)] uppercase leading-[1.3] tracking-[var(--label-tracking)]">{text}</p>
-  </a>
-);
+const Ring = ({ text, href }: { text: string; href: string }) => {
+  const external = /^https?:\/\//i.test(href);
+  return (
+    <a
+      href={href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      className="group relative flex size-[6rem] shrink-0 items-center justify-center rounded-full lg:size-[7rem]"
+    >
+      <svg aria-hidden="true" viewBox="0 0 112 112" fill="none" className="absolute inset-0 size-full -rotate-90">
+        <circle cx="56" cy="56" r="55" stroke="currentColor" strokeOpacity={0.35} strokeWidth={1} />
+        <circle
+          cx="56"
+          cy="56"
+          r="55"
+          stroke="currentColor"
+          strokeWidth={1}
+          pathLength={1}
+          strokeDasharray="1"
+          strokeDashoffset="1"
+          className="transition-[stroke-dashoffset] duration-[var(--dur-slow)] ease-[var(--ease-in-out)] group-hover:[stroke-dashoffset:0] group-focus-visible:[stroke-dashoffset:0]"
+        />
+      </svg>
+      <p className="relative max-w-[5rem] text-center text-[length:var(--text-label)] uppercase leading-[1.3] tracking-[var(--label-tracking)]">{text}</p>
+    </a>
+  );
+};
 
 const ServicesNightList = ({
   items = DEFAULT_ITEMS,

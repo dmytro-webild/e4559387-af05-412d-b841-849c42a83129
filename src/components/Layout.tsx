@@ -1,7 +1,7 @@
 import { Outlet } from "react-router-dom";
 import NavbarSealCorner from "@/components/navbars/NavbarSealCorner";
 import FooterPlumPhone from "@/components/sections/footer/FooterPlumPhone";
-import { CLINIC_INFO, SITE_CONTENT } from "@/data/rivauneContent";
+import { CLINIC_INFO, SITE_CONTENT } from "@/data/clinicContent";
 import { useLanguage } from "@/utils/languageContext";
 
 export default function Layout() {
@@ -25,7 +25,7 @@ export default function Layout() {
           onToggleLang={toggleLang}
           cta={{
             text: content.nav.cta,
-            href: "#contact-plum-form",
+            href: CLINIC_INFO.appointmentUrl,
           }}
         />
       </header>
@@ -41,8 +41,13 @@ export default function Layout() {
         <FooterPlumPhone
           brand={content.footer.brand}
           phone={CLINIC_INFO.phoneDisplay}
+          phoneHref={CLINIC_INFO.phoneHref}
           email={CLINIC_INFO.email}
-          address={CLINIC_INFO.address}
+          address={CLINIC_INFO.address[lang]}
+          hoursTitle={content.footer.hoursTitle}
+          openingHours={CLINIC_INFO.openingHours[lang]}
+          appointmentUrl={CLINIC_INFO.appointmentUrl}
+          appointmentText={content.footer.appointmentText}
           columns={content.footer.columns}
           legal={content.footer.legal}
           toTopText={content.footer.toTopText}

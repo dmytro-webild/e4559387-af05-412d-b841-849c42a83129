@@ -1,4 +1,3 @@
-import { useState } from "react";
 import HeroArchPoster from "@/components/sections/hero/HeroArchPoster";
 import ServicesNightList from "@/components/sections/features/ServicesNightList";
 import ServicesShowcase from "@/components/sections/features/ServicesShowcase";
@@ -10,13 +9,15 @@ import TeamFramedPortraits from "@/components/sections/team/TeamFramedPortraits"
 import MetricsPlusCount from "@/components/sections/metrics/MetricsPlusCount";
 import TestimonialPhotoQuote from "@/components/sections/testimonial/TestimonialPhotoQuote";
 import ContactPlumForm from "@/components/sections/contact/ContactPlumForm";
-import { CLINIC_INFO, SITE_CONTENT } from "@/data/rivauneContent";
+import { CLINIC_INFO, SITE_CONTENT } from "@/data/clinicContent";
 import { useLanguage } from "@/utils/languageContext";
 
 export default function HomePage() {
   const { lang } = useLanguage();
   const content = SITE_CONTENT[lang];
-  const [selectedServiceTopic, setSelectedServiceTopic] = useState<string | undefined>(undefined);
+  const featuredServices = content.servicesShowcase.items.filter(
+    (service) => service.featuredInOverview,
+  );
 
   return (
     <>
@@ -31,7 +32,7 @@ export default function HomePage() {
           imageAlt={content.hero.imageAlt}
           cta={{
             text: content.hero.cta,
-            href: "#contact-plum-form",
+            href: CLINIC_INFO.appointmentUrl,
           }}
         />
       </div>
@@ -43,13 +44,13 @@ export default function HomePage() {
           imageAlt={content.servicesNight.overviewImageAlt}
           cta={{
             text: content.servicesNight.cta,
-            href: "#contact-plum-form",
+            href: CLINIC_INFO.appointmentUrl,
           }}
           exploreLink={{
             text: content.servicesNight.exploreLabel,
             href: "#services-details",
           }}
-          items={content.servicesShowcase.items.map((service) => ({
+          items={featuredServices.map((service) => ({
             title: service.title,
             description: service.shortDescription,
             imageSrc: service.imageSrc,
@@ -59,10 +60,7 @@ export default function HomePage() {
       </div>
 
       <div id="services-showcase" data-section="services-showcase">
-        <ServicesShowcase
-          content={content.servicesShowcase}
-          onSelectService={setSelectedServiceTopic}
-        />
+        <ServicesShowcase content={content.servicesShowcase} />
       </div>
 
       <div id="clinic-intro" data-section="clinic-intro">
@@ -90,9 +88,13 @@ export default function HomePage() {
 
       <div id="team-framed-portraits" data-section="team-framed-portraits">
         <TeamFramedPortraits
+          eyebrow={content.team.eyebrow}
           title={content.team.title}
           script={content.team.script}
-          items={content.team.items}
+          dentistsLabel={content.team.dentistsLabel}
+          hygienistsLabel={content.team.hygienistsLabel}
+          dentists={content.team.dentists}
+          hygienists={content.team.hygienists}
         />
       </div>
 
@@ -105,10 +107,10 @@ export default function HomePage() {
 
       <div id="testimonial" data-section="testimonial">
         <TestimonialPhotoQuote
-          ariaLabel={content.testimonials.ariaLabel}
-          imageSrc={content.testimonials.imageSrc}
-          imageAlt={content.testimonials.imageAlt}
-          items={content.testimonials.items}
+          ariaLabel={content.mission.ariaLabel}
+          imageSrc={content.mission.imageSrc}
+          imageAlt={content.mission.imageAlt}
+          items={content.mission.items}
         />
       </div>
 
@@ -117,8 +119,16 @@ export default function HomePage() {
           title={content.contact.title}
           script={content.contact.script}
           submitText={content.contact.submitText}
+          bookOnlineText={content.contact.bookOnlineText}
+          appointmentUrl={CLINIC_INFO.appointmentUrl}
+          hoursLabel={content.contact.hoursLabel}
+          openingHours={CLINIC_INFO.openingHours[lang]}
+          mapEmbedUrl={CLINIC_INFO.googleMapsEmbedUrl}
+          mapLinkUrl={CLINIC_INFO.googleMapsLinkUrl}
+          mapTitle={content.contact.mapTitle}
+          mapAddressLabel={content.contact.mapAddressLabel}
+          mapOpenLabel={content.contact.mapOpenLabel}
           options={content.contact.options}
-          selectedOption={selectedServiceTopic}
           labels={content.contact.labels}
           details={content.contact.details}
           emergencyCallout={{
@@ -128,8 +138,6 @@ export default function HomePage() {
             phoneHref: CLINIC_INFO.phoneHref,
             buttonText: content.contact.emergencyCalloutButton,
           }}
-          imageSrc={content.contact.imageSrc}
-          imageAlt={content.contact.imageAlt}
         />
       </div>
     </>
