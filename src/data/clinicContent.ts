@@ -998,9 +998,9 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       cardTitle: "Besoin d'un service d'urgence dentaire ?",
       cardCallPrefix: "Appelez le",
       cardImageSrc:
-        "photo://caring dentist comforting patient modern bright dental clinic calm blue",
+        "https://img.b2bpic.net/free-photo/female-doctor-sitting-beside-patient-dental-office_651396-3411.jpg",
       cardImageAlt:
-        "Équipe de Clinique Denticare prête à accueillir les urgences dentaires à Westmount",
+        "Female doctor sitting beside patient in dental office",
       conditions: [
         "Mal de dents ou douleur intense",
         "Dent fissurée, cassée ou ébréchée",
@@ -1712,9 +1712,9 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       cardTitle: "Need Emergency Dental Service?",
       cardCallPrefix: "Call",
       cardImageSrc:
-        "photo://caring dentist comforting patient modern bright dental clinic calm blue",
+        "https://img.b2bpic.net/free-photo/girl-complaining-about-toothache-dentist-office_651396-1711.jpg",
       cardImageAlt:
-        "Clinique Denticare team ready to assist with dental emergencies in Westmount",
+        "Girl complaining about toothache in dentist office",
       conditions: [
         "Toothache or Extreme Pain",
         "Cracked, Broken or Chipped Tooth",
