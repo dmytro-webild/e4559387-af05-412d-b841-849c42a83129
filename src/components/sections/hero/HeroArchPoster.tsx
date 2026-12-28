@@ -234,16 +234,22 @@ const HeroArchPoster = ({
             className="relative mx-auto flex h-full w-[var(--container)] flex-col items-center pt-[7.5rem] lg:pt-[clamp(6.25rem,12vh,8.5rem)]"
           >
             <div className="grid w-full grid-cols-2 items-end justify-items-center gap-x-[1.5rem] gap-y-[2rem] lg:grid-cols-[1fr_auto_1fr] lg:gap-[4vw]">
-              <div className="order-2 justify-self-start overflow-hidden lg:order-1 lg:justify-self-end lg:pb-[1.5em]">
-                <motion.p
-                  initial={reduce ? false : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.9, ease: "easeOut", delay: start + 0.3 }}
-                  className="font-[family-name:var(--font-heading)] text-[length:6vw] uppercase leading-none lg:text-[clamp(1rem,1.5vw,1.375rem)]"
+              {labelLeft && (
+                <div
+                  className={`order-2 overflow-hidden lg:order-1 lg:col-span-1 lg:justify-self-end lg:pb-[1.5em] ${
+                    labelRight ? "justify-self-start" : "col-span-2 justify-self-center"
+                  }`}
                 >
-                  {labelLeft}
-                </motion.p>
-              </div>
+                  <motion.p
+                    initial={reduce ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.9, ease: "easeOut", delay: start + 0.3 }}
+                    className="font-[family-name:var(--font-heading)] text-[length:6vw] uppercase leading-none lg:text-[clamp(1rem,1.5vw,1.375rem)]"
+                  >
+                    {labelLeft}
+                  </motion.p>
+                </div>
+              )}
               <div className="relative order-1 col-span-2 flex flex-col items-center lg:order-2 lg:col-span-1">
                 <h1 aria-label={title} style={fit} className="w-min text-center text-[length:min(25vw,var(--fit))] leading-[0.86] lg:text-[length:min(var(--text-display),var(--fit-lg))]">
                   <div aria-hidden="true">
@@ -277,16 +283,20 @@ const HeroArchPoster = ({
                   </motion.p>
                 )}
               </div>
-              <div className="order-3 justify-self-end overflow-hidden lg:justify-self-start lg:pb-[1.5em]">
-                <motion.p
-                  initial={reduce ? false : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.9, ease: "easeOut", delay: start + 0.3 }}
-                  className="font-[family-name:var(--font-heading)] text-[length:6vw] uppercase leading-none lg:text-[clamp(1rem,1.5vw,1.375rem)]"
-                >
-                  {labelRight}
-                </motion.p>
-              </div>
+              {labelRight ? (
+                <div className="order-3 justify-self-end overflow-hidden lg:justify-self-start lg:pb-[1.5em]">
+                  <motion.p
+                    initial={reduce ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.9, ease: "easeOut", delay: start + 0.3 }}
+                    className="font-[family-name:var(--font-heading)] text-[length:6vw] uppercase leading-none lg:text-[clamp(1rem,1.5vw,1.375rem)]"
+                  >
+                    {labelRight}
+                  </motion.p>
+                </div>
+              ) : (
+                <div aria-hidden="true" className="hidden lg:order-3 lg:block" />
+              )}
             </div>
 
             {marquee.length > 0 && (

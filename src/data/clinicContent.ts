@@ -289,9 +289,9 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     },
     hero: {
       title: "Clinique Denticare",
-      script: "Westmount",
+      script: "",
       labelLeft: "Place Alexis Nihon",
-      labelRight: "Français · English",
+      labelRight: "",
       marquee: ["Confort et sécurité", "Soins personnalisés", "Technologie moderne"],
       imageSrc:
         "https://img.b2bpic.net/free-photo/waiting-room-lobby-with-empty-reception-counter-desk-give-help-support-patients-with-consultation-appointments-professional-treatment-space-with-checkup-visits-clinical-exam_482257-50526.jpg",
@@ -533,8 +533,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Protecteurs buccaux sportifs sur mesure",
           ],
           imageSrc:
-            "https://images.pexels.com/photos/35495060/pexels-photo-35495060.jpeg?auto=compress&cs=tinysrgb&w=1920",
-          imageAlt: "clear custom dental night guard mouthguard clean white surface",
+            "photo://dentist holding clear dental aligner mouthguard model in modern clinic",
+          imageAlt: "Dentiste présentant un modèle dentaire avec protecteur buccal transparent en clinique",
           ctaText: "Prendre rendez-vous",
         },
         {
@@ -971,9 +971,9 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     },
     hero: {
       title: "Clinique Denticare",
-      script: "Westmount",
+      script: "",
       labelLeft: "Alexis Nihon Complex",
-      labelRight: "English · Français",
+      labelRight: "",
       marquee: ["Comfort & safety", "Personalized care", "Modern technology"],
       imageSrc:
         "https://img.b2bpic.net/free-photo/waiting-room-lobby-with-empty-reception-counter-desk-give-help-support-patients-with-consultation-appointments-professional-treatment-space-with-checkup-visits-clinical-exam_482257-50526.jpg",
@@ -1211,8 +1211,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Custom sports mouth guards",
           ],
           imageSrc:
-            "https://images.pexels.com/photos/17981389/pexels-photo-17981389.jpeg?auto=compress&cs=tinysrgb&w=800",
-          imageAlt: "clear custom dental night guard mouthguard clean white surface",
+            "photo://dentist holding clear dental aligner mouthguard model in modern clinic",
+          imageAlt: "Dentist holding a dental model with a clear protective mouthguard in a modern clinic",
           ctaText: "Book appointment",
         },
         {
