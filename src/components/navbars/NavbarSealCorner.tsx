@@ -27,7 +27,7 @@ const NavbarSealCorner = ({
   cta = { text: "Book a stay", href: "#contact" },
   menuText = "Menu",
   closeText = "Close",
-  delay = 0.25,
+  delay = 2.2,
   lang,
   onToggleLang,
 }: NavbarSealCornerProps) => {
@@ -46,16 +46,12 @@ const NavbarSealCorner = ({
         aria-label="Main"
         initial={reduce || !delay ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.65, delay }}
-        className="pointer-events-none fixed inset-0 z-50 text-foreground"
+        transition={{ duration: 0.8, delay }}
+        className="pointer-events-none fixed inset-0 z-50 text-white mix-blend-difference"
       >
-        <a
-          href="#"
-          aria-label={brand}
-          className="pointer-events-auto absolute left-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] block size-[4.5rem] rounded-full bg-white/70 text-foreground shadow-[0_6px_20px_-10px_rgb(11_37_69/0.18)] ring-1 ring-foreground/10 backdrop-blur-md transition-colors duration-300 hover:bg-white/90"
-        >
+        <a href="#" aria-label={brand} className="pointer-events-auto absolute left-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] block size-[4.5rem]">
           {logoSrc ? (
-            <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="size-full object-contain object-left p-2" />
+            <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="size-full object-contain object-left" />
           ) : (
             <>
               <svg viewBox="0 0 100 100" fill="none" className="absolute inset-0 size-full animate-[spin_30s_linear_infinite] motion-reduce:animate-none">
@@ -68,7 +64,7 @@ const NavbarSealCorner = ({
                   </textPath>
                 </text>
               </svg>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.15} className="absolute left-1/2 top-1/2 size-[1.25rem] -translate-x-1/2 -translate-y-1/2 text-accent">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1} className="absolute left-1/2 top-1/2 size-[1.25rem] -translate-x-1/2 -translate-y-1/2">
                 {[0, 45, 90, 135].map((deg) => (
                   <path key={deg} d="M12 1 V23" transform={`rotate(${deg} 12 12)`} />
                 ))}
@@ -84,18 +80,15 @@ const NavbarSealCorner = ({
               type="button"
               onClick={onToggleLang}
               aria-label={lang === "fr" ? "Switch language to English" : "Passer en français"}
-              className="flex h-[2.75rem] cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border border-foreground/15 bg-white/75 px-[0.95rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[0.14em] text-foreground shadow-[0_6px_20px_-10px_rgb(11_37_69/0.16)] backdrop-blur-md transition-colors duration-300 hover:border-accent/45 hover:bg-white/95"
+              className="flex h-[2.75rem] cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border border-current px-[0.9rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[0.14em] transition-opacity duration-300 hover:opacity-75"
             >
-              <span className={lang === "fr" ? "opacity-100" : "opacity-45"}>FR</span>
-              <span aria-hidden="true" className="opacity-35">/</span>
-              <span className={lang === "en" ? "opacity-100" : "opacity-45"}>EN</span>
+              <span className={lang === "fr" ? "opacity-100" : "opacity-50"}>FR</span>
+              <span aria-hidden="true" className="opacity-40">/</span>
+              <span className={lang === "en" ? "opacity-100" : "opacity-50"}>EN</span>
             </button>
           )}
           {cta && (
-            <a
-              href={cta.href}
-              className="hidden h-[2.75rem] items-center whitespace-nowrap rounded-full border border-foreground/15 bg-white/75 px-[1.25rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-foreground shadow-[0_6px_20px_-10px_rgb(11_37_69/0.16)] backdrop-blur-md transition-colors duration-300 hover:border-accent hover:bg-accent hover:text-white sm:flex"
-            >
+            <a href={cta.href} className="hidden h-[2.75rem] items-center whitespace-nowrap rounded-full border border-current px-[1.25rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-70 sm:flex">
               {cta.text}
             </a>
           )}
@@ -105,7 +98,7 @@ const NavbarSealCorner = ({
               aria-expanded={open}
               aria-label={open ? closeText : menuText}
               onClick={() => setOpen((v) => !v)}
-              className="flex size-[2.75rem] cursor-pointer flex-col items-center justify-center gap-[0.3rem] rounded-full border border-foreground/15 bg-white/75 text-foreground shadow-[0_6px_20px_-10px_rgb(11_37_69/0.16)] backdrop-blur-md transition-colors duration-300 hover:border-accent/45 hover:bg-white/95"
+              className="flex size-[2.75rem] flex-col items-center justify-center gap-[0.3rem] rounded-full border border-current"
             >
               <div aria-hidden="true" className="h-px w-[1rem] bg-current" />
               <div aria-hidden="true" className="h-px w-[1rem] bg-current" />
@@ -113,11 +106,11 @@ const NavbarSealCorner = ({
           )}
         </div>
 
-        <div className="absolute left-[calc(var(--gutter)+2.25rem)] top-1/2 hidden -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-[0.65rem] rounded-full border border-foreground/10 bg-white/70 px-[0.42rem] py-[0.8rem] text-foreground shadow-[0_6px_20px_-12px_rgb(11_37_69/0.16)] backdrop-blur-md lg:flex">
-          <div className="relative h-[6rem] w-px bg-foreground/20">
-            <motion.div style={{ scaleY: scrollYProgress }} className="absolute inset-0 origin-top bg-accent" />
+        <div className="absolute left-[calc(var(--gutter)+2.25rem)] top-1/2 hidden -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-[0.75rem] lg:flex">
+          <div className="relative h-[8rem] w-px bg-current/25">
+            <motion.div style={{ scaleY: scrollYProgress }} className="absolute inset-0 origin-top bg-current" />
           </div>
-          <motion.p aria-hidden="true" className="text-[length:var(--text-label)] font-medium tabular-nums tracking-[0.04em]">{percent}</motion.p>
+          <motion.p aria-hidden="true" className="text-[length:var(--text-label)] tabular-nums tracking-[0.1em]">{percent}</motion.p>
         </div>
       </motion.nav>
 
