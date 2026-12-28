@@ -366,8 +366,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Obturations dentaires",
           ],
           imageSrc:
-            "photo://dentist examining patient teeth during dental checkup in modern clinic",
-          imageAlt: "Consultation et examen préventif en dentisterie générale",
+            "https://img.b2bpic.net/free-photo/focused-orthodontist-using-dental-mirror_329181-17724.jpg",
+          imageAlt: "Focused orthodontist using dental mirror",
           ctaText: "Prendre rendez-vous",
           featuredInOverview: true,
         },
@@ -474,8 +474,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Traitement Perio Protect",
           ],
           imageSrc:
-            "photo://dental hygienist performing gum care cleaning treatment in clinic",
-          imageAlt: "Soins parodontaux et santé des gencives en clinique",
+            "https://img.b2bpic.net/free-photo/dentist-treats-childs-tooth-using-rubber-dam-closeup-tooth-treatment_169016-66747.jpg",
+          imageAlt: "The dentist treats the childs tooth using a rubber dam Closeup of tooth treatment",
           ctaText: "Prendre rendez-vous",
           featuredInOverview: true,
         },
@@ -554,8 +554,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Protecteurs buccaux sportifs sur mesure",
           ],
           imageSrc:
-            "photo://clear custom dental night guard mouth guard on clean tray",
-          imageAlt: "Gouttière dentaire et protecteur buccal sur mesure",
+            "https://img.b2bpic.net/free-photo/young-female-holding-toy-teeth_23-2148396151.jpg",
+          imageAlt: "clear custom dental night guard mouth guard on clean tray",
           ctaText: "Prendre rendez-vous",
         },
         {
@@ -611,7 +611,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         "Un environnement accueillant pour les enfants, les adultes et les aînés, guidé par l'écoute et la technologie moderne.",
       credit: "Clinique Denticare · 1500, avenue Atwater, Westmount",
       imageSrc:
-        "photo://modern dental clinic reception waiting room bright interior",
+        "https://img.b2bpic.net/free-photo/young-male-doctor-talking-patients-clinic-hall_259150-60616.jpg",
       imageAlt: "Espace d'accueil moderne et lumineux",
       items: [
         {
@@ -682,7 +682,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "Les caméras intraorales permettent de présenter clairement l'intérieur de la bouche au patient lors des explications cliniques.",
           imageSrc:
-            "photo://dentist reviewing tooth imaging on monitor in dental treatment room",
+            "https://img.b2bpic.net/free-photo/otolaryngologist-preparing-medical-examination-procedure_1157-45484.jpg",
           imageAlt: "Poste d'imagerie dentaire et écran de visualisation en salle de soin",
         },
         {
@@ -1057,8 +1057,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Fillings",
           ],
           imageSrc:
-            "photo://dentist examining patient teeth during dental checkup in modern clinic",
-          imageAlt: "Consultation and preventive examination in general dentistry",
+            "https://img.b2bpic.net/free-photo/team-female-dentists-treating-patients-teeth-visit-dentist-dentistry_169016-67169.jpg",
+          imageAlt: "Team of female dentists treating patients teeth visit to the dentist dentistry",
           ctaText: "Book appointment",
           featuredInOverview: true,
         },
@@ -1163,8 +1163,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Perio Protect",
           ],
           imageSrc:
-            "photo://dental hygienist performing gum care cleaning treatment in clinic",
-          imageAlt: "Periodontal and gum health care in clinic",
+            "https://img.b2bpic.net/free-photo/beautiful-girl-dentist_1157-18577.jpg",
+          imageAlt: "Beautiful girl in a dentist",
           ctaText: "Book appointment",
           featuredInOverview: true,
         },
@@ -1241,8 +1241,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             "Custom sports mouth guards",
           ],
           imageSrc:
-            "photo://clear custom dental night guard mouth guard on clean tray",
-          imageAlt: "Custom-fitted dental night guard and sports mouth guard",
+            "https://img.b2bpic.net/free-photo/close-up-dentist-instruments_23-2151053323.jpg",
+          imageAlt: "clear custom dental night guard mouth guard on clean tray",
           ctaText: "Book appointment",
         },
         {
@@ -1297,8 +1297,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         "A welcoming environment for children, adults, and seniors, built on personalized care and modern dental technology.",
       credit: "Clinique Denticare · 1500 Atwater Avenue, Westmount",
       imageSrc:
-        "photo://modern dental clinic reception waiting room bright interior",
-      imageAlt: "Bright, modern reception and waiting area",
+        "https://img.b2bpic.net/free-photo/empty-doctor-office-awaiting-patient-visit-featuring-diagnostic-equipment_482257-118387.jpg",
+      imageAlt: "Empty doctor office awaiting a patient visit featuring diagnostic equipment",
       items: [
         {
           title: "Modern treatment suite",
@@ -1368,8 +1368,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           detail:
             "Intraoral cameras allow patients and dentists to view clear close-up images of teeth and gums together on screen.",
           imageSrc:
-            "photo://dentist reviewing tooth imaging on monitor in dental treatment room",
-          imageAlt: "Dental workstation monitor in the treatment room for visual imaging",
+            "https://img.b2bpic.net/free-photo/picture-male-doctor-dentist-looking-x-ray-his-office_496169-988.jpg",
+          imageAlt: "Picture of male doctor or dentist looking at x-ray, at his office.",
         },
         {
           id: "carivu",
